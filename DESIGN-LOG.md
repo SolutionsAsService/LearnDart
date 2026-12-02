@@ -25,3 +25,62 @@ Brief (the owner's words): "learn dart site expansive multiple themed in dart st
 | Playground (run Dart in the browser) | DEFERRED: would need DartPad embedding or a Dart-to-JS build; not run here. Lessons say how to run each example locally. |
 | Flutter code examples | DEFERRED: Flutter not installed here; said on the Flutter lesson and About. |
 | Cheat sheet page | OPEN |
+
+## Panel Reports (summaries; full verdicts in `design/panel/crit_*.md` and `crit_R2_*.md`)
+Evidence: `design/panel/evidence-R1.md`, `evidence-R2.md`; screenshots `design/panel/shots/`. Eight seats, run as independent sub-agents three at a time, each filing a verdict file; none read another seat's file.
+
+**R1 (8 seats): 5 OBJECT, 3 PASS (two with defects).**
+- Krug (usability): PASS with defects. Five-second and trunk tests pass; theme buttons were bare swatches on a phone; tile samples truncated; term pills looked clickable; "How it is made" vague.
+- Cairo (evidence): PASS. Printed outputs equal `data/outputs.json`; 125 examples recorded, all exit 0. Asked: label runs narrated in lessons that the build does not record, state that reading times are estimates, note that numbers in prose are not machine-checked.
+- Braungart (ecology, rotation seat): PASS with requests. Page weight exemplary (35 to 40 KB, no fonts, no third-party requests); font names in the stylesheet that are not shipped; the OG PNG is the heaviest file; production cost not stated.
+- Shklovsky (provocateur): OBJECT. The one strange fact, a program run for real, was buried in a truncated pill; the first screen was a habitual nine-card grid and stats row.
+- Debord (provocateur): OBJECT. "Every example is a real program" vs snippets; "a clear picture of Flutter" vs no Flutter code; truncated tile lines posing as a run; AI-drafting disclosed only on About.
+- Holmes (inclusion): OBJECT. "Start from nothing" vs a vocabulary that assumes a terminal and `exit 0`; copy buttons all named "Copy"; no screen-reader pass.
+- Mace (inclusion): OBJECT. Theme buttons had no accessible name at 375 and the selected theme differed by fill only.
+- Bringhurst (craft): OBJECT. Measure about 82 characters on desktop; truncated output; no `text-wrap`; no tabular figures.
+
+**Resolved after R1:** the hero is now one real program and its recorded output, set whole (`async/order_demo`), with the nine tracks as a navigation strip below it; stats row, tile output lines and the pill cloud removed; AI-drafting note and "Flutter code is not run here" on the landing; themes moved into the phone Menu with words, a check mark and accessible names; Search kept visible; "About"; snippet captions say "snippet, not run" or "output seen when the lesson was written; the build does not re-run it"; named copy buttons; the first lesson explains `$ dart run`, a terminal and `exit 0`; lesson measure 38rem, `text-wrap` balance and pretty, tabular figures; unshipped font names dropped; OG card a JPEG (131 KB to 102 KB); About states production cost (no energy figure claimed) and that no screen-reader pass was done; "about N min" for reading times.
+
+**R2 (3 seats, on the changes): Shklovsky, Debord, Holmes, all OBJECT with narrower findings.**
+- Shklovsky: the demo was absent on phones; the tile strip is still a habitual card row. Phone: the demo now renders below the tiles. Tiles stay (decision D6).
+- Debord: on phones the AI note and the demo were hidden; the hero needs the word "recorded"; About overclaimed ("left out or marked unverified", "ran the analyzer"); reading-time precision; footer and About named different sources. All reworded (the analyzer claim now says the authors ran it and the output is not recorded in the repository).
+- Holmes: copy-button names not unique (now numbered), Terms line spacing (now a list of 44px links), `aria-pressed` shipped wrong without script (no longer shipped statically), a phone code-and-output fragment (now below the tiles).
+
+No third round was run. The panel's last state is OBJECT on three seats; their R2 findings are addressed in the build but were not re-judged by those seats. That is an unmet DADA stop condition (S2: every required critic PASS; S3: two quiet WHOLE rounds), disclosed here and in the final report.
+
+## Decision Records
+- **D1 (M1) Landing figure.** Hero = a real run (code beside its recorded output) over a strip of nine track tiles. Anchors: Stance Adaptive (MAYA); Rules Krug five-second test, Cairo traceable figures; Breaker Shklovsky estrangement; counterpoint Debord/Krug (dotted). Advanced pole: the language visibly running; acceptable pole: a conventional headline, two buttons, one-glance navigation. Alternatives rejected: a poster of nine tiles with truncated output lines (R1 first build, objected by Shklovsky, Krug, Debord, Bringhurst, Cairo); a slogan over a stock picture.
+- **D2 (M2) Themes.** Three themes (Daylight, Night, Blueprint) over nine solved track hues (P1 above). The choice is stored in `localStorage` and defaults to `prefers-color-scheme`; the site works without script.
+- **D3 (M3) Examples are run, not typed.** `scripts/run-examples.mjs` records stdout, stderr and exit code; the build prints that record; `scripts/check.mjs` fails if an example is unused, missing, or exits non-zero.
+- **D4 Content model.** One markdown file per lesson with JSON-per-line front matter; `::example track/name` embeds an example and its record; sources listed on each lesson.
+- **D5 Dart SDK.** Downloaded from the official archive with the owner's approval (the sandbox first blocked it); installed outside the repository.
+- **D6 Phones.** The first screen is the headline, two buttons, the provenance note and all nine tracks; the run demo follows directly below (stacked, code above output). Reason: the Mobile Floor and the First screen rule require the summarizing figure to be complete; a demo of eight lines plus the tiles does not fit in 812 px.
+- **D7 No playground.** Running Dart in the browser would need DartPad embedding or a compiled Dart toolchain in the page; deferred, said on the landing and About.
+
+## Anchor Ledger
+- Krug (five-second test, trunk test): KEEP, survived "theme swatches are unlabeled" (fixed).
+- Cairo (traceable figures): KEEP; the hero output and every printed block equal `data/outputs.json` (checked).
+- Shklovsky (estrangement): KEEP as the Breaker; objection that a stat row and card grid are habitual was met by moving the real run to the hero.
+- Debord (the spectacle): KEEP; claims reworded to what the site can back.
+- Mace / Holmes (perceptible information, mismatch): KEEP; names, check marks, 44px targets.
+- Bringhurst (measure): ADAPT; 38rem measure, text-wrap.
+- Braungart (waste equals food): KEEP; static files, no fonts, MIT licence, examples reusable offline.
+
+## Stop test
+- Tests run: `scripts/check.mjs` (deploy files, 52 pages, links and anchors, 126 examples all used and exit 0, palette recomputed, hero output equals the record) passes. Mobile Floor and contrast: see the final report for the sample measured on the final build (one page in five, three themes).
+- DADA stop conditions NOT met: S2 (R2 seats still OBJECT), S3 (no two quiet whole rounds).
+
+## Double loop
+The first landing failed because it summarized the site as a menu; the site's real distinction, programs shown running with their real output, was in the footnotes. The amendment: judge a first screen by whether it shows the site's one strange fact whole, before judging its layout.
+
+## Carry-forward
+- Reading times are estimates in front matter; compute them from word and code counts.
+- Add a screen-reader pass; add a playground; machine-check numeric literals in prose against the outputs.
+- Flutter code is not run; a later run could add a Flutter-enabled build to run the Flutter lesson's examples.
+- The sandbox blocks `curl | unzip` of binaries until the owner approves; ask early.
+
+## Compliance Check
+- Owner rules: commits authored and committed as SolutionsAsService, no AI attribution.
+- Hosting: root and inner `vercel.json`, `fluid.json` (exact shape), root redirect, anchored `.vercelignore`, absolute og:image on `https://learndart.shadw.app` (checked by `scripts/check.mjs`).
+- Palette from dart.dev colours; ΔE >= 30 and contrast >= 4.5:1 per theme (recomputed in check.mjs).
+- Never fabricated: facts cite fetched pages; unverified claims are marked; AI authorship disclosed on the landing, every lesson and About.

@@ -67,7 +67,7 @@ No third round was run. The panel's last state is OBJECT on three seats; their R
 - Braungart (waste equals food): KEEP; static files, no fonts, MIT licence, examples reusable offline.
 
 ## Stop test
-- Tests run: `scripts/check.mjs` (deploy files, 52 pages, links and anchors, 126 examples all used and exit 0, palette recomputed, hero output equals the record) passes. Mobile Floor and contrast: see the final report for the sample measured on the final build (one page in five, three themes).
+- Tests run: `scripts/check.mjs` (deploy files, 52 pages, links and anchors, 126 examples all used and exit 0, palette recomputed, hero output equals the record) passes. Mobile Floor (`check_floor.py`, 12 assertions at 360, 390 and 430 px, Night) and contrast (`measure.py` at 390 and 1280 px in all three themes): a sample of every fifth page (11 pages) was clean; the landing, Terms, About, a track page, a lesson and Search were measured on their own. Two real defects were found and fixed on the way: a 23 px sideways overflow of the header at 360 px (themes moved into the phone Menu), a 743 px overflow of the landing's example block on phones (grid column), and several 24 px tap targets (track names, breadcrumb, footer). The other ~40 pages share these templates but were not each measured on the final build; an earlier full pass found the header overflow on every page, which is why the sample was re-run after the fix.
 - DADA stop conditions NOT met: S2 (R2 seats still OBJECT), S3 (no two quiet whole rounds).
 
 ## Double loop

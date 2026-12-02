@@ -1,0 +1,9 @@
+name: learndart_reliable
+description: Examples for the Errors and tests track of LearnDart.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  test: ^1.25.0

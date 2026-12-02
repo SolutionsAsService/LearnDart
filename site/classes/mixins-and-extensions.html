@@ -1,0 +1,380 @@
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mixins and extensions · LearnDart</title><meta name="description" content="Reuse behavior across class hierarchies with mixins, and add members to existing types with extension methods, knowing what each can and cannot do."><link rel="canonical" href="https://learndart.shadw.app/classes/mixins-and-extensions"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0E1117">
+<meta property="og:title" content="Mixins and extensions · LearnDart"><meta property="og:description" content="Reuse behavior across class hierarchies with mixins, and add members to existing types with extension methods, knowing what each can and cannot do."><meta property="og:type" content="website"><meta property="og:url" content="https://learndart.shadw.app/classes/mixins-and-extensions"><meta property="og:image" content="https://learndart.shadw.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('learndart-theme');if(!t||!/^(day|night|blueprint)$/.test(t))t=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.dataset.theme=t}catch(e){}</script><style>
+:root,:root[data-theme=night]{--bg:#0E1117;--panel:#161B22;--panel2:#1D242D;--text:#E6EDF3;--text2:#B7C2CE;--muted:#93A0AE;--line:#2B3440;--code:#0B0F14;--code-text:#E6EDF3;--accent:#4FB4F2;--accent-ink:#06121C;--tk:#FF7B9C;--ts:#8FE388;--tn:#FFB86B;--tt:#6CC5FF;--tf:#C3A6FF;--tc:#8794A3;--ta:#F2CC60;color-scheme:dark;--t-start:#008BCC;--t-language:#00F0C1;--t-null-safety:#AF8BF6;--t-classes:#FB9D51;--t-collections:#67F164;--t-async:#C086A0;--t-reliable:#EE4E61;--t-tooling:#94A12B;--t-apps:#9FE2EE}
+:root[data-theme=day]{--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}
+:root[data-theme=blueprint]{--bg:#062B4F;--panel:#0A3B6B;--panel2:#0E4A83;--text:#EAF4FF;--text2:#C2DAF3;--muted:#A5C4E3;--line:#2A5C93;--code:#041E38;--code-text:#EAF4FF;--accent:#7DD3FF;--accent-ink:#04223D;--tk:#FFA3C0;--ts:#A7F0A0;--tn:#FFCF8A;--tt:#8FD8FF;--tf:#D7C2FF;--tc:#9DBBDB;--ta:#FFE08A;color-scheme:dark;--t-start:#00AFFE;--t-language:#15FCC9;--t-null-safety:#BA92F8;--t-classes:#F78A2C;--t-collections:#79CF4F;--t-async:#FF75B3;--t-reliable:#EDB6AF;--t-tooling:#F4D742;--t-apps:#AFF3FE}
+@media (prefers-color-scheme: light){:root:not([data-theme]){--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.62 "Google Sans Text","Google Sans",Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;min-height:100svh}
+body[data-theme]{}
+:root[data-theme=blueprint] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;background-attachment:local}
+:root[data-theme=blueprint] body{background-image:linear-gradient(rgba(125,211,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,255,.07) 1px,transparent 1px)}
+.mono,code,pre,kbd{font-family:"Google Sans Code","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 1rem}
+h1,h2,h3{font-family:"Google Sans Display","Google Sans",Roboto,"Segoe UI",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.75rem 1rem;z-index:50}.skip:focus{left:.5rem;top:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}.mono{font-size:.9375rem}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:.4rem .75rem;min-height:3.5rem;flex-wrap:nowrap;padding-top:.25rem;padding-bottom:.25rem}
+.brand{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--text);text-decoration:none;font-size:1.1rem;font-weight:500;white-space:nowrap}@media (min-width:640px){.brand{font-size:1.25rem;gap:.5rem}}.brand b{color:var(--accent);font-weight:700}
+.nav{margin-left:auto;display:flex;align-items:center}.nav-wide{display:none;gap:.25rem}.nav-wide a,.menu-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;color:var(--text2);text-decoration:none;border-radius:8px}
+.menu{position:relative}.menu summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .7rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text);background:var(--panel)}.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;right:0;top:calc(100% + .35rem);min-width:13rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.35rem;display:grid;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.themes{display:flex;gap:.1rem;padding:.15rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.themes button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;min-width:44px;justify-content:center;padding:0 .6rem;border:0;border-radius:9px;background:transparent;color:var(--text2);font:inherit;font-size:.9375rem;cursor:pointer}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}.themes button span{display:none}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:inline-block}.sw-day{background:#F5F5F5}.sw-night{background:#0E1117}.sw-blueprint{background:#0A3B6B}
+@media (hover:hover){.nav-wide a:hover,.menu-list a:hover{background:var(--panel2);color:var(--text)}.themes button:hover{background:var(--panel2)}.themes button[aria-pressed=true]:hover{background:var(--accent)}}
+@media (min-width:640px){.themes button span{display:inline}}
+@media (min-width:900px){.menu{display:none}.nav-wide{display:flex}}
+/* hero */
+.hero{border-bottom:1px solid var(--line);padding:.9rem 0 1.1rem}
+.hero-grid{display:grid;gap:.8rem;align-items:center}
+.eyebrow{margin:0 0 .3rem;font-size:.9375rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(2rem,9vw,4.4rem);font-weight:700;line-height:1.02}
+.run-word{color:var(--t-start);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--t-start) 30%,transparent) 68%)}
+.lede{font-size:clamp(1.0625rem,2.4vw,1.25rem);color:var(--text2);margin:.85rem 0 0;max-width:38rem;line-height:1.5}
+.hero .lede{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.btn .long{display:none}@media (min-width:640px){.btn .long{display:inline}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (hover:hover){.btn:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.08)}}
+.facts{display:flex;gap:.9rem 1.1rem;flex-wrap:wrap;list-style:none;padding:0;margin:.7rem 0 0;color:var(--text2);font-size:.9375rem}.facts b{font-size:1.25rem;color:var(--text);margin-right:.25rem;font-family:"Google Sans Display",system-ui,sans-serif}
+.poster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.tile{--h:var(--t-start);position:relative;display:flex;flex-direction:column;gap:.15rem;min-height:5.2rem;padding:.45rem .55rem;border-radius:14px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--h) 55%,var(--line));text-decoration:none;color:var(--text);overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--h)}
+.tile-n{margin-top:.2rem;font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.05rem;color:var(--h)}
+.tile-name{font-weight:600;line-height:1.15;font-size:.9375rem}.tile-meta{font-size:.9375rem;color:var(--muted)}.tile-out{display:none}
+@media (hover:hover){.tile:hover{background:var(--panel2);border-color:var(--h)}}
+@media (min-width:900px){
+ .hero{padding:2rem 0 2.25rem}.facts{font-size:1rem;margin-top:1rem}.facts b{font-size:1.5rem}.cta{margin-top:1rem}.hero .lede{display:block}.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.2rem}
+ .poster{gap:.7rem}.tile{min-height:9.6rem;padding:.8rem .9rem}.tile-n{font-size:1.4rem}.tile-name{font-size:1.1rem}
+ .tile-out{display:block;margin-top:auto;padding:.4rem .5rem;border-radius:8px;background:var(--code);color:var(--code-text);font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile-out i{color:var(--h);font-style:normal}
+}
+@media (min-width:640px) and (max-width:899px){.hero .lede{display:block}.tile{min-height:7.2rem}}
+/* sections */
+.block{padding:2.5rem 1rem}.block h2{font-size:clamp(1.6rem,4vw,2.3rem)}.lede2{color:var(--text2);max-width:40rem;margin:.6rem 0 1.5rem}
+.track-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.tcard{--h:var(--t-start);padding:1rem 1.1rem 1.1rem;border-radius:16px;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--h)}
+.tcard header{display:flex;align-items:center;gap:.6rem}.tcard h3{font-size:1.25rem}.tcard h3 a{color:var(--text);text-decoration:none}.tcard p{color:var(--text2);margin:.5rem 0}
+.tcard ol{margin:.25rem 0 0;padding:0;list-style:none}.tcard li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;border-top:1px solid var(--line)}.tcard li a{display:flex;align-items:center;min-height:44px;flex:1;color:var(--text);text-decoration:none}.tcard li .muted{font-size:.9375rem;white-space:nowrap}
+@media (hover:hover){.tcard li a:hover{color:var(--h);text-decoration:underline}}
+.badge{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .35rem;border-radius:9px;background:var(--h);color:var(--bg);font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:.9375rem}
+.badge.big{min-width:3rem;height:3rem;font-size:1.2rem;margin-right:.7rem;vertical-align:.12em}
+.how{display:grid;gap:1.5rem;margin-top:1.25rem}.how>div:first-child p{color:var(--text2)}.plain-list{padding-left:1.1rem;color:var(--text2)}.plain-list li{margin:.35rem 0}
+@media (min-width:900px){.how{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+/* page heads and lists */
+.pagehead{--h:var(--t-start);padding:1.6rem 0 1.4rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--h) 14%,transparent),transparent)}
+.pagehead h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:700}.crumbs{margin:0 0 .6rem;color:var(--muted);font-size:.9375rem}.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0}.pill{display:inline-block;padding:.2rem .65rem;border-radius:99px;background:var(--h);color:var(--bg);font-size:.9375rem;font-weight:600}.pill.soft{background:var(--panel);color:var(--text2);border:1px solid var(--line);font-weight:500}
+.lesson-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}.lesson-list li a{display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-left:6px solid var(--h,var(--t-start));border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);min-height:44px}
+.lesson-list .ln{font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.4rem;color:var(--h,var(--t-start));min-width:1.6rem}.lesson-list b{display:block;font-size:1.1rem}.lesson-list .sum{display:block;color:var(--text2);margin:.2rem 0}
+@media (hover:hover){.lesson-list li a:hover{background:var(--panel2)}}
+.trackbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 0}.trackbar a{--h:var(--t-start);display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .8rem 0 .5rem;border:1px solid var(--line);border-radius:12px;color:var(--text2);text-decoration:none;background:var(--panel)}.trackbar a[aria-current]{border-color:var(--h);color:var(--text)}
+/* lesson */
+.lesson{display:grid;gap:1.5rem;padding-top:1.5rem;padding-bottom:3rem}
+.side{display:none}
+@media (min-width:1000px){.lesson{grid-template-columns:15.5rem minmax(0,1fr);gap:2.5rem}.side{display:block;position:sticky;top:5rem;align-self:start;max-height:calc(100svh - 6rem);overflow:auto}}
+.side-h{font-size:.9375rem;font-weight:700;color:var(--muted);margin:0 0 .3rem;text-transform:uppercase;letter-spacing:.04em}.side nav{margin-bottom:1.4rem}.side ol{list-style:none;padding:0;margin:0}.side a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;border-left:3px solid var(--line);color:var(--text2);text-decoration:none;font-size:.9375rem}.side a[aria-current]{border-left-color:var(--h);color:var(--text);font-weight:600}
+@media (hover:hover){.side a:hover{color:var(--text);border-left-color:var(--h)}}
+.prose{min-width:0;max-width:46rem;font-size:1.0625rem;line-height:1.7}.prose p,.prose li{overflow-wrap:break-word}.prose h2{font-size:1.65rem;margin:2.4rem 0 .8rem}.prose h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+.anchor{margin-left:.4rem;color:var(--muted);text-decoration:none;opacity:0}.prose h2:focus-within .anchor,.prose h2 .anchor:focus{opacity:1}@media (hover:hover){.prose h2:hover .anchor{opacity:1}}
+.prose :not(pre)>code{background:var(--code);padding:.08em .35em;border-radius:5px;font-size:.92em;border:1px solid var(--line)}
+.prose ul,.prose ol{padding-left:1.4rem}.prose li{margin:.3rem 0}.prose blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:4px solid var(--h,var(--accent));background:var(--panel);border-radius:0 10px 10px 0;color:var(--text2)}
+.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;min-width:100%;font-size:.9375rem}.tbl th,.tbl td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}.tbl th{background:var(--panel2)}
+.ex{margin:1.2rem 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.ex figcaption{display:flex;align-items:center;gap:.7rem;padding:0 .4rem 0 .9rem;min-height:44px;background:var(--panel2);border-bottom:1px solid var(--line);color:var(--text2)}.ex figcaption .muted{font-size:.9375rem}
+.copy{margin-left:auto;min-height:44px;min-width:44px;padding:0 .8rem;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;border-radius:8px}@media (hover:hover){.copy:hover{background:var(--panel)}}
+pre{margin:0}.code{margin:0;padding:.9rem 1rem;overflow-x:auto;color:var(--code-text);font-size:.9375rem;line-height:1.6;tab-size:2}.code code{background:none;border:0;padding:0;font-size:inherit}
+pre.plain{background:var(--code);padding:.9rem 1rem;border-radius:12px;overflow-x:auto;border:1px solid var(--line)}
+.t-c{color:var(--tc);font-style:italic}.t-s{color:var(--ts)}.t-n{color:var(--tn)}.t-k{color:var(--tk);font-weight:600}.t-t{color:var(--tt)}.t-f{color:var(--tf)}.t-a{color:var(--ta)}
+.run{border-top:1px dashed var(--line);background:var(--panel)}.run-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .9rem;color:var(--muted);font-size:.9375rem;border-bottom:1px solid var(--line)}
+.exit{padding:.05rem .5rem;border-radius:99px;font-weight:700;font-size:.9375rem;border:1.5px solid currentColor}.exit.ok{color:var(--ts)}.exit.bad{color:var(--tk)}
+.out,.err,.stdin pre{padding:.7rem .9rem;overflow-x:auto;font-size:.9375rem;line-height:1.55;white-space:pre}.out{color:var(--text)}.err{color:var(--tk);border-top:1px dashed var(--line)}.run .none{margin:.5rem .9rem}.stdin{display:flex;gap:.5rem;padding:.3rem .9rem 0;color:var(--muted);font-size:.9375rem}.stdin .lab{padding-top:.7rem}
+.more{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}.more h2{font-size:1.2rem;margin:0 0 .5rem}.more ul{padding-left:1.1rem}.more li{margin:.3rem 0}.more li a{display:inline-flex;align-items:center;min-height:44px}
+.pn{display:grid;gap:.75rem;margin-top:2rem}.pn a{display:grid;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);background:var(--panel);min-height:44px}.pn a.r{text-align:right}.pn b{font-size:1.05rem}
+@media (min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.warn{color:var(--tk)}
+/* terms, search, forms */
+.terms{display:grid;gap:.5rem;margin:0}.terms>div{display:grid;gap:.15rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.terms dt{font-weight:700}.terms dd{margin:0;color:var(--text2)}.terms dd a{display:inline-flex;align-items:center;min-height:44px;margin-right:.5rem}
+@media (min-width:760px){.terms{grid-template-columns:1fr 1fr}}
+.sform input{width:100%;min-height:52px;padding:0 1rem;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:1.125rem}.sform input:focus{border-color:var(--accent)}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--text2);font-size:.9375rem;margin-top:1rem}.foot p{margin:.4rem 0;max-width:52rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.badge,.pill,.tile::before{forced-color-adjust:none}.btn,.tile,.tcard{border:1px solid CanvasText}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Mixins and extensions","description":"Reuse behavior across class hierarchies with mixins, and add members to existing types with extension methods, knowing what each can and cannot do.","educationalLevel":"intermediate","timeRequired":"PT17M","isPartOf":{"@type":"Course","name":"LearnDart"},"url":"https://learndart.shadw.app/classes/mixins-and-extensions"}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="LearnDart, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 16 16 4l12 12-12 12z" fill="var(--t-start)"/><path d="M16 4l12 12H16z" fill="var(--t-apps)" opacity=".85"/></svg><span>Learn<b>Dart</b></span></a>
+<nav class="nav" aria-label="Main"><details class="menu"><summary aria-label="Menu"><span>Menu</span></summary><div class="menu-list"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></details><div class="nav-wide"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></nav>
+<div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="day" aria-pressed="false"><i class="sw sw-day" aria-hidden="true"></i><span>Daylight</span></button><button type="button" data-theme-set="night" aria-pressed="false"><i class="sw sw-night" aria-hidden="true"></i><span>Night</span></button><button type="button" data-theme-set="blueprint" aria-pressed="false"><i class="sw sw-blueprint" aria-hidden="true"></i><span>Blueprint</span></button></div></div></header>
+<main id="main"><section class="pagehead" style="--h:var(--t-classes)"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/classes/">Classes and types</a> / Lesson 3</p><h1>Mixins and extensions</h1><p class="lede">Reuse behavior across class hierarchies with mixins, and add members to existing types with extension methods, knowing what each can and cannot do.</p><p class="meta"><span class="pill">intermediate</span><span class="pill">17 min</span><span class="pill soft">mixin</span><span class="pill soft">mixin class</span><span class="pill soft">on clause</span><span class="pill soft">extension method</span><span class="pill soft">static type</span></p></div></section><div class="wrap lesson" style="--h:var(--t-classes)"><aside class="side"><nav aria-label="In this track"><p class="side-h">Track 04: Classes and types</p><ol><li><a href="/classes/classes-and-constructors" >Classes and constructors</a></li><li><a href="/classes/inheritance-and-interfaces" >Inheritance and interfaces</a></li><li><a href="/classes/mixins-and-extensions" aria-current="page">Mixins and extensions</a></li><li><a href="/classes/enums-and-sealed-classes" >Enums and sealed classes</a></li><li><a href="/classes/extension-types" >Extension types</a></li></ol></nav><nav aria-label="On this page"><p class="side-h">On this page</p><ol><li><a href="#mixins">Mixins</a></li><li><a href="#telling-a-mixin-what-it-can-rely-on">Telling a mixin what it can rely on</a></li><li><a href="#extension-methods">Extension methods</a></li><li><a href="#static-types-decide">Static types decide</a></li><li><a href="#when-names-collide">When names collide</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#try-it">Try it</a></li></ol></nav></aside><article class="prose"><p>Two features let you share code without a deep class tree. A <strong>mixin</strong> packages members that many unrelated classes can reuse. An <strong>extension</strong> adds members to a type you do not own. They look similar, and they solve different problems.</p>
+<h2 id="mixins">Mixins<a class="anchor" href="#mixins" aria-label="Link to this section">#</a></h2><p>The documentation describes mixins as a way of defining code that can be reused in multiple class hierarchies, intended to provide member implementations en masse. A class uses them with <code>with</code>:</p>
+<figure class="ex snip"><figcaption><span class="mono">dart</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">class</span> <span class="t-t">Maestro</span> <span class="t-k">extends</span> <span class="t-t">Person</span> <span class="t-k">with</span> <span class="t-t">Musical</span>, <span class="t-t">Aggressive</span> {}</code></pre></figure><p>You declare one with <code>mixin</code>. A mixin cannot have an <code>extends</code> clause and must not declare any generative constructor. That makes sense: a mixin has no constructor to run, so it cannot take constructor parameters to set up its own fields.</p>
+<p>A class still has exactly one superclass. Mixins add implementation on top of it. The mixin&#39;s type also becomes a supertype of the class, so a <code>Maestro</code> can be passed where a <code>Musical</code> is expected.</p>
+<figure class="ex" id="ex-classes-mixins-basics"><figcaption><span class="mono">mixins-basics.dart</span><span class="muted">56 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">mixin</span> <span class="t-t">Musical</span> {
+  <span class="t-t">bool</span> canPlayPiano = <span class="t-k">false</span>;
+  <span class="t-t">bool</span> canConduct = <span class="t-k">false</span>;
+
+  <span class="t-k">void</span> <span class="t-f">entertainMe</span>() {
+    <span class="t-k">if</span> (canPlayPiano) {
+      <span class="t-f">print</span>(<span class="t-s">'Playing piano'</span>);
+    } <span class="t-k">else</span> <span class="t-k">if</span> (canConduct) {
+      <span class="t-f">print</span>(<span class="t-s">'Waving hands'</span>);
+    } <span class="t-k">else</span> {
+      <span class="t-f">print</span>(<span class="t-s">'Humming to self'</span>);
+    }
+  }
+}
+
+<span class="t-k">mixin</span> <span class="t-t">Aggressive</span> {
+  <span class="t-t">String</span> <span class="t-f">shout</span>() =&gt; <span class="t-s">'HEY'</span>;
+}
+
+<span class="t-k">class</span> <span class="t-t">Person</span> {
+  <span class="t-t">String</span> name;
+  <span class="t-t">Person</span>(<span class="t-k">this</span>.name);
+}
+
+<span class="t-k">class</span> <span class="t-t">Maestro</span> <span class="t-k">extends</span> <span class="t-t">Person</span> <span class="t-k">with</span> <span class="t-t">Musical</span>, <span class="t-t">Aggressive</span> {
+  <span class="t-t">Maestro</span>(<span class="t-k">super</span>.name) {
+    canConduct = <span class="t-k">true</span>;
+  }
+}
+
+<span class="t-c">// With the same method in two mixins, the LAST one listed wins.</span>
+<span class="t-k">mixin</span> <span class="t-t">A</span> {
+  <span class="t-t">String</span> <span class="t-f">who</span>() =&gt; <span class="t-s">'A'</span>;
+}
+
+<span class="t-k">mixin</span> <span class="t-t">B</span> {
+  <span class="t-t">String</span> <span class="t-f">who</span>() =&gt; <span class="t-s">'B'</span>;
+}
+
+<span class="t-k">class</span> <span class="t-t">AB</span> <span class="t-k">with</span> <span class="t-t">A</span>, <span class="t-t">B</span> {}
+
+<span class="t-k">class</span> <span class="t-t">BA</span> <span class="t-k">with</span> <span class="t-t">B</span>, <span class="t-t">A</span> {}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-k">var</span> m = <span class="t-t">Maestro</span>(<span class="t-s">'Ada'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'${m.name} says ${m.shout()}'</span>);
+  m.<span class="t-f">entertainMe</span>();
+  m.canPlayPiano = <span class="t-k">true</span>;
+  m.<span class="t-f">entertainMe</span>();
+
+  <span class="t-f">print</span>(<span class="t-s">'with A, B: ${AB().who()}'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'with B, A: ${BA().who()}'</span>);
+  <span class="t-t">Object</span> o = m;
+  <span class="t-f">print</span>(<span class="t-s">'Maestro is Musical: ${o is Musical}'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'Maestro is Person: ${o is Person}'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run mixins-basics.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">Ada says HEY
+Waving hands
+Playing piano
+with A, B: B
+with B, A: A
+Maestro is Musical: true
+Maestro is Person: true</pre></div></figure>
+<p>When two mixins define the same member, the one listed last wins. In the output, <code>AB</code> (with <code>A, B</code>) answers <code>B</code> and <code>BA</code> answers <code>A</code>.</p>
+<h2 id="telling-a-mixin-what-it-can-rely-on">Telling a mixin what it can rely on<a class="anchor" href="#telling-a-mixin-what-it-can-rely-on" aria-label="Link to this section">#</a></h2><p>A mixin often needs something from the class that uses it. Dart gives you three ways to say so:</p>
+<ul>
+<li><strong>Abstract members.</strong> Declare a method or getter without a body. Any class that uses the mixin must supply it. This is also how a mixin reads state of the class, as <code>NameIdentity</code> does with <code>String get name</code>.</li>
+<li><strong>An <code>implements</code> clause.</strong> The mixin lists an interface it does not implement. Classes that use the mixin must.</li>
+<li><strong>An <code>on</code> clause.</strong> <code>mixin Loud on Animal</code> restricts the mixin to subclasses of <code>Animal</code>, and lets the mixin make <code>super</code> calls that resolve against <code>Animal</code>. The documentation says to use <code>on</code> only if you need a <code>super</code> call inside the mixin.</li>
+</ul>
+<p>A third declaration, <code>mixin class</code>, makes a type that works as both a regular class and a mixin. It needs language version 3.0 and follows the limits of both: no <code>extends</code> or <code>with</code> clause (a mixin rule), and no <code>on</code> clause (a class rule).</p>
+<figure class="ex" id="ex-classes-mixin-requirements"><figcaption><span class="mono">mixin-requirements.dart</span><span class="muted">55 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-c">// A mixin can require members that the using class must provide.</span>
+<span class="t-k">mixin</span> <span class="t-t">NameIdentity</span> {
+  <span class="t-t">String</span> <span class="t-k">get</span> name; <span class="t-c">// abstract: the class supplies it</span>
+
+  <span class="t-a">@override</span>
+  <span class="t-t">int</span> <span class="t-k">get</span> hashCode =&gt; name.hashCode;
+
+  <span class="t-a">@override</span>
+  <span class="t-t">bool</span> <span class="t-k">operator</span> ==(<span class="t-t">Object</span> other) =&gt; other <span class="t-k">is</span> <span class="t-t">NameIdentity</span> &amp;&amp; name == other.name;
+}
+
+<span class="t-k">class</span> <span class="t-t">User</span> <span class="t-k">with</span> <span class="t-t">NameIdentity</span> {
+  <span class="t-a">@override</span>
+  <span class="t-k">final</span> <span class="t-t">String</span> name;
+  <span class="t-t">User</span>(<span class="t-k">this</span>.name);
+}
+
+<span class="t-c">// `on` restricts the mixin to subclasses of Animal and lets it call super.</span>
+<span class="t-k">class</span> <span class="t-t">Animal</span> {
+  <span class="t-t">String</span> <span class="t-f">describe</span>() =&gt; <span class="t-s">'an animal'</span>;
+}
+
+<span class="t-k">mixin</span> <span class="t-t">Loud</span> <span class="t-k">on</span> <span class="t-t">Animal</span> {
+  <span class="t-a">@override</span>
+  <span class="t-t">String</span> <span class="t-f">describe</span>() =&gt; <span class="t-s">'${super.describe()}, loudly'</span>;
+}
+
+<span class="t-k">class</span> <span class="t-t">Dog</span> <span class="t-k">extends</span> <span class="t-t">Animal</span> <span class="t-k">with</span> <span class="t-t">Loud</span> {}
+
+<span class="t-c">// A mixin class works as a class and as a mixin.</span>
+<span class="t-k">mixin</span> <span class="t-k">class</span> <span class="t-t">Logger</span> {
+  <span class="t-k">final</span> <span class="t-t">List</span>&lt;<span class="t-t">String</span>&gt; lines = [];
+  <span class="t-k">void</span> <span class="t-f">log</span>(<span class="t-t">String</span> message) =&gt; lines.<span class="t-f">add</span>(message);
+}
+
+<span class="t-k">class</span> <span class="t-t">Service</span> <span class="t-k">with</span> <span class="t-t">Logger</span> {
+  <span class="t-k">void</span> <span class="t-f">run</span>() {
+    <span class="t-f">log</span>(<span class="t-s">'started'</span>);
+    <span class="t-f">log</span>(<span class="t-s">'finished'</span>);
+  }
+}
+
+<span class="t-k">class</span> <span class="t-t">Plain</span> <span class="t-k">extends</span> <span class="t-t">Logger</span> {}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">print</span>(<span class="t-t">User</span>(<span class="t-s">'ada'</span>) == <span class="t-t">User</span>(<span class="t-s">'ada'</span>));
+  <span class="t-f">print</span>({<span class="t-t">User</span>(<span class="t-s">'ada'</span>), <span class="t-t">User</span>(<span class="t-s">'ada'</span>), <span class="t-t">User</span>(<span class="t-s">'bob'</span>)}.length);
+
+  <span class="t-f">print</span>(<span class="t-t">Dog</span>().<span class="t-f">describe</span>());
+
+  <span class="t-k">var</span> s = <span class="t-t">Service</span>()..<span class="t-f">run</span>();
+  <span class="t-f">print</span>(s.lines);
+  <span class="t-k">var</span> p = <span class="t-t">Plain</span>()..<span class="t-f">log</span>(<span class="t-s">'direct'</span>);
+  <span class="t-f">print</span>(p.lines);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run mixin-requirements.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">true
+2
+an animal, loudly
+[started, finished]
+[direct]</pre></div></figure>
+<p>Run it and check two things. First, two <code>User</code> objects with the same name are equal and collapse to one set element, even though <code>User</code> never wrote <code>==</code> itself. Second, <code>Plain extends Logger</code> uses the same code as a class, while <code>Service with Logger</code> uses it as a mixin.</p>
+<h2 id="extension-methods">Extension methods<a class="anchor" href="#extension-methods" aria-label="Link to this section">#</a></h2><p>An extension adds members to an existing type without changing it or subclassing it. The documentation&#39;s motivating case is turning <code>int.parse(&#39;42&#39;)</code> into <code>&#39;42&#39;.parseInt()</code>. An extension can add methods, getters, setters and operators, and it can also have static fields and helper methods.</p>
+<figure class="ex snip"><figcaption><span class="mono">dart</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">extension</span> <span class="t-t">NumberParsing</span> <span class="t-k">on</span> <span class="t-t">String</span> {
+  <span class="t-t">int</span> <span class="t-f">parseInt</span>() =&gt; <span class="t-t">int</span>.<span class="t-f">parse</span>(<span class="t-k">this</span>);
+}</code></pre></figure><p>Inside the extension, <code>this</code> is the receiver. Extensions can be generic (<code>extension MyFancyList&lt;T&gt; on List&lt;T&gt;</code>), and the type variable is bound from the static type of the receiver at each call. You can omit the name to make an <strong>unnamed extension</strong>, which is visible only in the library that declares it and cannot be applied explicitly.</p>
+<figure class="ex" id="ex-classes-extension-methods"><figcaption><span class="mono">extension-methods.dart</span><span class="muted">39 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">extension</span> <span class="t-t">NumberParsing</span> <span class="t-k">on</span> <span class="t-t">String</span> {
+  <span class="t-t">int</span> <span class="t-f">parseInt</span>() =&gt; <span class="t-t">int</span>.<span class="t-f">parse</span>(<span class="t-k">this</span>);
+  <span class="t-t">double</span> <span class="t-f">parseDouble</span>() =&gt; <span class="t-t">double</span>.<span class="t-f">parse</span>(<span class="t-k">this</span>);
+}
+
+<span class="t-c">// An unnamed extension is visible only in this library.</span>
+<span class="t-k">extension</span> <span class="t-k">on</span> <span class="t-t">String</span> {
+  <span class="t-t">bool</span> <span class="t-k">get</span> isBlank =&gt; <span class="t-f">trim</span>().isEmpty;
+}
+
+<span class="t-k">extension</span> <span class="t-t">MyFancyList</span>&lt;<span class="t-t">T</span>&gt; <span class="t-k">on</span> <span class="t-t">List</span>&lt;<span class="t-t">T</span>&gt; {
+  <span class="t-t">int</span> <span class="t-k">get</span> doubleLength =&gt; length * <span class="t-n">2</span>;
+  <span class="t-t">List</span>&lt;<span class="t-t">T</span>&gt; <span class="t-k">operator</span> -() =&gt; reversed.<span class="t-f">toList</span>();
+  <span class="t-t">List</span>&lt;<span class="t-t">List</span>&lt;<span class="t-t">T</span>&gt;&gt; <span class="t-f">split</span>(<span class="t-t">int</span> at) =&gt; [<span class="t-f">sublist</span>(<span class="t-n">0</span>, at), <span class="t-f">sublist</span>(at)];
+}
+
+<span class="t-k">extension</span> <span class="t-t">IntTimes</span> <span class="t-k">on</span> <span class="t-t">int</span> {
+  <span class="t-t">Iterable</span>&lt;<span class="t-t">int</span>&gt; <span class="t-k">get</span> range =&gt; <span class="t-t">Iterable</span>&lt;<span class="t-t">int</span>&gt;.<span class="t-f">generate</span>(<span class="t-k">this</span>);
+  <span class="t-t">String</span> <span class="t-f">repeat</span>(<span class="t-t">String</span> s) =&gt; s * <span class="t-k">this</span>;
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">print</span>(<span class="t-s">'42'</span>.<span class="t-f">parseInt</span>() + <span class="t-n">1</span>);
+  <span class="t-f">print</span>(<span class="t-s">'2.5'</span>.<span class="t-f">parseDouble</span>() * <span class="t-n">2</span>);
+  <span class="t-f">print</span>(<span class="t-s">'   '</span>.isBlank);
+  <span class="t-f">print</span>(<span class="t-s">'x'</span>.isBlank);
+
+  <span class="t-k">var</span> list = [<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-n">5</span>];
+  <span class="t-f">print</span>(list.doubleLength);
+  <span class="t-f">print</span>(-list);
+  <span class="t-f">print</span>(list.<span class="t-f">split</span>(<span class="t-n">2</span>));
+  <span class="t-f">print</span>([<span class="t-s">'a'</span>, <span class="t-s">'b'</span>].doubleLength);
+
+  <span class="t-f">print</span>(<span class="t-n">3</span>.range.<span class="t-f">toList</span>());
+  <span class="t-f">print</span>(<span class="t-n">3</span>.<span class="t-f">repeat</span>(<span class="t-s">'ab'</span>));
+
+  <span class="t-c">// Applying an extension explicitly, as if it were a wrapper.</span>
+  <span class="t-f">print</span>(<span class="t-t">NumberParsing</span>(<span class="t-s">'7'</span>).<span class="t-f">parseInt</span>());
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run extension-methods.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">43
+5.0
+true
+false
+10
+[5, 4, 3, 2, 1]
+[[1, 2], [3, 4, 5]]
+4
+[0, 1, 2]
+ababab
+7</pre></div></figure>
+<p>An extension is not a mixin: it adds no instance variables and an object does not become a subtype of anything. The documentation says extension methods are resolved statically, so they are as fast as calling a static function.</p>
+<h2 id="static-types-decide">Static types decide<a class="anchor" href="#static-types-decide" aria-label="Link to this section">#</a></h2><p>Because extensions are resolved against the <strong>static type</strong> of the receiver, they do not work on a variable of type <code>dynamic</code>. The call compiles and then fails with <code>NoSuchMethodError</code> when it runs. A <code>var</code> is fine, because inference gives it a real type.</p>
+<p>The static type also chooses between competing extensions. In the next program the same value <code>3</code> is seen as <code>int</code> and as <code>num</code>, and each view finds a different <code>kind</code>.</p>
+<figure class="ex" id="ex-classes-extension-static-types"><figcaption><span class="mono">extension-static-types.dart</span><span class="muted">38 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">extension</span> <span class="t-t">NumberParsing</span> <span class="t-k">on</span> <span class="t-t">String</span> {
+  <span class="t-t">int</span> <span class="t-f">parseInt</span>() =&gt; <span class="t-t">int</span>.<span class="t-f">parse</span>(<span class="t-k">this</span>);
+}
+
+<span class="t-k">extension</span> <span class="t-t">IntKind</span> <span class="t-k">on</span> <span class="t-t">int</span> {
+  <span class="t-t">String</span> <span class="t-k">get</span> kind =&gt; <span class="t-s">'int'</span>;
+}
+
+<span class="t-k">extension</span> <span class="t-t">NumKind</span> <span class="t-k">on</span> <span class="t-t">num</span> {
+  <span class="t-t">String</span> <span class="t-k">get</span> kind =&gt; <span class="t-s">'num'</span>;
+}
+
+<span class="t-k">extension</span> <span class="t-k">on</span> <span class="t-t">String</span>? {
+  <span class="t-t">String</span> <span class="t-k">get</span> orEmpty =&gt; <span class="t-k">this</span> ?? <span class="t-s">''</span>;
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-k">var</span> v = <span class="t-s">'2'</span>;
+  <span class="t-f">print</span>(v.<span class="t-f">parseInt</span>());
+
+  <span class="t-c">// Extensions are resolved against the static type, so dynamic fails.</span>
+  <span class="t-k">dynamic</span> d = <span class="t-s">'2'</span>;
+  <span class="t-k">try</span> {
+    <span class="t-f">print</span>(d.<span class="t-f">parseInt</span>());
+  } <span class="t-k">on</span> <span class="t-t">NoSuchMethodError</span> {
+    <span class="t-f">print</span>(<span class="t-s">'dynamic receiver: NoSuchMethodError'</span>);
+  }
+
+  <span class="t-c">// The same object, two static types, two different extension members.</span>
+  <span class="t-t">int</span> i = <span class="t-n">3</span>;
+  <span class="t-t">num</span> n = <span class="t-n">3</span>;
+  <span class="t-f">print</span>(<span class="t-s">'int variable: ${i.kind}'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'num variable: ${n.kind}'</span>);
+
+  <span class="t-c">// An extension on a nullable type also works on null.</span>
+  <span class="t-t">String</span>? maybe;
+  <span class="t-f">print</span>(<span class="t-s">'length of null as empty: ${maybe.orEmpty.length}'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run extension-static-types.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">2
+dynamic receiver: NoSuchMethodError
+int variable: int
+num variable: num
+length of null as empty: 0</pre></div></figure>
+<h2 id="when-names-collide">When names collide<a class="anchor" href="#when-names-collide" aria-label="Link to this section">#</a></h2><p>If an extension member clashes with an interface member or with another extension, the documentation offers these options:</p>
+<ul>
+<li>Import with <code>show</code> or <code>hide</code> to expose only one of the extensions.</li>
+<li>Apply an extension explicitly, which makes it look like a wrapper class: <code>NumberParsing(&#39;42&#39;).parseInt()</code>.</li>
+<li>If two extensions share a name, import one with a prefix (<code>import &#39;x.dart&#39; as rad;</code>) and write <code>rad.NumberParsing(&#39;42&#39;)</code>.</li>
+</ul>
+<p>You only need the prefix to disambiguate an explicit application. Implicit calls work through a prefixed import.</p>
+<h2 id="common-mistakes">Common mistakes<a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h2><ul>
+<li><strong>Calling an extension on <code>dynamic</code>.</strong> It fails at run time. Give the variable a static type.</li>
+<li><strong>Adding state to a mixin that needs constructor input.</strong> Mixins have no generative constructors. Use an abstract member and let the class supply the value.</li>
+<li><strong>Forgetting that list order matters.</strong> In <code>with A, B</code>, <code>B</code> overrides <code>A</code>.</li>
+<li><strong>Using <code>on</code> when you do not call <code>super</code>.</strong> It restricts users of the mixin for no gain.</li>
+<li><strong>Expecting an extension to override a real member.</strong> When the type already has a member with that name, the type&#39;s own member is used. A quick check with an extension declaring <code>length</code> and <code>toUpperCase</code> on <code>String</code> still called the built-in ones. Give extension members distinct names.</li>
+<li><strong>Expecting extensions to be visible everywhere.</strong> They live in libraries and must be imported, and unnamed ones stay in their own library.</li>
+</ul>
+<h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section">#</a></h2><ol>
+<li>Write a mixin <code>Timestamped</code> with an abstract <code>String get id</code> and a method <code>stamp()</code> that returns the id with a fixed text. Use it in two unrelated classes.</li>
+<li>Add an extension <code>on Iterable&lt;int&gt;</code> with a <code>sum</code> getter and an <code>average</code> that returns <code>null</code> when the iterable is empty.</li>
+<li>Write a mixin with an <code>on Animal</code> clause that calls <code>super.describe()</code>, then try to apply it to a class that does not extend <code>Animal</code>. Read the analyzer&#39;s message.</li>
+</ol>
+<section class="more"><h2>See also</h2><ul><li><a href="/classes/inheritance-and-interfaces">Inheritance and interfaces</a><span class="muted"> Classes and types</span></li><li><a href="/classes/extension-types">Extension types</a><span class="muted"> Classes and types</span></li><li><a href="/collections/generics">Generics</a><span class="muted"> Collections and generics</span></li></ul></section><section class="more"><h2>Sources</h2><p class="muted">Pages read while writing this lesson. A claim not backed by one of them is not in the lesson.</p><ul><li><a rel="noopener" href="https://dart.dev/language/mixins">Mixins</a></li><li><a rel="noopener" href="https://dart.dev/language/extension-methods">Extension methods</a></li><li><a rel="noopener" href="https://dart.dev/language/classes">Classes</a></li><li><a rel="noopener" href="https://dart.dev/language/class-modifiers">Class modifiers</a></li></ul></section><nav class="pn" aria-label="Lesson navigation"><a href="/classes/inheritance-and-interfaces"><span class="muted">Previous</span><b>Inheritance and interfaces</b></a><a class="r" href="/classes/enums-and-sealed-classes"><span class="muted">Next</span><b>Enums and sealed classes</b></a></nav></article></div></main>
+<footer class="foot"><div class="wrap"><p><b>LearnDart</b>: 37 lessons in 9 tracks, 125 examples, each run with Dart SDK version: 3.14.2. <a href="/about">How it is made and what it leaves out</a>.</p><p class="muted">Dart is a trademark of Google LLC; this is an independent learning site, not affiliated with or endorsed by Google. Code in the lessons is MIT licensed. Facts come from dart.dev and api.dart.dev, cited on every lesson.</p></div></footer>
+<script>(function(){
+var root=document.documentElement;
+function paint(){var t=root.dataset.theme;document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===t?'true':'false')})}
+paint();
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.themeSet;try{localStorage.setItem('learndart-theme',b.dataset.themeSet)}catch(e){}paint();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var fig=b.closest('figure');var code=fig&&fig.querySelector('pre.code');if(!code)return;var txt=code.textContent;var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}})});
+var q=document.getElementById('q');if(q){var data=null,res=document.getElementById('sres'),nn=document.getElementById('sres-n');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();if(!data||!v){res.innerHTML='';nn.textContent='';return}var words=v.split(/\s+/);var hits=[];data.forEach(function(l){var s=0;words.forEach(function(w){if(l.t.toLowerCase().indexOf(w)>=0)s+=6;if(l.w.toLowerCase().indexOf(w)>=0)s+=4;if(l.h.toLowerCase().indexOf(w)>=0)s+=3;if(l.s.toLowerCase().indexOf(w)>=0)s+=2;if(l.k.toLowerCase().indexOf(w)>=0)s+=1});if(s)hits.push([s,l])});hits.sort(function(a,b){return b[0]-a[0]});nn.textContent=hits.length+' lesson'+(hits.length===1?'':'s')+' found';res.innerHTML=hits.slice(0,20).map(function(h){var l=h[1];return '<li><a href="'+l.u+'"><span><b>'+esc(l.t)+'</b><span class="sum">'+esc(l.s)+'</span><span class="muted">'+esc(l.k)+'</span></span></a></li>'}).join('')}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p}run()});q.addEventListener('input',run)}
+})();</script></body></html>

@@ -1,0 +1,66 @@
+{
+ "source": {
+  "logo_blue": "#0066B4",
+  "dark_ground": "#0E1117",
+  "light_ground": "#F5F5F5",
+  "site_primary": "#1967D2",
+  "site_accent_light": "#833EF2",
+  "site_accent_dark": "#B07FFF"
+ },
+ "themes": {
+  "day": {
+   "ground": "#F5F5F5",
+   "panel": "#FFFFFF",
+   "tracks": {
+    "start": "#003D5D",
+    "language": "#004232",
+    "null-safety": "#6C3DA6",
+    "classes": "#B4511F",
+    "collections": "#156B05",
+    "async": "#8A256E",
+    "reliable": "#763C3D",
+    "tooling": "#6C6B2E",
+    "apps": "#007B8A"
+   },
+   "min_dE": 30.8,
+   "min_contrast_ground": 4.59,
+   "min_contrast_panel": 5.0
+  },
+  "night": {
+   "ground": "#0E1117",
+   "panel": "#161B22",
+   "tracks": {
+    "start": "#008BCC",
+    "language": "#00F0C1",
+    "null-safety": "#AF8BF6",
+    "classes": "#FB9D51",
+    "collections": "#67F164",
+    "async": "#C086A0",
+    "reliable": "#EE4E61",
+    "tooling": "#94A12B",
+    "apps": "#9FE2EE"
+   },
+   "min_dE": 44.3,
+   "min_contrast_ground": 5.01,
+   "min_contrast_panel": 4.58
+  },
+  "blueprint": {
+   "ground": "#062B4F",
+   "panel": "#0A3B6B",
+   "tracks": {
+    "start": "#00AFFE",
+    "language": "#15FCC9",
+    "null-safety": "#BA92F8",
+    "classes": "#F78A2C",
+    "collections": "#79CF4F",
+    "async": "#FF75B3",
+    "reliable": "#EDB6AF",
+    "tooling": "#F4D742",
+    "apps": "#AFF3FE"
+   },
+   "min_dE": 44.9,
+   "min_contrast_ground": 5.76,
+   "min_contrast_panel": 4.56
+  }
+ }
+}

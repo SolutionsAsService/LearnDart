@@ -1,0 +1,11 @@
+[
+  { "id": "start", "name": "Getting started", "blurb": "What Dart is, how to run it, and the shape of a program.", "lessons": ["what-is-dart", "install-and-run", "hello-dart", "variables-and-types"] },
+  { "id": "language", "name": "The language tour", "blurb": "Strings, numbers, control flow, functions, records and patterns.", "lessons": ["strings-and-numbers", "control-flow", "functions", "records-and-patterns"] },
+  { "id": "null-safety", "name": "Null safety", "blurb": "Why a value can or cannot be null, and how the compiler helps.", "lessons": ["nullable-types", "null-aware-operators", "late-and-required", "type-promotion"] },
+  { "id": "classes", "name": "Classes and types", "blurb": "Objects, inheritance, mixins, enums, sealed classes and extensions.", "lessons": ["classes-and-constructors", "inheritance-and-interfaces", "mixins-and-extensions", "enums-and-sealed-classes", "extension-types"] },
+  { "id": "collections", "name": "Collections and generics", "blurb": "Lists, sets, maps, iterables and generic code.", "lessons": ["lists-sets-and-maps", "collection-literals", "iterables-and-lazy-sequences", "generics"] },
+  { "id": "async", "name": "Async Dart", "blurb": "Futures, streams, the event loop and isolates.", "lessons": ["the-event-loop", "futures-and-async-await", "streams", "isolates-and-concurrency"] },
+  { "id": "reliable", "name": "Errors and tests", "blurb": "Exceptions, assertions, the analyzer, lints and package:test.", "lessons": ["exceptions", "assertions-and-debugging", "analyzer-and-lints", "testing-with-package-test"] },
+  { "id": "tooling", "name": "Tools and packages", "blurb": "The dart command, pub, libraries and how Dart is compiled.", "lessons": ["the-dart-command", "libraries-and-imports", "packages-and-pub", "compilation-targets"] },
+  { "id": "apps", "name": "Building things", "blurb": "Command-line programs, files, JSON, HTTP servers and the road to Flutter.", "lessons": ["command-line-programs", "files-and-streams-of-bytes", "json-and-serialization", "http-servers-and-clients", "dart-and-flutter"] }
+]

@@ -1,0 +1,12 @@
+// The site's only script: theme buttons, copy buttons, and lesson search. Everything works without it except search.
+export const appJs = () => `(function(){
+var root=document.documentElement;
+function paint(){var t=root.dataset.theme;document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===t?'true':'false')})}
+paint();
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.themeSet;try{localStorage.setItem('learndart-theme',b.dataset.themeSet)}catch(e){}paint();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var fig=b.closest('figure');var code=fig&&fig.querySelector('pre.code');if(!code)return;var txt=code.textContent;var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}})});
+var q=document.getElementById('q');if(q){var data=null,res=document.getElementById('sres'),nn=document.getElementById('sres-n');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();if(!data||!v){res.innerHTML='';nn.textContent='';return}var words=v.split(/\\s+/);var hits=[];data.forEach(function(l){var s=0;words.forEach(function(w){if(l.t.toLowerCase().indexOf(w)>=0)s+=6;if(l.w.toLowerCase().indexOf(w)>=0)s+=4;if(l.h.toLowerCase().indexOf(w)>=0)s+=3;if(l.s.toLowerCase().indexOf(w)>=0)s+=2;if(l.k.toLowerCase().indexOf(w)>=0)s+=1});if(s)hits.push([s,l])});hits.sort(function(a,b){return b[0]-a[0]});nn.textContent=hits.length+' lesson'+(hits.length===1?'':'s')+' found';res.innerHTML=hits.slice(0,20).map(function(h){var l=h[1];return '<li><a href="'+l.u+'"><span><b>'+esc(l.t)+'</b><span class="sum">'+esc(l.s)+'</span><span class="muted">'+esc(l.k)+'</span></span></a></li>'}).join('')}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p}run()});q.addEventListener('input',run)}
+})();`;

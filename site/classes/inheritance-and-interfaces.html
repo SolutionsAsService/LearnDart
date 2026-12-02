@@ -1,0 +1,402 @@
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inheritance and interfaces · LearnDart</title><meta name="description" content="Extend classes, override members, implement interfaces, and use class modifiers to say who may subclass or implement your types."><link rel="canonical" href="https://learndart.shadw.app/classes/inheritance-and-interfaces"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0E1117">
+<meta property="og:title" content="Inheritance and interfaces · LearnDart"><meta property="og:description" content="Extend classes, override members, implement interfaces, and use class modifiers to say who may subclass or implement your types."><meta property="og:type" content="website"><meta property="og:url" content="https://learndart.shadw.app/classes/inheritance-and-interfaces"><meta property="og:image" content="https://learndart.shadw.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('learndart-theme');if(!t||!/^(day|night|blueprint)$/.test(t))t=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.dataset.theme=t}catch(e){}</script><style>
+:root,:root[data-theme=night]{--bg:#0E1117;--panel:#161B22;--panel2:#1D242D;--text:#E6EDF3;--text2:#B7C2CE;--muted:#93A0AE;--line:#2B3440;--code:#0B0F14;--code-text:#E6EDF3;--accent:#4FB4F2;--accent-ink:#06121C;--tk:#FF7B9C;--ts:#8FE388;--tn:#FFB86B;--tt:#6CC5FF;--tf:#C3A6FF;--tc:#8794A3;--ta:#F2CC60;color-scheme:dark;--t-start:#008BCC;--t-language:#00F0C1;--t-null-safety:#AF8BF6;--t-classes:#FB9D51;--t-collections:#67F164;--t-async:#C086A0;--t-reliable:#EE4E61;--t-tooling:#94A12B;--t-apps:#9FE2EE}
+:root[data-theme=day]{--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}
+:root[data-theme=blueprint]{--bg:#062B4F;--panel:#0A3B6B;--panel2:#0E4A83;--text:#EAF4FF;--text2:#C2DAF3;--muted:#A5C4E3;--line:#2A5C93;--code:#041E38;--code-text:#EAF4FF;--accent:#7DD3FF;--accent-ink:#04223D;--tk:#FFA3C0;--ts:#A7F0A0;--tn:#FFCF8A;--tt:#8FD8FF;--tf:#D7C2FF;--tc:#9DBBDB;--ta:#FFE08A;color-scheme:dark;--t-start:#00AFFE;--t-language:#15FCC9;--t-null-safety:#BA92F8;--t-classes:#F78A2C;--t-collections:#79CF4F;--t-async:#FF75B3;--t-reliable:#EDB6AF;--t-tooling:#F4D742;--t-apps:#AFF3FE}
+@media (prefers-color-scheme: light){:root:not([data-theme]){--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.62 "Google Sans Text","Google Sans",Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;min-height:100svh}
+body[data-theme]{}
+:root[data-theme=blueprint] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;background-attachment:local}
+:root[data-theme=blueprint] body{background-image:linear-gradient(rgba(125,211,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,255,.07) 1px,transparent 1px)}
+.mono,code,pre,kbd{font-family:"Google Sans Code","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 1rem}
+h1,h2,h3{font-family:"Google Sans Display","Google Sans",Roboto,"Segoe UI",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.75rem 1rem;z-index:50}.skip:focus{left:.5rem;top:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}.mono{font-size:.9375rem}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:.4rem .75rem;min-height:3.5rem;flex-wrap:nowrap;padding-top:.25rem;padding-bottom:.25rem}
+.brand{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--text);text-decoration:none;font-size:1.1rem;font-weight:500;white-space:nowrap}@media (min-width:640px){.brand{font-size:1.25rem;gap:.5rem}}.brand b{color:var(--accent);font-weight:700}
+.nav{margin-left:auto;display:flex;align-items:center}.nav-wide{display:none;gap:.25rem}.nav-wide a,.menu-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;color:var(--text2);text-decoration:none;border-radius:8px}
+.menu{position:relative}.menu summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .7rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text);background:var(--panel)}.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;right:0;top:calc(100% + .35rem);min-width:13rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.35rem;display:grid;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.themes{display:flex;gap:.1rem;padding:.15rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.themes button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;min-width:44px;justify-content:center;padding:0 .6rem;border:0;border-radius:9px;background:transparent;color:var(--text2);font:inherit;font-size:.9375rem;cursor:pointer}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}.themes button span{display:none}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:inline-block}.sw-day{background:#F5F5F5}.sw-night{background:#0E1117}.sw-blueprint{background:#0A3B6B}
+@media (hover:hover){.nav-wide a:hover,.menu-list a:hover{background:var(--panel2);color:var(--text)}.themes button:hover{background:var(--panel2)}.themes button[aria-pressed=true]:hover{background:var(--accent)}}
+@media (min-width:640px){.themes button span{display:inline}}
+@media (min-width:900px){.menu{display:none}.nav-wide{display:flex}}
+/* hero */
+.hero{border-bottom:1px solid var(--line);padding:.9rem 0 1.1rem}
+.hero-grid{display:grid;gap:.8rem;align-items:center}
+.eyebrow{margin:0 0 .3rem;font-size:.9375rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(2rem,9vw,4.4rem);font-weight:700;line-height:1.02}
+.run-word{color:var(--t-start);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--t-start) 30%,transparent) 68%)}
+.lede{font-size:clamp(1.0625rem,2.4vw,1.25rem);color:var(--text2);margin:.85rem 0 0;max-width:38rem;line-height:1.5}
+.hero .lede{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.btn .long{display:none}@media (min-width:640px){.btn .long{display:inline}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (hover:hover){.btn:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.08)}}
+.facts{display:flex;gap:.9rem 1.1rem;flex-wrap:wrap;list-style:none;padding:0;margin:.7rem 0 0;color:var(--text2);font-size:.9375rem}.facts b{font-size:1.25rem;color:var(--text);margin-right:.25rem;font-family:"Google Sans Display",system-ui,sans-serif}
+.poster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.tile{--h:var(--t-start);position:relative;display:flex;flex-direction:column;gap:.15rem;min-height:5.2rem;padding:.45rem .55rem;border-radius:14px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--h) 55%,var(--line));text-decoration:none;color:var(--text);overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--h)}
+.tile-n{margin-top:.2rem;font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.05rem;color:var(--h)}
+.tile-name{font-weight:600;line-height:1.15;font-size:.9375rem}.tile-meta{font-size:.9375rem;color:var(--muted)}.tile-out{display:none}
+@media (hover:hover){.tile:hover{background:var(--panel2);border-color:var(--h)}}
+@media (min-width:900px){
+ .hero{padding:2rem 0 2.25rem}.facts{font-size:1rem;margin-top:1rem}.facts b{font-size:1.5rem}.cta{margin-top:1rem}.hero .lede{display:block}.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.2rem}
+ .poster{gap:.7rem}.tile{min-height:9.6rem;padding:.8rem .9rem}.tile-n{font-size:1.4rem}.tile-name{font-size:1.1rem}
+ .tile-out{display:block;margin-top:auto;padding:.4rem .5rem;border-radius:8px;background:var(--code);color:var(--code-text);font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile-out i{color:var(--h);font-style:normal}
+}
+@media (min-width:640px) and (max-width:899px){.hero .lede{display:block}.tile{min-height:7.2rem}}
+/* sections */
+.block{padding:2.5rem 1rem}.block h2{font-size:clamp(1.6rem,4vw,2.3rem)}.lede2{color:var(--text2);max-width:40rem;margin:.6rem 0 1.5rem}
+.track-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.tcard{--h:var(--t-start);padding:1rem 1.1rem 1.1rem;border-radius:16px;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--h)}
+.tcard header{display:flex;align-items:center;gap:.6rem}.tcard h3{font-size:1.25rem}.tcard h3 a{color:var(--text);text-decoration:none}.tcard p{color:var(--text2);margin:.5rem 0}
+.tcard ol{margin:.25rem 0 0;padding:0;list-style:none}.tcard li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;border-top:1px solid var(--line)}.tcard li a{display:flex;align-items:center;min-height:44px;flex:1;color:var(--text);text-decoration:none}.tcard li .muted{font-size:.9375rem;white-space:nowrap}
+@media (hover:hover){.tcard li a:hover{color:var(--h);text-decoration:underline}}
+.badge{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .35rem;border-radius:9px;background:var(--h);color:var(--bg);font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:.9375rem}
+.badge.big{min-width:3rem;height:3rem;font-size:1.2rem;margin-right:.7rem;vertical-align:.12em}
+.how{display:grid;gap:1.5rem;margin-top:1.25rem}.how>div:first-child p{color:var(--text2)}.plain-list{padding-left:1.1rem;color:var(--text2)}.plain-list li{margin:.35rem 0}
+@media (min-width:900px){.how{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+/* page heads and lists */
+.pagehead{--h:var(--t-start);padding:1.6rem 0 1.4rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--h) 14%,transparent),transparent)}
+.pagehead h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:700}.crumbs{margin:0 0 .6rem;color:var(--muted);font-size:.9375rem}.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0}.pill{display:inline-block;padding:.2rem .65rem;border-radius:99px;background:var(--h);color:var(--bg);font-size:.9375rem;font-weight:600}.pill.soft{background:var(--panel);color:var(--text2);border:1px solid var(--line);font-weight:500}
+.lesson-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}.lesson-list li a{display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-left:6px solid var(--h,var(--t-start));border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);min-height:44px}
+.lesson-list .ln{font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.4rem;color:var(--h,var(--t-start));min-width:1.6rem}.lesson-list b{display:block;font-size:1.1rem}.lesson-list .sum{display:block;color:var(--text2);margin:.2rem 0}
+@media (hover:hover){.lesson-list li a:hover{background:var(--panel2)}}
+.trackbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 0}.trackbar a{--h:var(--t-start);display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .8rem 0 .5rem;border:1px solid var(--line);border-radius:12px;color:var(--text2);text-decoration:none;background:var(--panel)}.trackbar a[aria-current]{border-color:var(--h);color:var(--text)}
+/* lesson */
+.lesson{display:grid;gap:1.5rem;padding-top:1.5rem;padding-bottom:3rem}
+.side{display:none}
+@media (min-width:1000px){.lesson{grid-template-columns:15.5rem minmax(0,1fr);gap:2.5rem}.side{display:block;position:sticky;top:5rem;align-self:start;max-height:calc(100svh - 6rem);overflow:auto}}
+.side-h{font-size:.9375rem;font-weight:700;color:var(--muted);margin:0 0 .3rem;text-transform:uppercase;letter-spacing:.04em}.side nav{margin-bottom:1.4rem}.side ol{list-style:none;padding:0;margin:0}.side a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;border-left:3px solid var(--line);color:var(--text2);text-decoration:none;font-size:.9375rem}.side a[aria-current]{border-left-color:var(--h);color:var(--text);font-weight:600}
+@media (hover:hover){.side a:hover{color:var(--text);border-left-color:var(--h)}}
+.prose{min-width:0;max-width:46rem;font-size:1.0625rem;line-height:1.7}.prose p,.prose li{overflow-wrap:break-word}.prose h2{font-size:1.65rem;margin:2.4rem 0 .8rem}.prose h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+.anchor{margin-left:.4rem;color:var(--muted);text-decoration:none;opacity:0}.prose h2:focus-within .anchor,.prose h2 .anchor:focus{opacity:1}@media (hover:hover){.prose h2:hover .anchor{opacity:1}}
+.prose :not(pre)>code{background:var(--code);padding:.08em .35em;border-radius:5px;font-size:.92em;border:1px solid var(--line)}
+.prose ul,.prose ol{padding-left:1.4rem}.prose li{margin:.3rem 0}.prose blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:4px solid var(--h,var(--accent));background:var(--panel);border-radius:0 10px 10px 0;color:var(--text2)}
+.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;min-width:100%;font-size:.9375rem}.tbl th,.tbl td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}.tbl th{background:var(--panel2)}
+.ex{margin:1.2rem 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.ex figcaption{display:flex;align-items:center;gap:.7rem;padding:0 .4rem 0 .9rem;min-height:44px;background:var(--panel2);border-bottom:1px solid var(--line);color:var(--text2)}.ex figcaption .muted{font-size:.9375rem}
+.copy{margin-left:auto;min-height:44px;min-width:44px;padding:0 .8rem;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;border-radius:8px}@media (hover:hover){.copy:hover{background:var(--panel)}}
+pre{margin:0}.code{margin:0;padding:.9rem 1rem;overflow-x:auto;color:var(--code-text);font-size:.9375rem;line-height:1.6;tab-size:2}.code code{background:none;border:0;padding:0;font-size:inherit}
+pre.plain{background:var(--code);padding:.9rem 1rem;border-radius:12px;overflow-x:auto;border:1px solid var(--line)}
+.t-c{color:var(--tc);font-style:italic}.t-s{color:var(--ts)}.t-n{color:var(--tn)}.t-k{color:var(--tk);font-weight:600}.t-t{color:var(--tt)}.t-f{color:var(--tf)}.t-a{color:var(--ta)}
+.run{border-top:1px dashed var(--line);background:var(--panel)}.run-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .9rem;color:var(--muted);font-size:.9375rem;border-bottom:1px solid var(--line)}
+.exit{padding:.05rem .5rem;border-radius:99px;font-weight:700;font-size:.9375rem;border:1.5px solid currentColor}.exit.ok{color:var(--ts)}.exit.bad{color:var(--tk)}
+.out,.err,.stdin pre{padding:.7rem .9rem;overflow-x:auto;font-size:.9375rem;line-height:1.55;white-space:pre}.out{color:var(--text)}.err{color:var(--tk);border-top:1px dashed var(--line)}.run .none{margin:.5rem .9rem}.stdin{display:flex;gap:.5rem;padding:.3rem .9rem 0;color:var(--muted);font-size:.9375rem}.stdin .lab{padding-top:.7rem}
+.more{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}.more h2{font-size:1.2rem;margin:0 0 .5rem}.more ul{padding-left:1.1rem}.more li{margin:.3rem 0}.more li a{display:inline-flex;align-items:center;min-height:44px}
+.pn{display:grid;gap:.75rem;margin-top:2rem}.pn a{display:grid;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);background:var(--panel);min-height:44px}.pn a.r{text-align:right}.pn b{font-size:1.05rem}
+@media (min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.warn{color:var(--tk)}
+/* terms, search, forms */
+.terms{display:grid;gap:.5rem;margin:0}.terms>div{display:grid;gap:.15rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.terms dt{font-weight:700}.terms dd{margin:0;color:var(--text2)}.terms dd a{display:inline-flex;align-items:center;min-height:44px;margin-right:.5rem}
+@media (min-width:760px){.terms{grid-template-columns:1fr 1fr}}
+.sform input{width:100%;min-height:52px;padding:0 1rem;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:1.125rem}.sform input:focus{border-color:var(--accent)}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--text2);font-size:.9375rem;margin-top:1rem}.foot p{margin:.4rem 0;max-width:52rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.badge,.pill,.tile::before{forced-color-adjust:none}.btn,.tile,.tcard{border:1px solid CanvasText}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Inheritance and interfaces","description":"Extend classes, override members, implement interfaces, and use class modifiers to say who may subclass or implement your types.","educationalLevel":"intermediate","timeRequired":"PT18M","isPartOf":{"@type":"Course","name":"LearnDart"},"url":"https://learndart.shadw.app/classes/inheritance-and-interfaces"}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="LearnDart, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 16 16 4l12 12-12 12z" fill="var(--t-start)"/><path d="M16 4l12 12H16z" fill="var(--t-apps)" opacity=".85"/></svg><span>Learn<b>Dart</b></span></a>
+<nav class="nav" aria-label="Main"><details class="menu"><summary aria-label="Menu"><span>Menu</span></summary><div class="menu-list"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></details><div class="nav-wide"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></nav>
+<div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="day" aria-pressed="false"><i class="sw sw-day" aria-hidden="true"></i><span>Daylight</span></button><button type="button" data-theme-set="night" aria-pressed="false"><i class="sw sw-night" aria-hidden="true"></i><span>Night</span></button><button type="button" data-theme-set="blueprint" aria-pressed="false"><i class="sw sw-blueprint" aria-hidden="true"></i><span>Blueprint</span></button></div></div></header>
+<main id="main"><section class="pagehead" style="--h:var(--t-classes)"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/classes/">Classes and types</a> / Lesson 2</p><h1>Inheritance and interfaces</h1><p class="lede">Extend classes, override members, implement interfaces, and use class modifiers to say who may subclass or implement your types.</p><p class="meta"><span class="pill">intermediate</span><span class="pill">18 min</span><span class="pill soft">subclass</span><span class="pill soft">override</span><span class="pill soft">abstract class</span><span class="pill soft">implicit interface</span><span class="pill soft">class modifier</span></p></div></section><div class="wrap lesson" style="--h:var(--t-classes)"><aside class="side"><nav aria-label="In this track"><p class="side-h">Track 04: Classes and types</p><ol><li><a href="/classes/classes-and-constructors" >Classes and constructors</a></li><li><a href="/classes/inheritance-and-interfaces" aria-current="page">Inheritance and interfaces</a></li><li><a href="/classes/mixins-and-extensions" >Mixins and extensions</a></li><li><a href="/classes/enums-and-sealed-classes" >Enums and sealed classes</a></li><li><a href="/classes/extension-types" >Extension types</a></li></ol></nav><nav aria-label="On this page"><p class="side-h">On this page</p><ol><li><a href="#extending-a-class">Extending a class</a></li><li><a href="#what-an-override-must-match">What an override must match</a></li><li><a href="#implicit-interfaces">Implicit interfaces</a></li><li><a href="#class-modifiers">Class modifiers</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#try-it">Try it</a></li></ol></nav></aside><article class="prose"><p>Inheritance lets one class reuse and specialize another. Interfaces let a class promise a set of members without taking any code from the type it promises to match. Dart supports both, and since language version 3.0 a library can also limit how outsiders use its classes.</p>
+<h2 id="extending-a-class">Extending a class<a class="anchor" href="#extending-a-class" aria-label="Link to this section">#</a></h2><p>Use <code>extends</code> to make a <strong>subclass</strong>, and <code>super</code> to refer to the superclass. Every class except <code>Object</code> has exactly one superclass.</p>
+<p>A subclass <strong>overrides</strong> an instance method, getter, setter or operator by declaring one with the same name. The <code>@override</code> annotation is optional but worth writing: the analyzer then tells you when the name does not match anything in the superclass.</p>
+<p>An abstract class cannot be constructed, and it may declare members without bodies. A subclass that is not itself abstract has to supply them. Declaring a class <code>abstract</code> is how you say &quot;this is a base for others&quot;.</p>
+<figure class="ex" id="ex-classes-shapes-extends"><figcaption><span class="mono">shapes-extends.dart</span><span class="muted">45 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">import</span> <span class="t-s">'dart:math'</span>;
+
+<span class="t-k">abstract</span> <span class="t-k">class</span> <span class="t-t">Shape</span> {
+  <span class="t-k">final</span> <span class="t-t">String</span> name;
+  <span class="t-t">Shape</span>(<span class="t-k">this</span>.name);
+
+  <span class="t-t">double</span> <span class="t-k">get</span> area; <span class="t-c">// abstract: subclasses must provide it</span>
+
+  <span class="t-t">String</span> <span class="t-f">describe</span>() =&gt; <span class="t-s">'$name with area ${area.toStringAsFixed(2)}'</span>;
+}
+
+<span class="t-k">class</span> <span class="t-t">Circle</span> <span class="t-k">extends</span> <span class="t-t">Shape</span> {
+  <span class="t-k">final</span> <span class="t-t">double</span> radius;
+  <span class="t-t">Circle</span>(<span class="t-k">this</span>.radius) : <span class="t-k">super</span>(<span class="t-s">'circle'</span>);
+
+  <span class="t-a">@override</span>
+  <span class="t-t">double</span> <span class="t-k">get</span> area =&gt; pi * radius * radius;
+}
+
+<span class="t-k">class</span> <span class="t-t">Rectangle</span> <span class="t-k">extends</span> <span class="t-t">Shape</span> {
+  <span class="t-k">final</span> <span class="t-t">double</span> width, height;
+  <span class="t-t">Rectangle</span>(<span class="t-k">this</span>.width, <span class="t-k">this</span>.height) : <span class="t-k">super</span>(<span class="t-s">'rectangle'</span>);
+
+  <span class="t-a">@override</span>
+  <span class="t-t">double</span> <span class="t-k">get</span> area =&gt; width * height;
+}
+
+<span class="t-k">class</span> <span class="t-t">Square</span> <span class="t-k">extends</span> <span class="t-t">Rectangle</span> {
+  <span class="t-t">Square</span>(<span class="t-t">double</span> side) : <span class="t-k">super</span>(side, side);
+
+  <span class="t-a">@override</span>
+  <span class="t-t">String</span> <span class="t-f">describe</span>() =&gt; <span class="t-s">'square! ${super.describe()}'</span>;
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-t">List</span>&lt;<span class="t-t">Shape</span>&gt; shapes = [<span class="t-t">Circle</span>(<span class="t-n">1.5</span>), <span class="t-t">Rectangle</span>(<span class="t-n">2</span>, <span class="t-n">3</span>), <span class="t-t">Square</span>(<span class="t-n">4</span>)];
+  <span class="t-k">for</span> (<span class="t-k">final</span> s <span class="t-k">in</span> shapes) {
+    <span class="t-f">print</span>(s.<span class="t-f">describe</span>());
+  }
+  <span class="t-k">var</span> square = shapes.last;
+  <span class="t-f">print</span>(<span class="t-s">'square is Rectangle: ${square is Rectangle}'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'square is Circle: ${square is Circle}'</span>);
+  <span class="t-k">var</span> sorted = shapes.<span class="t-f">toList</span>()..<span class="t-f">sort</span>((a, b) =&gt; b.area.<span class="t-f">compareTo</span>(a.area));
+  <span class="t-f">print</span>(<span class="t-s">'largest: ${sorted.first.describe()}'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run shapes-extends.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">circle with area 7.07
+rectangle with area 6.00
+square! rectangle with area 16.00
+square is Rectangle: true
+square is Circle: false
+largest: square! rectangle with area 16.00</pre></div></figure>
+<p>Read the constructors carefully. <code>Circle</code> and <code>Rectangle</code> call <code>super(&#39;...&#39;)</code> to give <code>Shape</code> its name. <code>Square</code> passes its one <code>side</code> to <code>Rectangle</code>&#39;s constructor twice. Since a subclass does not inherit constructors, each class declares the ones it needs, and a subclass constructor must call a constructor of its superclass, either implicitly or explicitly after a colon.</p>
+<p><strong>Super parameters</strong> forward values without repeating them: <code>Vector3d(super.x, super.y, this.z)</code>. They need language version 2.17, and you cannot combine them with redirecting constructors.</p>
+<h2 id="what-an-override-must-match">What an override must match<a class="anchor" href="#what-an-override-must-match" aria-label="Link to this section">#</a></h2><p>An overriding method has to fit the one it replaces:</p>
+<ul>
+<li>The return type is the same or a subtype of the overridden return type.</li>
+<li>Each parameter type is the same or a supertype of the overridden parameter type.</li>
+<li>If the original takes <em>n</em> positional parameters, the override takes <em>n</em> too.</li>
+<li>A generic method cannot override a non-generic one, and the reverse.</li>
+</ul>
+<p>The rules exist so that code written against the superclass still works with any subclass. You may narrow a parameter type with the <code>covariant</code> keyword, but that moves a possible error to run time, so use it only when you can guarantee it will not happen.</p>
+<p>If you override <code>==</code>, also override <code>hashCode</code>, so that equal objects have equal hash codes. The next program does both for a small value class and shows a covariant return type.</p>
+<figure class="ex" id="ex-classes-equality-and-overrides"><figcaption><span class="mono">equality-and-overrides.dart</span><span class="muted">60 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">class</span> <span class="t-t">Money</span> {
+  <span class="t-k">final</span> <span class="t-t">int</span> cents;
+  <span class="t-k">final</span> <span class="t-t">String</span> currency;
+
+  <span class="t-k">const</span> <span class="t-t">Money</span>(<span class="t-k">this</span>.cents, <span class="t-k">this</span>.currency);
+
+  <span class="t-c">// If you override ==, override hashCode to agree with it.</span>
+  <span class="t-a">@override</span>
+  <span class="t-t">bool</span> <span class="t-k">operator</span> ==(<span class="t-t">Object</span> other) =&gt;
+      other <span class="t-k">is</span> <span class="t-t">Money</span> &amp;&amp; other.cents == cents &amp;&amp; other.currency == currency;
+
+  <span class="t-a">@override</span>
+  <span class="t-t">int</span> <span class="t-k">get</span> hashCode =&gt; <span class="t-t">Object</span>.<span class="t-f">hash</span>(cents, currency);
+
+  <span class="t-t">Money</span> <span class="t-k">operator</span> +(<span class="t-t">Money</span> other) {
+    <span class="t-k">if</span> (other.currency != currency) {
+      <span class="t-k">throw</span> <span class="t-t">ArgumentError</span>(<span class="t-s">'currency mismatch: $currency vs ${other.currency}'</span>);
+    }
+    <span class="t-k">return</span> <span class="t-t">Money</span>(cents + other.cents, currency);
+  }
+
+  <span class="t-a">@override</span>
+  <span class="t-t">String</span> <span class="t-f">toString</span>() {
+    <span class="t-k">final</span> units = (cents ~/ <span class="t-n">100</span>).<span class="t-f">toString</span>();
+    <span class="t-k">final</span> rest = (cents % <span class="t-n">100</span>).<span class="t-f">toString</span>().<span class="t-f">padLeft</span>(<span class="t-n">2</span>, <span class="t-s">'0'</span>);
+    <span class="t-k">return</span> <span class="t-s">'$units.$rest $currency'</span>;
+  }
+}
+
+<span class="t-k">class</span> <span class="t-t">Animal</span> {
+  <span class="t-t">String</span> <span class="t-f">sound</span>() =&gt; <span class="t-s">'...'</span>;
+  <span class="t-t">Object</span>? <span class="t-f">pick</span>() =&gt; <span class="t-s">'animal'</span>;
+}
+
+<span class="t-k">class</span> <span class="t-t">Dog</span> <span class="t-k">extends</span> <span class="t-t">Animal</span> {
+  <span class="t-a">@override</span>
+  <span class="t-t">String</span> <span class="t-f">sound</span>() =&gt; <span class="t-s">'woof'</span>;
+
+  <span class="t-c">// A covariant return type: a subtype of the overridden return type.</span>
+  <span class="t-a">@override</span>
+  <span class="t-t">String</span> <span class="t-f">pick</span>() =&gt; <span class="t-s">'dog'</span>;
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-k">var</span> a = <span class="t-t">Money</span>(<span class="t-n">250</span>, <span class="t-s">'EUR'</span>);
+  <span class="t-k">var</span> b = <span class="t-t">Money</span>(<span class="t-n">250</span>, <span class="t-s">'EUR'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'a == b: ${a == b}'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'identical: ${identical(a, b)}'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'same hashCode: ${a.hashCode == b.hashCode}'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'set size: ${{a, b}.length}'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'sum: ${a + b}'</span>);
+  <span class="t-k">try</span> {
+    a + <span class="t-t">Money</span>(<span class="t-n">1</span>, <span class="t-s">'USD'</span>);
+  } <span class="t-k">on</span> <span class="t-t">ArgumentError</span> <span class="t-k">catch</span> (e) {
+    <span class="t-f">print</span>(<span class="t-s">'error: ${e.message}'</span>);
+  }
+
+  <span class="t-t">Animal</span> pet = <span class="t-t">Dog</span>();
+  <span class="t-f">print</span>(<span class="t-s">'${pet.sound()} ${pet.pick()}'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run equality-and-overrides.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">a == b: true
+identical: false
+same hashCode: true
+set size: 1
+sum: 5.00 EUR
+error: currency mismatch: EUR vs USD
+woof dog</pre></div></figure>
+<p><code>Dog.pick()</code> returns a <code>String</code> where <code>Animal.pick()</code> returns <code>Object?</code>. That is allowed because <code>String</code> is a subtype of <code>Object?</code>.</p>
+<h2 id="implicit-interfaces">Implicit interfaces<a class="anchor" href="#implicit-interfaces" aria-label="Link to this section">#</a></h2><p>Every class defines an <strong>implicit interface</strong>: all of its instance members, plus those of any interfaces it implements. A class can implement another class&#39;s interface with <code>implements</code> and then has to provide every member itself, because no code is inherited.</p>
+<p>This is useful when you want a different implementation behind the same API, such as a test double or an alternative backend. A class can list several interfaces after <code>implements</code>.</p>
+<figure class="ex" id="ex-classes-implicit-interfaces"><figcaption><span class="mono">implicit-interfaces.dart</span><span class="muted">54 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">class</span> <span class="t-t">Person</span> {
+  <span class="t-k">final</span> <span class="t-t">String</span> _name;
+  <span class="t-t">Person</span>(<span class="t-k">this</span>._name);
+
+  <span class="t-t">String</span> <span class="t-f">greet</span>(<span class="t-t">String</span> who) =&gt; <span class="t-s">'Hello, $who. I am $_name.'</span>;
+}
+
+<span class="t-c">// Impostor takes only the interface of Person, none of its code.</span>
+<span class="t-k">class</span> <span class="t-t">Impostor</span> <span class="t-k">implements</span> <span class="t-t">Person</span> {
+  <span class="t-a">@override</span>
+  <span class="t-t">String</span> <span class="t-k">get</span> _name =&gt; <span class="t-s">''</span>;
+
+  <span class="t-a">@override</span>
+  <span class="t-t">String</span> <span class="t-f">greet</span>(<span class="t-t">String</span> who) =&gt; <span class="t-s">'Hi $who. Do you know who I am?'</span>;
+}
+
+<span class="t-k">abstract</span> <span class="t-k">interface</span> <span class="t-k">class</span> <span class="t-t">Printer</span> {
+  <span class="t-k">void</span> <span class="t-f">printLine</span>(<span class="t-t">String</span> text);
+}
+
+<span class="t-k">abstract</span> <span class="t-k">interface</span> <span class="t-k">class</span> <span class="t-t">Counter</span> {
+  <span class="t-t">int</span> <span class="t-k">get</span> count;
+}
+
+<span class="t-c">// A class can implement several interfaces.</span>
+<span class="t-k">class</span> <span class="t-t">ConsolePrinter</span> <span class="t-k">implements</span> <span class="t-t">Printer</span>, <span class="t-t">Counter</span> {
+  <span class="t-t">int</span> _lines = <span class="t-n">0</span>;
+
+  <span class="t-a">@override</span>
+  <span class="t-t">int</span> <span class="t-k">get</span> count =&gt; _lines;
+
+  <span class="t-a">@override</span>
+  <span class="t-k">void</span> <span class="t-f">printLine</span>(<span class="t-t">String</span> text) {
+    _lines++;
+    <span class="t-f">print</span>(<span class="t-s">'$_lines: $text'</span>);
+  }
+}
+
+<span class="t-t">String</span> <span class="t-f">greetBob</span>(<span class="t-t">Person</span> person) =&gt; person.<span class="t-f">greet</span>(<span class="t-s">'Bob'</span>);
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">print</span>(<span class="t-f">greetBob</span>(<span class="t-t">Person</span>(<span class="t-s">'Kathy'</span>)));
+  <span class="t-f">print</span>(<span class="t-f">greetBob</span>(<span class="t-t">Impostor</span>()));
+
+  <span class="t-k">var</span> p = <span class="t-t">ConsolePrinter</span>();
+  p.<span class="t-f">printLine</span>(<span class="t-s">'first'</span>);
+  p.<span class="t-f">printLine</span>(<span class="t-s">'second'</span>);
+  <span class="t-t">Printer</span> asPrinter = p;
+  asPrinter.<span class="t-f">printLine</span>(<span class="t-s">'third'</span>);
+  <span class="t-t">Counter</span> asCounter = p;
+  <span class="t-f">print</span>(<span class="t-s">'counted ${asCounter.count} lines'</span>);
+  <span class="t-t">Object</span> o = p;
+  <span class="t-f">print</span>(<span class="t-s">'as Object: is Printer ${o is Printer}, is Counter ${o is Counter}'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run implicit-interfaces.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">Hello, Bob. I am Kathy.
+Hi Bob. Do you know who I am?
+1: first
+2: second
+3: third
+counted 3 lines
+as Object: is Printer true, is Counter true</pre></div></figure>
+<p>In that program, <code>Impostor</code> overrides the private <code>_name</code> getter as well, because a private member is part of the interface inside its own library.</p>
+<h2 id="class-modifiers">Class modifiers<a class="anchor" href="#class-modifiers" aria-label="Link to this section">#</a></h2><p>By default, any library can construct, extend and implement a class. Class modifiers, available from language version 3.0 (<code>abstract</code> itself is older), let the library author narrow that. The documentation describes them like this:</p>
+<div class="tbl"><table><thead><tr><th>Modifier</th><th>Other libraries can construct</th><th>extend</th><th>implement</th></tr></thead><tbody><tr><td>none</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><code>abstract</code></td><td>no</td><td>yes</td><td>yes</td></tr><tr><td><code>base</code></td><td>yes</td><td>yes (subclass must be <code>base</code>, <code>final</code> or <code>sealed</code>)</td><td>no</td></tr><tr><td><code>interface</code></td><td>yes</td><td>no</td><td>yes</td></tr><tr><td><code>abstract interface</code></td><td>no</td><td>no</td><td>yes</td></tr><tr><td><code>final</code></td><td>yes</td><td>no</td><td>no</td></tr><tr><td><code>sealed</code></td><td>no (implicitly abstract)</td><td>no</td><td>no</td></tr></tbody></table></div><p>Restrictions apply to <em>other</em> libraries. Within the library that declares the class, you can still extend or implement a <code>final</code> or <code>interface</code> class, so a single-file program cannot show the errors. The next program shows what the modifiers still permit inside one file. From a second library, the documentation shows errors like these:</p>
+<figure class="ex snip"><figcaption><span class="mono">dart</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-c">// b.dart, importing a.dart where Vehicle is `final`</span>
+<span class="t-k">class</span> <span class="t-t">Car</span> <span class="t-k">extends</span> <span class="t-t">Vehicle</span> {}          <span class="t-c">// error: can't be extended outside its library</span>
+<span class="t-k">class</span> <span class="t-t">MockVehicle</span> <span class="t-k">implements</span> <span class="t-t">Vehicle</span> {} <span class="t-c">// error: can't be implemented outside its library</span>
+<span class="t-t">Vehicle</span> myVehicle = <span class="t-t">Vehicle</span>();        <span class="t-c">// fine: a final class can be constructed</span></code></pre></figure><figure class="ex" id="ex-classes-class-modifiers"><figcaption><span class="mono">class-modifiers.dart</span><span class="muted">56 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-c">// Class modifiers need a language version of at least 3.0.</span>
+<span class="t-c">// Inside one library, the restrictions apply only to OTHER libraries,</span>
+<span class="t-c">// so this single file shows what each modifier still allows.</span>
+
+<span class="t-k">abstract</span> <span class="t-k">class</span> <span class="t-t">Vehicle</span> {
+  <span class="t-k">void</span> <span class="t-f">moveForward</span>(<span class="t-t">int</span> meters);
+}
+
+<span class="t-k">abstract</span> <span class="t-k">interface</span> <span class="t-k">class</span> <span class="t-t">Engine</span> {
+  <span class="t-t">int</span> <span class="t-k">get</span> horsepower;
+}
+
+<span class="t-k">base</span> <span class="t-k">class</span> <span class="t-t">Machine</span> {
+  <span class="t-k">final</span> <span class="t-t">String</span> id;
+  <span class="t-t">Machine</span>(<span class="t-k">this</span>.id);
+}
+
+<span class="t-k">final</span> <span class="t-k">class</span> <span class="t-t">Robot</span> <span class="t-k">extends</span> <span class="t-t">Machine</span> {
+  <span class="t-t">Robot</span>(<span class="t-k">super</span>.id);
+}
+
+<span class="t-k">sealed</span> <span class="t-k">class</span> <span class="t-t">Light</span> {}
+
+<span class="t-k">class</span> <span class="t-t">Red</span> <span class="t-k">extends</span> <span class="t-t">Light</span> {}
+
+<span class="t-k">class</span> <span class="t-t">Green</span> <span class="t-k">extends</span> <span class="t-t">Light</span> {}
+
+<span class="t-k">class</span> <span class="t-t">Car</span> <span class="t-k">implements</span> <span class="t-t">Vehicle</span>, <span class="t-t">Engine</span> {
+  <span class="t-t">int</span> travelled = <span class="t-n">0</span>;
+
+  <span class="t-a">@override</span>
+  <span class="t-t">int</span> <span class="t-k">get</span> horsepower =&gt; <span class="t-n">90</span>;
+
+  <span class="t-a">@override</span>
+  <span class="t-k">void</span> <span class="t-f">moveForward</span>(<span class="t-t">int</span> meters) =&gt; travelled += meters;
+}
+
+<span class="t-t">String</span> <span class="t-f">action</span>(<span class="t-t">Light</span> light) =&gt; <span class="t-k">switch</span> (light) {
+  <span class="t-t">Red</span>() =&gt; <span class="t-s">'stop'</span>,
+  <span class="t-t">Green</span>() =&gt; <span class="t-s">'go'</span>,
+};
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-k">var</span> car = <span class="t-t">Car</span>();
+  car.<span class="t-f">moveForward</span>(<span class="t-n">30</span>);
+  car.<span class="t-f">moveForward</span>(<span class="t-n">12</span>);
+  <span class="t-f">print</span>(<span class="t-s">'travelled ${car.travelled} m with ${car.horsepower} hp'</span>);
+
+  <span class="t-f">print</span>(<span class="t-t">Robot</span>(<span class="t-s">'r2'</span>).id);
+  <span class="t-f">print</span>(<span class="t-f">action</span>(<span class="t-t">Red</span>()));
+  <span class="t-f">print</span>(<span class="t-f">action</span>(<span class="t-t">Green</span>()));
+
+  <span class="t-c">// Vehicle() would be an error: abstract classes cannot be constructed.</span>
+  <span class="t-t">Vehicle</span> v = car;
+  <span class="t-f">print</span>(<span class="t-s">'v is Engine too: ${v is Engine}'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run class-modifiers.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">travelled 42 m with 90 hp
+r2
+stop
+go
+v is Engine too: true</pre></div></figure>
+<p><code>sealed</code> is the modifier that lets the compiler know every direct subtype, so a <code>switch</code> over a sealed type can be checked for completeness. The enums and sealed classes lesson builds on that. A class declaration can combine modifiers in this order: optional <code>abstract</code>, one of <code>base</code>, <code>interface</code>, <code>final</code> or <code>sealed</code>, optional <code>mixin</code>, then <code>class</code>. Some combinations are rejected, for example <code>abstract</code> with <code>sealed</code>, because a sealed class is already abstract.</p>
+<h2 id="common-mistakes">Common mistakes<a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h2><ul>
+<li><strong>Using <code>implements</code> to get code.</strong> <code>implements</code> inherits nothing. If you want the superclass&#39;s methods, use <code>extends</code>.</li>
+<li><strong>Overriding <code>==</code> without <code>hashCode</code>.</strong> Sets and map keys then behave unpredictably.</li>
+<li><strong>Skipping <code>@override</code>.</strong> A misspelled method name silently becomes a new method.</li>
+<li><strong>Narrowing a parameter type in an override.</strong> It breaks the matching rules. Widen the type, or use <code>covariant</code> knowingly.</li>
+<li><strong>Assuming a modifier applies inside its own library.</strong> The restrictions bind other libraries only.</li>
+<li><strong>Instantiating an abstract class.</strong> The analyzer reports &quot;Abstract classes can&#39;t be instantiated&quot;. Construct a concrete subclass, or give the abstract class a factory constructor.</li>
+</ul>
+<h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section">#</a></h2><ol>
+<li>Add a <code>Triangle</code> to the shapes program using base and height, and print it in the same loop.</li>
+<li>Make a class <code>Cache</code> with an <code>interface class</code> modifier, then write a <code>FakeCache</code> that implements it with a plain <code>Map</code>.</li>
+<li>Change <code>Money</code> so that it also overrides <code>&lt;</code> to compare amounts of the same currency, and decide what to do when the currencies differ.</li>
+</ol>
+<section class="more"><h2>See also</h2><ul><li><a href="/classes/classes-and-constructors">Classes and constructors</a><span class="muted"> Classes and types</span></li><li><a href="/classes/mixins-and-extensions">Mixins and extensions</a><span class="muted"> Classes and types</span></li><li><a href="/classes/enums-and-sealed-classes">Enums and sealed classes</a><span class="muted"> Classes and types</span></li></ul></section><section class="more"><h2>Sources</h2><p class="muted">Pages read while writing this lesson. A claim not backed by one of them is not in the lesson.</p><ul><li><a rel="noopener" href="https://dart.dev/language/extend">Extend a class</a></li><li><a rel="noopener" href="https://dart.dev/language/classes">Classes: implicit interfaces</a></li><li><a rel="noopener" href="https://dart.dev/language/class-modifiers">Class modifiers</a></li><li><a rel="noopener" href="https://dart.dev/language/constructors">Constructors</a></li></ul></section><nav class="pn" aria-label="Lesson navigation"><a href="/classes/classes-and-constructors"><span class="muted">Previous</span><b>Classes and constructors</b></a><a class="r" href="/classes/mixins-and-extensions"><span class="muted">Next</span><b>Mixins and extensions</b></a></nav></article></div></main>
+<footer class="foot"><div class="wrap"><p><b>LearnDart</b>: 37 lessons in 9 tracks, 125 examples, each run with Dart SDK version: 3.14.2. <a href="/about">How it is made and what it leaves out</a>.</p><p class="muted">Dart is a trademark of Google LLC; this is an independent learning site, not affiliated with or endorsed by Google. Code in the lessons is MIT licensed. Facts come from dart.dev and api.dart.dev, cited on every lesson.</p></div></footer>
+<script>(function(){
+var root=document.documentElement;
+function paint(){var t=root.dataset.theme;document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===t?'true':'false')})}
+paint();
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.themeSet;try{localStorage.setItem('learndart-theme',b.dataset.themeSet)}catch(e){}paint();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var fig=b.closest('figure');var code=fig&&fig.querySelector('pre.code');if(!code)return;var txt=code.textContent;var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}})});
+var q=document.getElementById('q');if(q){var data=null,res=document.getElementById('sres'),nn=document.getElementById('sres-n');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();if(!data||!v){res.innerHTML='';nn.textContent='';return}var words=v.split(/\s+/);var hits=[];data.forEach(function(l){var s=0;words.forEach(function(w){if(l.t.toLowerCase().indexOf(w)>=0)s+=6;if(l.w.toLowerCase().indexOf(w)>=0)s+=4;if(l.h.toLowerCase().indexOf(w)>=0)s+=3;if(l.s.toLowerCase().indexOf(w)>=0)s+=2;if(l.k.toLowerCase().indexOf(w)>=0)s+=1});if(s)hits.push([s,l])});hits.sort(function(a,b){return b[0]-a[0]});nn.textContent=hits.length+' lesson'+(hits.length===1?'':'s')+' found';res.innerHTML=hits.slice(0,20).map(function(h){var l=h[1];return '<li><a href="'+l.u+'"><span><b>'+esc(l.t)+'</b><span class="sum">'+esc(l.s)+'</span><span class="muted">'+esc(l.k)+'</span></span></a></li>'}).join('')}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p}run()});q.addEventListener('input',run)}
+})();</script></body></html>

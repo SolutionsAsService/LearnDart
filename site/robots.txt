@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://learndart.shadw.app/sitemap.xml

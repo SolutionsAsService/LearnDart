@@ -1,0 +1,755 @@
+{
+ "dart": "Dart SDK version: 3.14.2 (stable) (Tue Dec 1 00:07:37 2026 -0800) on \"linux_x64\"",
+ "examples": {
+  "classes/concise-constructors": {
+   "stdout": "Point(1.0, 2.0)\nPoint(0.0, 0.0)\nPoint(1.0, 2.0)\n3 x 4 = 12\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 333
+  },
+  "classes/const-and-factory": {
+   "stdout": "const a and b identical: true\na and c identical: false\nc and d identical: false\nline has 2 points\ncreating logger \"ui\"\ncreating logger \"db\"\n[ui] hello\nfirst and second identical: true\nfirst and other identical: false\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 330
+  },
+  "classes/getters-and-statics": {
+   "stdout": "21.5 C is 70.7 F\nnow 100.0 C\nrejected: below absolute zero\n212 F is 100.0 C\nfreezing is 0.0 C\nobjects created: 3\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 310
+  },
+  "classes/initialization-order": {
+   "stdout": "--- constructing\nDerived field initializer\nBase initializer list\nBase body\nDerived body: label=BOX detail=wide\n--- constructed\nsummary not computed yet\nbuilding summary lazily\nBOX/wide/10\nBOX/wide/10\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 349
+  },
+  "classes/point-basics": {
+   "stdout": "Point(3.00, 4.00)\nPoint(0.00, 0.00)\nPoint(5.00, 0.00)\nPoint(0.00, 2.00)\na to b: 5.0\nlength of a: 5.0\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 328
+  },
+  "classes/class-modifiers": {
+   "stdout": "travelled 42 m with 90 hp\nr2\nstop\ngo\nv is Engine too: true\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 354
+  },
+  "classes/equality-and-overrides": {
+   "stdout": "a == b: true\nidentical: false\nsame hashCode: true\nset size: 1\nsum: 5.00 EUR\nerror: currency mismatch: EUR vs USD\nwoof dog\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 322
+  },
+  "classes/implicit-interfaces": {
+   "stdout": "Hello, Bob. I am Kathy.\nHi Bob. Do you know who I am?\n1: first\n2: second\n3: third\ncounted 3 lines\nas Object: is Printer true, is Counter true\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 304
+  },
+  "classes/shapes-extends": {
+   "stdout": "circle with area 7.07\nrectangle with area 6.00\nsquare! rectangle with area 16.00\nsquare is Rectangle: true\nsquare is Circle: false\nlargest: square! rectangle with area 16.00\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 306
+  },
+  "apps/cli-args": {
+   "stdout": "real arguments received: 0\nHello, world!\nargs=[] -> exit code 0\nHello, Ada!\nHello, Grace!\nargs=[Ada, Grace] -> exit code 0\nHELLO, DART!\nHELLO, DART!\nargs=[--shout, --times, 2, Dart] -> exit code 0\nerror: --times needs a value\nargs=[--times] -> exit code 64\nerror: --times must be a positive integer\nargs=[--times, zero] -> exit code 64\nerror: unknown option --color\nargs=[--color] -> exit code 64\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 401
+  },
+  "apps/cli-stdin": {
+   "stdout": "numbers read: 4\nsum: 32\ndone\n",
+   "stderr": "ignored 2 line(s): abc, xyz",
+   "exit": 0,
+   "ms": 366
+  },
+  "apps/files-bytes": {
+   "stdout": "text: héllo €\ncharacters: 7, utf-8 bytes: 10\nbytes: [104, 195, 169, 108, 108, 111, 32, 226, 130, 172]\nread back 10 bytes: héllo €\nraw: [0, 255, 128, 7]\nthose bytes are not valid UTF-8\nmissing.txt: PathNotFoundException\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 348
+  },
+  "apps/files-directories": {
+   "stdout": "a.txt (1 bytes)\nb.txt (2 bytes)\ndocs/\ndocs/c.md (3 bytes)\ndocs/old/\ndocs/old/d.md (4 bytes)\nmarkdown files: [c.md, d.md]\ndocs exists: false\nroot removed: true\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 361
+  },
+  "apps/files-stream": {
+   "stdout": " 9 chars | line 1: *\n10 chars | line 2: **\n11 chars | line 3: ***\n12 chars | line 4: ****\n13 chars | line 5: *****\nlines streamed: 5\ntotal bytes: 60 (length on disk: 60)\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 390
+  },
+  "apps/files-text": {
+   "stdout": "exists before write: false\nexists after write: true\ncharacters: 34\nlines: 3\n  1: first line\n  2: second line\n  3: third line\nafter overwrite: overwritten\nexists after delete: false\ncleaned up: true\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 350
+  },
+  "apps/json-basics": {
+   "stdout": "top-level is a Map: true\nname -> String\nage -> int\nscore -> double\nactive -> bool\nnickname -> null\ntags -> List\naddress -> Map\nfirst tag: math\ncity: London\n{\"b\":1,\"a\":[true,null,2.5],\"c\":\"say \\\"hi\\\"\"}\n{\n  \"name\": \"Ada\",\n  \"tags\": [\n    \"x\",\n    \"y\"\n  ]\n}\n{a: 2, b: [4, 6]}\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 344
+  },
+  "apps/json-classes": {
+   "stdout": "[{\"title\":\"Dart in Practice\",\"year\":2020,\"authors\":[\"Ada\",\"Grace\"]},{\"title\":\"Streams\",\"year\":2022,\"authors\":[\"Linus\"]}]\nDart in Practice (2020) by Ada & Grace\nStreams (2022) by Linus\nyear was a string: TypeError\ntitle missing: TypeError\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 335
+  },
+  "apps/json-errors": {
+   "stdout": "valid: ok -> {a: [1, 2]}\nsingle quotes: FormatException (Unexpected character)\ntrailing comma: FormatException (Unexpected character)\nempty: FormatException (Unexpected end of input)\nbare word: FormatException (Unexpected character)\nDateTime: JsonUnsupportedObjectError\n{\"when\":\"2024-01-02T00:00:00.000Z\"}\nint key: JsonUnsupportedObjectError\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 318
+  },
+  "classes/extension-methods": {
+   "stdout": "43\n5.0\ntrue\nfalse\n10\n[5, 4, 3, 2, 1]\n[[1, 2], [3, 4, 5]]\n4\n[0, 1, 2]\nababab\n7\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 310
+  },
+  "classes/extension-static-types": {
+   "stdout": "2\ndynamic receiver: NoSuchMethodError\nint variable: int\nnum variable: num\nlength of null as empty: 0\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 325
+  },
+  "classes/mixin-requirements": {
+   "stdout": "true\n2\nan animal, loudly\n[started, finished]\n[direct]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 289
+  },
+  "classes/mixins-basics": {
+   "stdout": "Ada says HEY\nWaving hands\nPlaying piano\nwith A, B: B\nwith B, A: A\nMaestro is Musical: true\nMaestro is Person: true\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 308
+  },
+  "language/control_flow_if_switch": {
+   "stdout": "[negative, zero, positive]\n[opening, closing, unknown]\n[A, B, C, F]\npoint 3,4\nodd\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 349
+  },
+  "language/control_flow_loops": {
+   "stdout": "i = 0\ni = 1\ni = 2\napple\npear\ncountdown 3\ncountdown 2\ncountdown 1\ntries = 3\neven 2\neven 4\ni=1 j=1\ni=1 j=2\ni=1 j=3\ni=2 j=1\ncaptured 0\ncaptured 1\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 333
+  },
+  "language/control_flow_switch_enum": {
+   "stdout": "red: stop\nyellow: slow\ngreen: go\nFizzBuzz\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 349
+  },
+  "language/functions_first_class": {
+   "stdout": "5\n7\nAPPLES: 6\nBANANAS: 7\nORANGES: 7\nHowdy Dash!\n42\n5\n1\n2\n3\n3\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 344
+  },
+  "language/functions_misc": {
+   "stdout": "getter used\nHELLO\nsetter used\ngetter used\nDART IS FUN\nnull\nsomething 42\n[1, 2, 3, 4]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 292
+  },
+  "language/functions_params": {
+   "stdout": "5\n4\nbold=false hidden=false\nbold=true hidden=false\nBob says Howdy\nBob says Howdy with a smoke signal\nI am Ada\nI am Ada, 36\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 321
+  },
+  "language/numbers_basics": {
+   "stdout": "9.0\n3.5\n3\n1\n2\n-1\n1000000\n255\n142000.0\n3.5 double\n1.0\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 311
+  },
+  "language/numbers_parse_round": {
+   "stdout": "43\n3.0\nnull\n31\n3.25\n3.14\n3\n4\n-3\n2\n3\n2\n20\n5\n0.30000000000000004\ntrue\nNaN\ntrue\nInfinity\n11111111\n7\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 288
+  },
+  "language/patterns_destructure": {
+   "stdout": "6\nstr 1 2\nright left\nx=3 y=4\nLily is 13\na occurred 23 times\nb occurred 100 times\n10 [20, 30]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 321
+  },
+  "language/patterns_switch": {
+   "stdout": "4.0\n12.0\nnull\nnegative int\nint\nstring of 3\nempty list\nlist with one: 1\nlist of two\nrecord sum 3\nother\nUser Lily is 13 years old.\ndid not match\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 346
+  },
+  "language/records_basics": {
+   "stdout": "(first, last, a: 2, b: true)\nfirst\n2\ntrue\nlast\n(2, 1)\nDash is 10\ntrue\ntrue\n1 -> one\n2 -> two\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 300
+  },
+  "language/strings_basics": {
+   "stdout": "single quotes | it's easy with double quotes | It's escaped\nDart has interpolation; upper: INTERPOLATION; length: 13\nadjacent literals join\nplus works too\nline one\nline two\nraw: \\n \\t $s\nheart: ♥, grin: 😆\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 289
+  },
+  "language/strings_methods": {
+   "stdout": "[Dart is fun]\nDART IS FUN\ntrue\ntrue\nDart is typed\n[Dart, is, fun]\n007\nabc..|\nar\nD\nababab\n1,2,3,\ntrue\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 318
+  },
+  "language/strings_unicode": {
+   "stdout": "heart: length 1, code units [9829]\ngrin: length 2, code units [55357, 56838]\ngrin runes: [1f606]\n4 [99, 97, 102, 233]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 288
+  },
+  "start/hello_basic": {
+   "stdout": "Hello, World!\nDart ends statements with a semicolon;\n3\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 319
+  },
+  "start/hello_printing": {
+   "stdout": "a string\n42\n3.5\ntrue\nnull\n[1, 2, 3]\n{k: v}\nTab:\tseparated\ntwo\nlines\nraw \\n stays as typed\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 305
+  },
+  "start/hello_structure": {
+   "stdout": "Hello, world!\nHELLO, WORLD!\ndone\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 322
+  },
+  "start/install_check": {
+   "stdout": "first part is a number: true\nthree version parts: true\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 340
+  },
+  "start/install_first_program": {
+   "stdout": "The Dart SDK works.\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 331
+  },
+  "start/install_main_args": {
+   "stdout": "argument count: 0\narguments: []\nno arguments given\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 305
+  },
+  "start/variables_declare": {
+   "stdout": "Bob / Bobby / 30 / 1.8 / false / 3.5\n[String, int, double, double]\nAlice\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 331
+  },
+  "start/variables_final_const": {
+   "stdout": "now 1013250.0\n[1, 2, 3]\nconst list is immutable: UnsupportedError\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 332
+  },
+  "start/variables_null_late": {
+   "stdout": "lineCount = null\nlineCount = 4\ntotal = 10\nFeijoada!\nbefore use\ncomputing...\nresult\nresult\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 367
+  },
+  "start/what_is_dart_stream": {
+   "stdout": "[1, 4, 9, 16, 25]\nHello, Dash\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 374
+  },
+  "start/what_is_dart_typed": {
+   "stdout": "3 items\nanything holds a String\nmaybeName is null\nloose holds a String\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 356
+  },
+  "apps/http-basic": {
+   "stdout": "GET /hello -> 200 Hello, world!\nGET /hello?name=Ada -> 200 Hello, Ada!\nPOST /echo -> 200 you sent 4 characters: ping\nGET /nope -> 404 no route for GET /nope\nserver closed\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 424
+  },
+  "apps/http-json-api": {
+   "stdout": "GET /todos -> 200 [application/json] []\nPOST /todos -> 201 [application/json] {\"id\":1,\"title\":\"learn streams\"}\nPOST /todos -> 201 [application/json] {\"id\":2,\"title\":\"write a server\"}\nPOST /todos -> 400 [application/json] {\"error\":\"title required\"}\nPOST /todos -> 400 [application/json] {\"error\":\"invalid JSON\"}\nGET /todos -> 200 [application/json] [{\"id\":1,\"title\":\"learn streams\"},{\"id\":2,\"title\":\"write a server\"}]\nDELETE /todos/1 -> 404 [application/json] {\"error\":\"not found\"}\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 430
+  },
+  "apps/state-and-rebuild": {
+   "stdout": "Screen\n  Label \"Count: 1\"\n  Theme \"light\"\n--- state changed: value 1 -> 2, dark false -> false\nline 2: Label \"Count: 1\" => Label \"Count: 2\"\n--- state changed: value 2 -> 3, dark false -> false\nline 2: Label \"Count: 2\" => Label \"Count: 3\"\nline 4: (none) => Banner \"three or more!\"\n--- state changed: value 3 -> 3, dark false -> true\nline 3: Theme \"light\" => Theme \"dark\"\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 332
+  },
+  "apps/widget-tree": {
+   "stdout": "Padding(8)\n  Column\n    Text(\"Hello, Ada\")\n    Text(\"- milk\")\n    Text(\"- tea\")\n---\nPadding(8)\n  Column\n    Text(\"Hello, Ada\")\n    Text(\"- milk\")\n    Text(\"- tea\")\n    Text(\"- bread\")\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 291
+  },
+  "classes/erasure-at-runtime": {
+   "stdout": "double\ntrue\ntrue\ntrue\nmatched as Meters: 1.5\nList<double>\ntrue\n3.048\n5.548\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 321
+  },
+  "classes/id-number": {
+   "stdout": "true\nfalse\nID-000042\nID-001000\n43\ncast back to int: true\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 323
+  },
+  "classes/transparent-extension-types": {
+   "stdout": "12\ntrue\nfalse\n12\n11\n2\nextension types wrap values\n4\n[9, 5, 4, 6]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 296
+  },
+  "classes/validated-constructors": {
+   "stdout": "sending to ada@example.org\nexample.org\nnot an email address: \"nobody\"\n100.0 C = 212.0 F\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 301
+  },
+  "null-safety/bang_operator": {
+   "stdout": "found ADA\ncaught a TypeError\nNull check operator used on a null value\nuser 2 not found\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 375
+  },
+  "null-safety/field_promotion": {
+   "stdout": "5 2\n0 0\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 300
+  },
+  "null-safety/late_errors": {
+   "stdout": "read too early:\nLateInitializationError: Field 'address' has not been initialized.\nexample.test\nLateInitializationError: Field 'id' has already been initialized.\nabc\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 292
+  },
+  "null-safety/late_lazy": {
+   "stdout": "start of main\n  computing greeting (call 1)\nfirst read: hello\nsecond read: hello\nreport built\n  summing\ntotal: 6\ntotal again: 6\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 301
+  },
+  "null-safety/map_lookup_nullable": {
+   "stdout": "apples: 3, plums: null\nno plums on the list\nnull\nnull\nalan present: true\ngrace present: false\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 305
+  },
+  "null-safety/null_aware_basics": {
+   "stdout": "null\nOslo\n4\nunknown city\ndefault\ngiven\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 287
+  },
+  "null-safety/null_aware_index_cascade": {
+   "stdout": "null\n7\nab\n[1, 7, 8, 9, 10]\n[1, 5]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 290
+  },
+  "null-safety/nullable_basics": {
+   "stdout": "name = Ada\nnickname = null\nnickname is null: true\nnickname = Countess\nnull\ntrue\nint: 1\nString: two\nNull: null\ndouble: 4.0\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 289
+  },
+  "null-safety/promotion_basics": {
+   "stdout": "DART\n(nothing)\n5\n0\n5\nnot an int\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 283
+  },
+  "null-safety/promotion_lost": {
+   "stdout": "4\nnull\n2\nnull\ncleared by the closure\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 310
+  },
+  "null-safety/required_params": {
+   "stdout": "Ada (0), Countess\nAlan (41), logician\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 294
+  },
+  "null-safety/short_circuit_chain": {
+   "stdout": "null\n11\nnull\n4\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 303
+  },
+  "collections/list_kinds": {
+   "stdout": "[1, 2, 3, 4]\n[9, 0, 0]\nfixed-length: UnsupportedError\nunmodifiable: UnsupportedError\nconst: UnsupportedError\nmodified during iteration\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 323
+  },
+  "collections/lists_basics": {
+   "stdout": "[apple, pear, plum]\nlength 3, first apple, last plum\nindex 1 is pear\n[apricot, apple, plum, cherry]\n2\nfalse\n[apple, avocado, cherry, plum]\n[apple, plum]\nRangeError for index 10\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 336
+  },
+  "collections/literal_elements": {
+   "stdout": "[0, 1, 2, 3, 10, 20, 99]\n[Home, Profile, Settings, Help]\n[1, 4, 9]\n[2, 4, 6, 8]\n{n1: 2, n2: 4, n3: 6}\n{a, b}\n{n1: 2, n2: 4, n3: 6, n9: 18}\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 308
+  },
+  "collections/literal_types": {
+   "stdout": "{} is a Map\n<int>{} is a Set\n{1} is a Set\n{1: \"one\"} is a Map\nList<int> List<Object> List<num>\nList<Object?>\ntrue\nfalse\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 292
+  },
+  "collections/map_order": {
+   "stdout": "[pear, apple, fig]\n[pear, fig, apple]\n{pear: 1, fig: 30, apple: 4}\n{apple: 4, fig: 30, pear: 1}\n{1, 3, 4, 5}\n[apple, fig, pear]\n{apple: 4, fig: 30, pear: 1}\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 326
+  },
+  "collections/maps_basics": {
+   "stdout": "{ada: 37, alan: 41, grace: 85}\n41\nnull\ntrue\n3 entries\n{to: 2, be: 2, or: 1, not: 1}\n{3: [one, two], 5: [three], 4: [four]}\nada is 37\nalan is 41\ngrace is 85\n[ada, grace]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 342
+  },
+  "collections/null_aware_elements": {
+   "stdout": "[dart, run, --verbose, --color]\n[dart, run]\n[out, report.txt]\n[out, report.txt, null]\n{HOME: /home/a}\n{x: report.txt}\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 343
+  },
+  "collections/sets_basics": {
+   "stdout": "{dart, flutter}\nlength 2\ntrue\nfalse\ntrue\nunion {1, 2, 3, 4, 5}\nintersection {3, 4}\ndifference {1, 2}\n[3, 1, 2]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 322
+  },
+  "tooling/command_args": {
+   "stdout": "hello, got 0 argument(s): []\nasserts enabled: false\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 322
+  },
+  "tooling/compile_time_defines": {
+   "stdout": "mode=debug verbose=false retries=3\nnot release\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 307
+  },
+  "tooling/deferred_import": {
+   "stdout": "before loadLibrary\nheavy library is loaded and running\ndescribe calls so far: 1\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 291
+  },
+  "tooling/import_forms": {
+   "stdout": "Hello, Ada\nBonjour, Ada\n{\"max\":9}\nGoodbye, Ada\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 294
+  },
+  "tooling/library_privacy": {
+   "stdout": "circle with area 3.14\nsquare with area 4.00\nprivate to the library: only code in shapes.dart can name me\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 313
+  },
+  "tooling/number_differences": {
+   "stdout": "dart:js_interop available: false\n2.0\n5.0\nfalse\n9007199254740994\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 289
+  },
+  "tooling/platform_check": {
+   "stdout": "native: dart:io is available\nstarts with \"native\": true\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 327
+  },
+  "tooling/read_package_config": {
+   "stdout": "configVersion: 2\npackages: [learndart_tooling, path]\npubspec name line: name: learndart_tooling\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 301
+  },
+  "tooling/show_and_hide": {
+   "stdout": "Hello, Grace\nAu revoir, Grace\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 310
+  },
+  "tooling/stdin_lines": {
+   "stdout": "1: ADA\n2: GRACE\n3: LINUS\nread 3 line(s)\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 339
+  },
+  "tooling/use_path": {
+   "stdout": "lib/src/shapes.dart\nshapes.dart\n.dart\nlib/src\n[a, b, c.txt]\na/c\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 550
+  },
+  "collections/generated_sequences": {
+   "stdout": "[3, 2, 1]\n[0, 1, 4, 9, 16]\ncreated, not run yet\n  producing 1\n  producing 2\n  producing 3\n[1, 2, 3]\n  producing 1\n  producing 2\n  producing 3\n[1, 9]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 313
+  },
+  "collections/generic_bounds": {
+   "stdout": "circle, square: 7.14\n9.0\n1\nnull\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 321
+  },
+  "collections/generic_class": {
+   "stdout": "Box<int>(42) Box<String>(text) Box<int>(2)\ntwo\n1 left, empty: false\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 373
+  },
+  "collections/generic_functions": {
+   "stdout": "5\nempty\n[n1, n2, n3]\n[1, 3]\n9\nzebra\n7\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 306
+  },
+  "collections/generics_at_runtime": {
+   "stdout": "List<String>: true, List<int>: false\nList<String>: false, List<int>: true\nList<String>\nadding an int failed\n[a, b]\nList<int>\nList<num>\n[1, 2, 3]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 307
+  },
+  "collections/iterable_methods": {
+   "stdout": "[apple, banana, cherry]\n[5, 3, 6, 4, 6]\ntrue\ntrue\nbanana\nnone\n[apple, fig]\n[kiwi, cherry]\n[apple, fig]\ntotal letters: 24\n6\n[1, 2]\nStateError: No element\n[a, p, f, i]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 351
+  },
+  "collections/iterable_vs_list": {
+   "stdout": "30\n10\n40\nbefore toList: 0 entries\nafter toList: 4 entries\nafter a second toList: 8 entries\n52\n8\nlog has 4 entries\n[ada, alan]\n3\nada=1;alan=2\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 362
+  },
+  "collections/lazy_iterables": {
+   "stdout": "where called, nothing tested yet\nmap called, still nothing\n  testing 1\n  testing 2\n  doubling 2\nfirst: 4\n--- iterating all\n  testing 1\n  testing 2\n  doubling 2\ngot 4\n  testing 3\n  testing 4\n  doubling 4\ngot 8\n--- toList\n  testing 1\n  testing 2\n  doubling 2\n  testing 3\n  testing 4\n  doubling 4\n[4, 8]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 351
+  },
+  "classes/enhanced-enums": {
+   "stdout": "car: 80 g/km per passenger, two wheels: false\nbus: 16 g/km per passenger, two wheels: false\nbicycle: 0 g/km per passenger, two wheels: true\nbicycle < bus < car\nStatus.suspended\nC\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 355
+  },
+  "classes/sealed-result": {
+   "stdout": "12 -> ok: 12\nabc -> error: \"abc\" is not a number\n-4 -> error: -4 is not positive\ndoubled: 14\nstopped, input fine\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 318
+  },
+  "classes/sealed-shapes": {
+   "stdout": "circle: 3.14\nsquare: 4.00\nrectangle: 6.00\nsquare-shaped rectangle: 9.00\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 299
+  },
+  "classes/simple-enums": {
+   "stdout": "Color.blue\nblue\n2\n[Color.red, Color.green, Color.blue]\n0: red is warm\n1: green is calm\n2: blue is cool\nColor.green\npurple is not a Color\ntrue\nColor\n{Color.red: 0, Color.green: 10, Color.blue: 20}\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 327
+  },
+  "async/async_await_basics": {
+   "stdout": "pending is a Future<String>\nawaited: user1\nlength: 6\nplain: 7\nthen got 5\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 364
+  },
+  "async/await_pauses": {
+   "stdout": "main: calling greet(A)\n  A: before await\nmain: greet(A) returned a Future, main keeps running\n  B: before await\nmain: greet(B) returned too\n  A: after await\n  B: after await\nmain: both finished\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 316
+  },
+  "async/blocked_loop": {
+   "stdout": "synchronous loop finished: 12500002500000\nmain returns; now the event loop can run the timer\ntimer fired\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 310
+  },
+  "async/broadcast_streams": {
+   "stdout": "first listener: 1\nfirst listener: 2\nsecond listener: 2\nfirst listener: 3\nsecond listener: 3\nisBroadcast: true\nsum: 60\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 383
+  },
+  "async/completer_and_wait": {
+   "stdout": "[first, second, third]\nwait failed: boom\nsecond complete: Future already completed\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 330
+  },
+  "async/future_errors": {
+   "stdout": "ok: 8080\n  checked \"8080\"\nFormatException: not a number (http)\n  checked \"http\"\nRangeError (port): Invalid value: Not in inclusive range 1..65535: 70000\n  checked \"70000\"\nwhenComplete ran\nrecovered from FormatException\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 308
+  },
+  "async/isolate_no_shared_memory": {
+   "stdout": "worker returned: [ada, grace, linus]\nmain names: [ada, grace]\nmain counter: 0\nsame object? false\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 289
+  },
+  "async/isolate_ports": {
+   "stdout": "worker: dart -> DART\nworker: isolate -> ISOLATE\nworker: port -> PORT\nworker: bye\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 338
+  },
+  "async/isolate_run": {
+   "stdout": "fib(27) computed in another isolate: 196418\nthree isolates at once: [6765, 10946, 17711]\ncaught here: failed inside the worker\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 321
+  },
+  "async/microtask_first": {
+   "stdout": "main ends\nmicrotask, 3 left\nmicrotask, 2 left\nmicrotask, 1 left\ntimer callback runs last\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 295
+  },
+  "async/queue_order": {
+   "stdout": "1 main starts\n2 main ends\n3 first microtask\n4 second microtask\n5 Timer.run callback (event queue)\n6 Future() callback (event queue)\n7 Future.delayed(zero) (event queue)\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 325
+  },
+  "async/stream_basics": {
+   "stdout": "sum: 15\nlisten got 1\nlisten got 2\nlisten got 3\nlisten done\ntoList: [1, 2, 3, 4]\nfirst: 1\nlength: 4\nloop saw 1\nloop saw 2\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 334
+  },
+  "async/stream_controller": {
+   "stdout": "someone started listening\nall adds returned, nothing delivered yet\nevent: a\nevent: b\nevent: c\nerror event: Bad state: something broke\nevent: d\ndone event\nsecond listen: Stream has already been listened to.\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 335
+  },
+  "async/stream_transforms": {
+   "stdout": "pipeline built, nothing produced yet\n  producing 1\n  producing 2\n  producing 3\n  producing 4\n  producing 5\n  producing 6\nresult: [4, 16, 36]\nasyncMap: [N1!, N2!, N3!]\nflaky gave 1\nflaky gave 2\nloop threw: bad record\nhandleError kept: [1, 2]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 375
+  },
+  "async/timeout_and_unawaited": {
+   "stdout": "timed out as expected\nfallback value: -1\n[main continues]\n[main continues, background work]\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 472
+  },
+  "reliable/assert_basics": {
+   "stdout": "assertions enabled: false\nratio: 0.25\nratio: Infinity\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 294
+  },
+  "reliable/assert_is_not_validation": {
+   "stdout": "assertions enabled: false\nunchecked accepted 250\nchecked rejected 250: RangeError (value): Invalid value: Not in inclusive range 0..100: 250\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 290
+  },
+  "reliable/error_vs_exception": {
+   "stdout": "70\nexpected failure -> 400 short\nprogrammer error -> Invalid argument (amount): must be positive: -5\nInsufficientFunds is an Exception\nArgumentError is an Error\nFormatException is an Exception\nStateError is an Error\n42\nnull\nparse threw: Invalid radix-10 number\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 292
+  },
+  "reliable/finally_and_cleanup": {
+   "stdout": "open r2\nclose r2\nresult 4\nopen r1\nclose r1\nresult 100\nopen r0\nclose r0\ncaught zero is not allowed\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 314
+  },
+  "reliable/ignore_comments": {
+   "stdout": "-1\n0\n1\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 297
+  },
+  "reliable/lint_friendly": {
+   "stdout": "started\nHello, Dash!\nfinished\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 327
+  },
+  "reliable/manual_checks": {
+   "stdout": "PASS slugify joins words\nPASS slugify trims\nPASS average of three\nFAIL deliberate failure\n     expected a_b, got a-b\nfailures: 1\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 347
+  },
+  "reliable/matcher_messages": {
+   "stdout": "equals\n  expects: 'a-b'\n  matches: true\nequals (different)\n  expects: 'a_b'\n  matches: false\n  why not: is different. | Expected: a_b |   Actual: a-b |            ^ |  Differ at offset 1\nrange\n  expects: (a value greater than <1> and a value less than <5>)\n  matches: false\n  why not: is not a value less than <5>\ncontains\n  expects: contains <5>\n  matches: false\n  why not: does not contain <5>\nisA\n  expects: <Instance of 'String'>\n  matches: false\n  why not: is not an instance of 'String'\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 3054
+  },
+  "reliable/run_tests": {
+   "stdout": "+6: All tests passed!\n\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 2928
+  },
+  "reliable/stack_traces": {
+   "stdout": "caught: Bad state: deep failure\ninnermost frames: [level3, level2, level1, main]\nStackTrace.current starts in: main\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 335
+  },
+  "reliable/static_vs_runtime": {
+   "stdout": "line: a\nline: b\nrun-time cast failed: type 'int' is not a subtype of type 'String' in type cast\nline: x\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 296
+  },
+  "reliable/throw_and_catch": {
+   "stdout": "attempt none\n  risky(none): no problem\n  finally always runs\nattempt format\n  FormatException: bad input at offset 1\n  finally always runs\nattempt state\n  something that is not an Exception: Bad state: not ready\n  finally always runs\nattempt string\n  something that is not an Exception: a plain string is throwable too\n  finally always runs\nrelay saw StateError, passing it on\nmain caught the rethrown StateError: not ready\n",
+   "stderr": "",
+   "exit": 0,
+   "ms": 306
+  }
+ }
+}

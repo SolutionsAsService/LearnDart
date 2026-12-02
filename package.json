@@ -1,0 +1,3 @@
+{ "name": "learndart", "private": true, "type": "module", "description": "LearnDart: the Dart language, learned by running it.",
+  "scripts": { "examples": "node scripts/run-examples.mjs --dart ${DART:-dart}", "build": "node _src/build.mjs", "check": "node scripts/check.mjs" },
+  "devDependencies": { "marked": "^15.0.0" } }

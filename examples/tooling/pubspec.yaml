@@ -1,0 +1,9 @@
+name: learndart_tooling
+description: Examples for the LearnDart tools and packages track.
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  path: ^1.9.0

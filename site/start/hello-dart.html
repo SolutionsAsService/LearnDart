@@ -1,0 +1,213 @@
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hello, Dart · LearnDart</title><meta name="description" content="Read and write a first Dart program: main, statements, comments, print and string interpolation."><link rel="canonical" href="https://learndart.shadw.app/start/hello-dart"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0E1117">
+<meta property="og:title" content="Hello, Dart · LearnDart"><meta property="og:description" content="Read and write a first Dart program: main, statements, comments, print and string interpolation."><meta property="og:type" content="website"><meta property="og:url" content="https://learndart.shadw.app/start/hello-dart"><meta property="og:image" content="https://learndart.shadw.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('learndart-theme');if(!t||!/^(day|night|blueprint)$/.test(t))t=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.dataset.theme=t}catch(e){}</script><style>
+:root,:root[data-theme=night]{--bg:#0E1117;--panel:#161B22;--panel2:#1D242D;--text:#E6EDF3;--text2:#B7C2CE;--muted:#93A0AE;--line:#2B3440;--code:#0B0F14;--code-text:#E6EDF3;--accent:#4FB4F2;--accent-ink:#06121C;--tk:#FF7B9C;--ts:#8FE388;--tn:#FFB86B;--tt:#6CC5FF;--tf:#C3A6FF;--tc:#8794A3;--ta:#F2CC60;color-scheme:dark;--t-start:#008BCC;--t-language:#00F0C1;--t-null-safety:#AF8BF6;--t-classes:#FB9D51;--t-collections:#67F164;--t-async:#C086A0;--t-reliable:#EE4E61;--t-tooling:#94A12B;--t-apps:#9FE2EE}
+:root[data-theme=day]{--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}
+:root[data-theme=blueprint]{--bg:#062B4F;--panel:#0A3B6B;--panel2:#0E4A83;--text:#EAF4FF;--text2:#C2DAF3;--muted:#A5C4E3;--line:#2A5C93;--code:#041E38;--code-text:#EAF4FF;--accent:#7DD3FF;--accent-ink:#04223D;--tk:#FFA3C0;--ts:#A7F0A0;--tn:#FFCF8A;--tt:#8FD8FF;--tf:#D7C2FF;--tc:#9DBBDB;--ta:#FFE08A;color-scheme:dark;--t-start:#00AFFE;--t-language:#15FCC9;--t-null-safety:#BA92F8;--t-classes:#F78A2C;--t-collections:#79CF4F;--t-async:#FF75B3;--t-reliable:#EDB6AF;--t-tooling:#F4D742;--t-apps:#AFF3FE}
+@media (prefers-color-scheme: light){:root:not([data-theme]){--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.62 "Google Sans Text","Google Sans",Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;min-height:100svh}
+body[data-theme]{}
+:root[data-theme=blueprint] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;background-attachment:local}
+:root[data-theme=blueprint] body{background-image:linear-gradient(rgba(125,211,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,255,.07) 1px,transparent 1px)}
+.mono,code,pre,kbd{font-family:"Google Sans Code","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 1rem}
+h1,h2,h3{font-family:"Google Sans Display","Google Sans",Roboto,"Segoe UI",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.75rem 1rem;z-index:50}.skip:focus{left:.5rem;top:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}.mono{font-size:.9375rem}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:.4rem .75rem;min-height:3.5rem;flex-wrap:nowrap;padding-top:.25rem;padding-bottom:.25rem}
+.brand{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--text);text-decoration:none;font-size:1.1rem;font-weight:500;white-space:nowrap}@media (min-width:640px){.brand{font-size:1.25rem;gap:.5rem}}.brand b{color:var(--accent);font-weight:700}
+.nav{margin-left:auto;display:flex;align-items:center}.nav-wide{display:none;gap:.25rem}.nav-wide a,.menu-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;color:var(--text2);text-decoration:none;border-radius:8px}
+.menu{position:relative}.menu summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .7rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text);background:var(--panel)}.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;right:0;top:calc(100% + .35rem);min-width:13rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.35rem;display:grid;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.themes{display:flex;gap:.1rem;padding:.15rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.themes button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;min-width:44px;justify-content:center;padding:0 .6rem;border:0;border-radius:9px;background:transparent;color:var(--text2);font:inherit;font-size:.9375rem;cursor:pointer}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}.themes button span{display:none}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:inline-block}.sw-day{background:#F5F5F5}.sw-night{background:#0E1117}.sw-blueprint{background:#0A3B6B}
+@media (hover:hover){.nav-wide a:hover,.menu-list a:hover{background:var(--panel2);color:var(--text)}.themes button:hover{background:var(--panel2)}.themes button[aria-pressed=true]:hover{background:var(--accent)}}
+@media (min-width:640px){.themes button span{display:inline}}
+@media (min-width:900px){.menu{display:none}.nav-wide{display:flex}}
+/* hero */
+.hero{border-bottom:1px solid var(--line);padding:.9rem 0 1.1rem}
+.hero-grid{display:grid;gap:.8rem;align-items:center}
+.eyebrow{margin:0 0 .3rem;font-size:.9375rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(2rem,9vw,4.4rem);font-weight:700;line-height:1.02}
+.run-word{color:var(--t-start);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--t-start) 30%,transparent) 68%)}
+.lede{font-size:clamp(1.0625rem,2.4vw,1.25rem);color:var(--text2);margin:.85rem 0 0;max-width:38rem;line-height:1.5}
+.hero .lede{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.btn .long{display:none}@media (min-width:640px){.btn .long{display:inline}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (hover:hover){.btn:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.08)}}
+.facts{display:flex;gap:.9rem 1.1rem;flex-wrap:wrap;list-style:none;padding:0;margin:.7rem 0 0;color:var(--text2);font-size:.9375rem}.facts b{font-size:1.25rem;color:var(--text);margin-right:.25rem;font-family:"Google Sans Display",system-ui,sans-serif}
+.poster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.tile{--h:var(--t-start);position:relative;display:flex;flex-direction:column;gap:.15rem;min-height:5.2rem;padding:.45rem .55rem;border-radius:14px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--h) 55%,var(--line));text-decoration:none;color:var(--text);overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--h)}
+.tile-n{margin-top:.2rem;font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.05rem;color:var(--h)}
+.tile-name{font-weight:600;line-height:1.15;font-size:.9375rem}.tile-meta{font-size:.9375rem;color:var(--muted)}.tile-out{display:none}
+@media (hover:hover){.tile:hover{background:var(--panel2);border-color:var(--h)}}
+@media (min-width:900px){
+ .hero{padding:2rem 0 2.25rem}.facts{font-size:1rem;margin-top:1rem}.facts b{font-size:1.5rem}.cta{margin-top:1rem}.hero .lede{display:block}.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.2rem}
+ .poster{gap:.7rem}.tile{min-height:9.6rem;padding:.8rem .9rem}.tile-n{font-size:1.4rem}.tile-name{font-size:1.1rem}
+ .tile-out{display:block;margin-top:auto;padding:.4rem .5rem;border-radius:8px;background:var(--code);color:var(--code-text);font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile-out i{color:var(--h);font-style:normal}
+}
+@media (min-width:640px) and (max-width:899px){.hero .lede{display:block}.tile{min-height:7.2rem}}
+/* sections */
+.block{padding:2.5rem 1rem}.block h2{font-size:clamp(1.6rem,4vw,2.3rem)}.lede2{color:var(--text2);max-width:40rem;margin:.6rem 0 1.5rem}
+.track-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.tcard{--h:var(--t-start);padding:1rem 1.1rem 1.1rem;border-radius:16px;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--h)}
+.tcard header{display:flex;align-items:center;gap:.6rem}.tcard h3{font-size:1.25rem}.tcard h3 a{color:var(--text);text-decoration:none}.tcard p{color:var(--text2);margin:.5rem 0}
+.tcard ol{margin:.25rem 0 0;padding:0;list-style:none}.tcard li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;border-top:1px solid var(--line)}.tcard li a{display:flex;align-items:center;min-height:44px;flex:1;color:var(--text);text-decoration:none}.tcard li .muted{font-size:.9375rem;white-space:nowrap}
+@media (hover:hover){.tcard li a:hover{color:var(--h);text-decoration:underline}}
+.badge{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .35rem;border-radius:9px;background:var(--h);color:var(--bg);font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:.9375rem}
+.badge.big{min-width:3rem;height:3rem;font-size:1.2rem;margin-right:.7rem;vertical-align:.12em}
+.how{display:grid;gap:1.5rem;margin-top:1.25rem}.how>div:first-child p{color:var(--text2)}.plain-list{padding-left:1.1rem;color:var(--text2)}.plain-list li{margin:.35rem 0}
+@media (min-width:900px){.how{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+/* page heads and lists */
+.pagehead{--h:var(--t-start);padding:1.6rem 0 1.4rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--h) 14%,transparent),transparent)}
+.pagehead h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:700}.crumbs{margin:0 0 .6rem;color:var(--muted);font-size:.9375rem}.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0}.pill{display:inline-block;padding:.2rem .65rem;border-radius:99px;background:var(--h);color:var(--bg);font-size:.9375rem;font-weight:600}.pill.soft{background:var(--panel);color:var(--text2);border:1px solid var(--line);font-weight:500}
+.lesson-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}.lesson-list li a{display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-left:6px solid var(--h,var(--t-start));border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);min-height:44px}
+.lesson-list .ln{font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.4rem;color:var(--h,var(--t-start));min-width:1.6rem}.lesson-list b{display:block;font-size:1.1rem}.lesson-list .sum{display:block;color:var(--text2);margin:.2rem 0}
+@media (hover:hover){.lesson-list li a:hover{background:var(--panel2)}}
+.trackbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 0}.trackbar a{--h:var(--t-start);display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .8rem 0 .5rem;border:1px solid var(--line);border-radius:12px;color:var(--text2);text-decoration:none;background:var(--panel)}.trackbar a[aria-current]{border-color:var(--h);color:var(--text)}
+/* lesson */
+.lesson{display:grid;gap:1.5rem;padding-top:1.5rem;padding-bottom:3rem}
+.side{display:none}
+@media (min-width:1000px){.lesson{grid-template-columns:15.5rem minmax(0,1fr);gap:2.5rem}.side{display:block;position:sticky;top:5rem;align-self:start;max-height:calc(100svh - 6rem);overflow:auto}}
+.side-h{font-size:.9375rem;font-weight:700;color:var(--muted);margin:0 0 .3rem;text-transform:uppercase;letter-spacing:.04em}.side nav{margin-bottom:1.4rem}.side ol{list-style:none;padding:0;margin:0}.side a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;border-left:3px solid var(--line);color:var(--text2);text-decoration:none;font-size:.9375rem}.side a[aria-current]{border-left-color:var(--h);color:var(--text);font-weight:600}
+@media (hover:hover){.side a:hover{color:var(--text);border-left-color:var(--h)}}
+.prose{min-width:0;max-width:46rem;font-size:1.0625rem;line-height:1.7}.prose p,.prose li{overflow-wrap:break-word}.prose h2{font-size:1.65rem;margin:2.4rem 0 .8rem}.prose h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+.anchor{margin-left:.4rem;color:var(--muted);text-decoration:none;opacity:0}.prose h2:focus-within .anchor,.prose h2 .anchor:focus{opacity:1}@media (hover:hover){.prose h2:hover .anchor{opacity:1}}
+.prose :not(pre)>code{background:var(--code);padding:.08em .35em;border-radius:5px;font-size:.92em;border:1px solid var(--line)}
+.prose ul,.prose ol{padding-left:1.4rem}.prose li{margin:.3rem 0}.prose blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:4px solid var(--h,var(--accent));background:var(--panel);border-radius:0 10px 10px 0;color:var(--text2)}
+.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;min-width:100%;font-size:.9375rem}.tbl th,.tbl td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}.tbl th{background:var(--panel2)}
+.ex{margin:1.2rem 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.ex figcaption{display:flex;align-items:center;gap:.7rem;padding:0 .4rem 0 .9rem;min-height:44px;background:var(--panel2);border-bottom:1px solid var(--line);color:var(--text2)}.ex figcaption .muted{font-size:.9375rem}
+.copy{margin-left:auto;min-height:44px;min-width:44px;padding:0 .8rem;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;border-radius:8px}@media (hover:hover){.copy:hover{background:var(--panel)}}
+pre{margin:0}.code{margin:0;padding:.9rem 1rem;overflow-x:auto;color:var(--code-text);font-size:.9375rem;line-height:1.6;tab-size:2}.code code{background:none;border:0;padding:0;font-size:inherit}
+pre.plain{background:var(--code);padding:.9rem 1rem;border-radius:12px;overflow-x:auto;border:1px solid var(--line)}
+.t-c{color:var(--tc);font-style:italic}.t-s{color:var(--ts)}.t-n{color:var(--tn)}.t-k{color:var(--tk);font-weight:600}.t-t{color:var(--tt)}.t-f{color:var(--tf)}.t-a{color:var(--ta)}
+.run{border-top:1px dashed var(--line);background:var(--panel)}.run-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .9rem;color:var(--muted);font-size:.9375rem;border-bottom:1px solid var(--line)}
+.exit{padding:.05rem .5rem;border-radius:99px;font-weight:700;font-size:.9375rem;border:1.5px solid currentColor}.exit.ok{color:var(--ts)}.exit.bad{color:var(--tk)}
+.out,.err,.stdin pre{padding:.7rem .9rem;overflow-x:auto;font-size:.9375rem;line-height:1.55;white-space:pre}.out{color:var(--text)}.err{color:var(--tk);border-top:1px dashed var(--line)}.run .none{margin:.5rem .9rem}.stdin{display:flex;gap:.5rem;padding:.3rem .9rem 0;color:var(--muted);font-size:.9375rem}.stdin .lab{padding-top:.7rem}
+.more{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}.more h2{font-size:1.2rem;margin:0 0 .5rem}.more ul{padding-left:1.1rem}.more li{margin:.3rem 0}.more li a{display:inline-flex;align-items:center;min-height:44px}
+.pn{display:grid;gap:.75rem;margin-top:2rem}.pn a{display:grid;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);background:var(--panel);min-height:44px}.pn a.r{text-align:right}.pn b{font-size:1.05rem}
+@media (min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.warn{color:var(--tk)}
+/* terms, search, forms */
+.terms{display:grid;gap:.5rem;margin:0}.terms>div{display:grid;gap:.15rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.terms dt{font-weight:700}.terms dd{margin:0;color:var(--text2)}.terms dd a{display:inline-flex;align-items:center;min-height:44px;margin-right:.5rem}
+@media (min-width:760px){.terms{grid-template-columns:1fr 1fr}}
+.sform input{width:100%;min-height:52px;padding:0 1rem;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:1.125rem}.sform input:focus{border-color:var(--accent)}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--text2);font-size:.9375rem;margin-top:1rem}.foot p{margin:.4rem 0;max-width:52rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.badge,.pill,.tile::before{forced-color-adjust:none}.btn,.tile,.tcard{border:1px solid CanvasText}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Hello, Dart","description":"Read and write a first Dart program: main, statements, comments, print and string interpolation.","educationalLevel":"beginner","timeRequired":"PT9M","isPartOf":{"@type":"Course","name":"LearnDart"},"url":"https://learndart.shadw.app/start/hello-dart"}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="LearnDart, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 16 16 4l12 12-12 12z" fill="var(--t-start)"/><path d="M16 4l12 12H16z" fill="var(--t-apps)" opacity=".85"/></svg><span>Learn<b>Dart</b></span></a>
+<nav class="nav" aria-label="Main"><details class="menu"><summary aria-label="Menu"><span>Menu</span></summary><div class="menu-list"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></details><div class="nav-wide"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></nav>
+<div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="day" aria-pressed="false"><i class="sw sw-day" aria-hidden="true"></i><span>Daylight</span></button><button type="button" data-theme-set="night" aria-pressed="false"><i class="sw sw-night" aria-hidden="true"></i><span>Night</span></button><button type="button" data-theme-set="blueprint" aria-pressed="false"><i class="sw sw-blueprint" aria-hidden="true"></i><span>Blueprint</span></button></div></div></header>
+<main id="main"><section class="pagehead" style="--h:var(--t-start)"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/start/">Getting started</a> / Lesson 3</p><h1>Hello, Dart</h1><p class="lede">Read and write a first Dart program: main, statements, comments, print and string interpolation.</p><p class="meta"><span class="pill">beginner</span><span class="pill">9 min</span><span class="pill soft">main</span><span class="pill soft">statement</span><span class="pill soft">expression</span><span class="pill soft">print</span><span class="pill soft">interpolation</span></p></div></section><div class="wrap lesson" style="--h:var(--t-start)"><aside class="side"><nav aria-label="In this track"><p class="side-h">Track 01: Getting started</p><ol><li><a href="/start/what-is-dart" >What is Dart</a></li><li><a href="/start/install-and-run" >Install and run Dart</a></li><li><a href="/start/hello-dart" aria-current="page">Hello, Dart</a></li><li><a href="/start/variables-and-types" >Variables and types</a></li></ol></nav><nav aria-label="On this page"><p class="side-h">On this page</p><ol><li><a href="#the-smallest-program">The smallest program</a></li><li><a href="#what-print-shows">What print shows</a></li><li><a href="#a-program-with-more-than-main">A program with more than main</a></li><li><a href="#run-change-run">Run, change, run</a></li><li><a href="#layout-and-formatting">Layout and formatting</a></li><li><a href="#reading-error-messages">Reading error messages</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#try-it">Try it</a></li></ol></nav></aside><article class="prose"><p>The shortest useful Dart program has one function called <code>main</code> and one line that prints text. This lesson reads that program closely, then adds the pieces most programs have: other functions, variables and comments.</p>
+<h2 id="the-smallest-program">The smallest program<a class="anchor" href="#the-smallest-program" aria-label="Link to this section">#</a></h2><figure class="ex" id="ex-start-hello_basic"><figcaption><span class="mono">hello_basic.dart</span><span class="muted">5 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">print</span>(<span class="t-s">'Hello, World!'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'Dart ends statements with a semicolon;'</span>);
+  <span class="t-f">print</span>(<span class="t-n">1</span> + <span class="t-n">2</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run hello_basic.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">Hello, World!
+Dart ends statements with a semicolon;
+3</pre></div></figure>
+<p>Three things to notice.</p>
+<ul>
+<li><strong><code>void main()</code></strong> is the entry point. The functions documentation says every app must have a top-level <code>main()</code> function, that it returns <code>void</code>, and that it has an optional <code>List&lt;String&gt;</code> parameter for arguments. Execution starts there.</li>
+<li><strong><code>print(...)</code></strong> takes any object. The API documentation says that on native platforms the object is converted to a string, terminated by a line feed and written to stdout. You can pass it a string, as in the first two lines, or any other value, as in the third line, which prints <code>3</code>.</li>
+<li><strong><code>;</code></strong> ends each statement. Braces <code>{ }</code> group the statements of a function body.</li>
+</ul>
+<p><code>1 + 2</code> is an <strong>expression</strong>: it evaluates to a value. <code>print(1 + 2);</code> is a <strong>statement</strong>: it does something. Dart code is made of statements that contain expressions.</p>
+<h2 id="what-print-shows">What print shows<a class="anchor" href="#what-print-shows" aria-label="Link to this section">#</a></h2><p><code>print</code> converts what you give it to a string. The built-in types page describes the same step for string interpolation: to get the string that corresponds to an object, Dart calls the object&#39;s <code>toString()</code> method. In practice any value can be printed.</p>
+<figure class="ex" id="ex-start-hello_printing"><figcaption><span class="mono">hello_printing.dart</span><span class="muted">12 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">print</span>(<span class="t-s">'a string'</span>);
+  <span class="t-f">print</span>(<span class="t-n">42</span>);
+  <span class="t-f">print</span>(<span class="t-n">3.5</span>);
+  <span class="t-f">print</span>(<span class="t-k">true</span>);
+  <span class="t-f">print</span>(<span class="t-k">null</span>);
+  <span class="t-f">print</span>([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>]);
+  <span class="t-f">print</span>({<span class="t-s">'k'</span>: <span class="t-s">'v'</span>});
+  <span class="t-f">print</span>(<span class="t-s">'Tab:\tseparated'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'two\nlines'</span>);
+  <span class="t-f">print</span>(<span class="t-s">r'raw \n stays as typed'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run hello_printing.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">a string
+42
+3.5
+true
+null
+[1, 2, 3]
+{k: v}
+Tab:	separated
+two
+lines
+raw \n stays as typed</pre></div></figure>
+<p>Look at the details. The value <code>null</code> prints as the word <code>null</code>. A list prints with square brackets and a map with braces, and their strings are not quoted. <code>\t</code> and <code>\n</code> are escape sequences for a tab and a new line. A string that starts with <code>r</code> is a raw string, where, in the words of the built-in types page, not even <code>\n</code> gets special treatment.</p>
+<h2 id="a-program-with-more-than-main">A program with more than <code>main</code><a class="anchor" href="#a-program-with-more-than-main" aria-label="Link to this section">#</a></h2><p>Real programs are made of several functions and values. This one has a constant, a helper function, a local variable and two kinds of comment.</p>
+<figure class="ex" id="ex-start-hello_structure"><figcaption><span class="mono">hello_structure.dart</span><span class="muted">14 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-c">// Top-level function, top-level variable, and main as the entry point.</span>
+<span class="t-k">const</span> greeting = <span class="t-s">'Hello'</span>;
+
+<span class="t-t">String</span> <span class="t-f">shout</span>(<span class="t-t">String</span> text) =&gt; text.<span class="t-f">toUpperCase</span>();
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-c">// A local variable and a call to our own function.</span>
+  <span class="t-k">var</span> who = <span class="t-s">'world'</span>;
+  <span class="t-f">print</span>(<span class="t-s">'$greeting, $who!'</span>);
+  <span class="t-f">print</span>(<span class="t-f">shout</span>(<span class="t-s">'$greeting, $who!'</span>));
+  <span class="t-c">/* A block comment
+     can span lines. */</span>
+  <span class="t-f">print</span>(<span class="t-s">'done'</span>); <span class="t-c">// a line comment</span>
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run hello_structure.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">Hello, world!
+HELLO, WORLD!
+done</pre></div></figure>
+<p>Reading it from the top:</p>
+<ul>
+<li><code>const greeting = &#39;Hello&#39;;</code> is a top-level constant. Any code in the file can use it.</li>
+<li><code>String shout(String text) =&gt; text.toUpperCase();</code> is a function that takes one <code>String</code> and returns one. The <code>=&gt;</code> form is a shorthand for a body with a single expression. The functions page says it is a shorthand for <code>{ return expr; }</code>.</li>
+<li>Inside <code>main</code>, <code>var who = &#39;world&#39;;</code> declares a local variable. The type <code>String</code> is inferred.</li>
+<li><code>&#39;$greeting, $who!&#39;</code> is a string with <strong>interpolation</strong>. A <code>$</code> followed by a name puts that variable&#39;s value into the string. For anything more than a name, use braces, as in <code>${text.toUpperCase()}</code>.</li>
+<li><code>//</code> starts a comment that runs to the end of the line. <code>/* ... */</code> can span lines.</li>
+</ul>
+<p>We checked by running a small file that <code>main</code> can call a top-level function written below it, so you do not have to define helpers before <code>main</code>.</p>
+<h2 id="run-change-run">Run, change, run<a class="anchor" href="#run-change-run" aria-label="Link to this section">#</a></h2><p>The quickest way to learn is to change a program and run it again. From the previous lesson you know the command:</p>
+<figure class="ex snip sh"><figcaption><span class="mono">shell</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code>dart run hello.dart</code></pre></figure><p>The Dart tutorial on dart.dev uses this same approach: it starts with creating a blank Dart application and builds it up in steps, with a command-line app as the running project. You can follow it after this course, or alongside it.</p>
+<h2 id="layout-and-formatting">Layout and formatting<a class="anchor" href="#layout-and-formatting" aria-label="Link to this section">#</a></h2><p>Braces, not indentation, group statements in Dart, so layout does not change what a program means. Layout still matters for readers. The <code>dart</code> tool has a <code>format</code> subcommand, listed on the tool&#39;s page as the command that formats Dart source code (<code>dart format &lt;DIRECTORY|DART_FILE&gt;</code>). Try it on one of the examples once you have the SDK installed.</p>
+<h2 id="reading-error-messages">Reading error messages<a class="anchor" href="#reading-error-messages" aria-label="Link to this section">#</a></h2><p>When your program does not compile, <code>dart run</code> prints an error that names the file, the line and the column, and gives a message. Read the first one first, since later messages can follow from it. The analyzer, which the reliable track covers, reports the same problems in your editor before you run anything.</p>
+<p>A minimal example of a compile error is calling a function that does not exist:</p>
+<figure class="ex snip"><figcaption><span class="mono">dart</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">printt</span>(<span class="t-s">'typo'</span>);
+}</code></pre></figure><p>With the SDK used for this course, <code>dart run</code> printed <code>Error: Method not found: &#39;printt&#39;.</code> pointing at line 2, column 3, and exited with a non-zero code (254). We do not add it as an example, because a program that does not compile has no output to record.</p>
+<h2 id="common-mistakes">Common mistakes<a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h2><ul>
+<li><strong>Forgetting the semicolon.</strong> Every statement needs one, including the last line of a block.</li>
+<li><strong>Using the wrong quotes in a string.</strong> A string that opens with <code>&#39;</code> must close with <code>&#39;</code>. Use <code>&quot;</code> when the text contains an apostrophe, or escape it as <code>\&#39;</code>.</li>
+<li><strong>Writing <code>$</code> where you meant a dollar sign.</strong> In a normal string, <code>$name</code> is interpolation. To print a literal <code>$</code>, escape it as <code>\$</code>, or use a raw string.</li>
+<li><strong>Mixing up <code>print</code> and a return value inside a function.</strong> A function that must hand a value to its caller uses <code>return</code>, or <code>=&gt;</code>. Printing inside the function does not give the value back.</li>
+<li><strong>Naming the entry point something else.</strong> The documentation says every app must have a top-level <code>main()</code> function. Rename it and the program has no starting point.</li>
+</ul>
+<h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section">#</a></h2><ol>
+<li>Change <code>hello_structure</code> so <code>who</code> is your name, and add a third <code>print</code> that joins the greeting and the name with <code>+</code> instead of interpolation.</li>
+<li>Write a function <code>triple</code> that takes an <code>int</code> and returns it times three, then print <code>triple(14)</code>.</li>
+<li>Add a <code>/* ... */</code> comment around one of the <code>print</code> lines in <code>hello_basic</code> and check that it no longer prints.</li>
+</ol>
+<section class="more"><h2>See also</h2><ul><li><a href="/start/variables-and-types">Variables and types</a><span class="muted"> Getting started</span></li><li><a href="/language/strings-and-numbers">Strings and numbers</a><span class="muted"> The language tour</span></li></ul></section><section class="more"><h2>Sources</h2><p class="muted">Pages read while writing this lesson. A claim not backed by one of them is not in the lesson.</p><ul><li><a rel="noopener" href="https://dart.dev/language/functions">Functions: the main() function</a></li><li><a rel="noopener" href="https://dart.dev/language/built-in-types">Built-in types: strings</a></li><li><a rel="noopener" href="https://dart.dev/tutorials/server/get-started">Dart tutorial</a></li><li><a rel="noopener" href="https://dart.dev/language/variables">Variables</a></li></ul></section><nav class="pn" aria-label="Lesson navigation"><a href="/start/install-and-run"><span class="muted">Previous</span><b>Install and run Dart</b></a><a class="r" href="/start/variables-and-types"><span class="muted">Next</span><b>Variables and types</b></a></nav></article></div></main>
+<footer class="foot"><div class="wrap"><p><b>LearnDart</b>: 37 lessons in 9 tracks, 125 examples, each run with Dart SDK version: 3.14.2. <a href="/about">How it is made and what it leaves out</a>.</p><p class="muted">Dart is a trademark of Google LLC; this is an independent learning site, not affiliated with or endorsed by Google. Code in the lessons is MIT licensed. Facts come from dart.dev and api.dart.dev, cited on every lesson.</p></div></footer>
+<script>(function(){
+var root=document.documentElement;
+function paint(){var t=root.dataset.theme;document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===t?'true':'false')})}
+paint();
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.themeSet;try{localStorage.setItem('learndart-theme',b.dataset.themeSet)}catch(e){}paint();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var fig=b.closest('figure');var code=fig&&fig.querySelector('pre.code');if(!code)return;var txt=code.textContent;var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}})});
+var q=document.getElementById('q');if(q){var data=null,res=document.getElementById('sres'),nn=document.getElementById('sres-n');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();if(!data||!v){res.innerHTML='';nn.textContent='';return}var words=v.split(/\s+/);var hits=[];data.forEach(function(l){var s=0;words.forEach(function(w){if(l.t.toLowerCase().indexOf(w)>=0)s+=6;if(l.w.toLowerCase().indexOf(w)>=0)s+=4;if(l.h.toLowerCase().indexOf(w)>=0)s+=3;if(l.s.toLowerCase().indexOf(w)>=0)s+=2;if(l.k.toLowerCase().indexOf(w)>=0)s+=1});if(s)hits.push([s,l])});hits.sort(function(a,b){return b[0]-a[0]});nn.textContent=hits.length+' lesson'+(hits.length===1?'':'s')+' found';res.innerHTML=hits.slice(0,20).map(function(h){var l=h[1];return '<li><a href="'+l.u+'"><span><b>'+esc(l.t)+'</b><span class="sum">'+esc(l.s)+'</span><span class="muted">'+esc(l.k)+'</span></span></a></li>'}).join('')}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p}run()});q.addEventListener('input',run)}
+})();</script></body></html>

@@ -1,0 +1,249 @@
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolates and concurrency · LearnDart</title><meta name="description" content="Run heavy work in another isolate with Isolate.run, talk to a long-lived worker over ports, and explain why isolates never share memory."><link rel="canonical" href="https://learndart.shadw.app/async/isolates-and-concurrency"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0E1117">
+<meta property="og:title" content="Isolates and concurrency · LearnDart"><meta property="og:description" content="Run heavy work in another isolate with Isolate.run, talk to a long-lived worker over ports, and explain why isolates never share memory."><meta property="og:type" content="website"><meta property="og:url" content="https://learndart.shadw.app/async/isolates-and-concurrency"><meta property="og:image" content="https://learndart.shadw.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('learndart-theme');if(!t||!/^(day|night|blueprint)$/.test(t))t=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.dataset.theme=t}catch(e){}</script><style>
+:root,:root[data-theme=night]{--bg:#0E1117;--panel:#161B22;--panel2:#1D242D;--text:#E6EDF3;--text2:#B7C2CE;--muted:#93A0AE;--line:#2B3440;--code:#0B0F14;--code-text:#E6EDF3;--accent:#4FB4F2;--accent-ink:#06121C;--tk:#FF7B9C;--ts:#8FE388;--tn:#FFB86B;--tt:#6CC5FF;--tf:#C3A6FF;--tc:#8794A3;--ta:#F2CC60;color-scheme:dark;--t-start:#008BCC;--t-language:#00F0C1;--t-null-safety:#AF8BF6;--t-classes:#FB9D51;--t-collections:#67F164;--t-async:#C086A0;--t-reliable:#EE4E61;--t-tooling:#94A12B;--t-apps:#9FE2EE}
+:root[data-theme=day]{--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}
+:root[data-theme=blueprint]{--bg:#062B4F;--panel:#0A3B6B;--panel2:#0E4A83;--text:#EAF4FF;--text2:#C2DAF3;--muted:#A5C4E3;--line:#2A5C93;--code:#041E38;--code-text:#EAF4FF;--accent:#7DD3FF;--accent-ink:#04223D;--tk:#FFA3C0;--ts:#A7F0A0;--tn:#FFCF8A;--tt:#8FD8FF;--tf:#D7C2FF;--tc:#9DBBDB;--ta:#FFE08A;color-scheme:dark;--t-start:#00AFFE;--t-language:#15FCC9;--t-null-safety:#BA92F8;--t-classes:#F78A2C;--t-collections:#79CF4F;--t-async:#FF75B3;--t-reliable:#EDB6AF;--t-tooling:#F4D742;--t-apps:#AFF3FE}
+@media (prefers-color-scheme: light){:root:not([data-theme]){--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.62 "Google Sans Text","Google Sans",Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;min-height:100svh}
+body[data-theme]{}
+:root[data-theme=blueprint] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;background-attachment:local}
+:root[data-theme=blueprint] body{background-image:linear-gradient(rgba(125,211,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,255,.07) 1px,transparent 1px)}
+.mono,code,pre,kbd{font-family:"Google Sans Code","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 1rem}
+h1,h2,h3{font-family:"Google Sans Display","Google Sans",Roboto,"Segoe UI",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.75rem 1rem;z-index:50}.skip:focus{left:.5rem;top:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}.mono{font-size:.9375rem}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:.4rem .75rem;min-height:3.5rem;flex-wrap:nowrap;padding-top:.25rem;padding-bottom:.25rem}
+.brand{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--text);text-decoration:none;font-size:1.1rem;font-weight:500;white-space:nowrap}@media (min-width:640px){.brand{font-size:1.25rem;gap:.5rem}}.brand b{color:var(--accent);font-weight:700}
+.nav{margin-left:auto;display:flex;align-items:center}.nav-wide{display:none;gap:.25rem}.nav-wide a,.menu-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;color:var(--text2);text-decoration:none;border-radius:8px}
+.menu{position:relative}.menu summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .7rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text);background:var(--panel)}.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;right:0;top:calc(100% + .35rem);min-width:13rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.35rem;display:grid;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.themes{display:flex;gap:.1rem;padding:.15rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.themes button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;min-width:44px;justify-content:center;padding:0 .6rem;border:0;border-radius:9px;background:transparent;color:var(--text2);font:inherit;font-size:.9375rem;cursor:pointer}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}.themes button span{display:none}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:inline-block}.sw-day{background:#F5F5F5}.sw-night{background:#0E1117}.sw-blueprint{background:#0A3B6B}
+@media (hover:hover){.nav-wide a:hover,.menu-list a:hover{background:var(--panel2);color:var(--text)}.themes button:hover{background:var(--panel2)}.themes button[aria-pressed=true]:hover{background:var(--accent)}}
+@media (min-width:640px){.themes button span{display:inline}}
+@media (min-width:900px){.menu{display:none}.nav-wide{display:flex}}
+/* hero */
+.hero{border-bottom:1px solid var(--line);padding:.9rem 0 1.1rem}
+.hero-grid{display:grid;gap:.8rem;align-items:center}
+.eyebrow{margin:0 0 .3rem;font-size:.9375rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(2rem,9vw,4.4rem);font-weight:700;line-height:1.02}
+.run-word{color:var(--t-start);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--t-start) 30%,transparent) 68%)}
+.lede{font-size:clamp(1.0625rem,2.4vw,1.25rem);color:var(--text2);margin:.85rem 0 0;max-width:38rem;line-height:1.5}
+.hero .lede{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.btn .long{display:none}@media (min-width:640px){.btn .long{display:inline}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (hover:hover){.btn:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.08)}}
+.facts{display:flex;gap:.9rem 1.1rem;flex-wrap:wrap;list-style:none;padding:0;margin:.7rem 0 0;color:var(--text2);font-size:.9375rem}.facts b{font-size:1.25rem;color:var(--text);margin-right:.25rem;font-family:"Google Sans Display",system-ui,sans-serif}
+.poster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.tile{--h:var(--t-start);position:relative;display:flex;flex-direction:column;gap:.15rem;min-height:5.2rem;padding:.45rem .55rem;border-radius:14px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--h) 55%,var(--line));text-decoration:none;color:var(--text);overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--h)}
+.tile-n{margin-top:.2rem;font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.05rem;color:var(--h)}
+.tile-name{font-weight:600;line-height:1.15;font-size:.9375rem}.tile-meta{font-size:.9375rem;color:var(--muted)}.tile-out{display:none}
+@media (hover:hover){.tile:hover{background:var(--panel2);border-color:var(--h)}}
+@media (min-width:900px){
+ .hero{padding:2rem 0 2.25rem}.facts{font-size:1rem;margin-top:1rem}.facts b{font-size:1.5rem}.cta{margin-top:1rem}.hero .lede{display:block}.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.2rem}
+ .poster{gap:.7rem}.tile{min-height:9.6rem;padding:.8rem .9rem}.tile-n{font-size:1.4rem}.tile-name{font-size:1.1rem}
+ .tile-out{display:block;margin-top:auto;padding:.4rem .5rem;border-radius:8px;background:var(--code);color:var(--code-text);font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile-out i{color:var(--h);font-style:normal}
+}
+@media (min-width:640px) and (max-width:899px){.hero .lede{display:block}.tile{min-height:7.2rem}}
+/* sections */
+.block{padding:2.5rem 1rem}.block h2{font-size:clamp(1.6rem,4vw,2.3rem)}.lede2{color:var(--text2);max-width:40rem;margin:.6rem 0 1.5rem}
+.track-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.tcard{--h:var(--t-start);padding:1rem 1.1rem 1.1rem;border-radius:16px;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--h)}
+.tcard header{display:flex;align-items:center;gap:.6rem}.tcard h3{font-size:1.25rem}.tcard h3 a{color:var(--text);text-decoration:none}.tcard p{color:var(--text2);margin:.5rem 0}
+.tcard ol{margin:.25rem 0 0;padding:0;list-style:none}.tcard li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;border-top:1px solid var(--line)}.tcard li a{display:flex;align-items:center;min-height:44px;flex:1;color:var(--text);text-decoration:none}.tcard li .muted{font-size:.9375rem;white-space:nowrap}
+@media (hover:hover){.tcard li a:hover{color:var(--h);text-decoration:underline}}
+.badge{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .35rem;border-radius:9px;background:var(--h);color:var(--bg);font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:.9375rem}
+.badge.big{min-width:3rem;height:3rem;font-size:1.2rem;margin-right:.7rem;vertical-align:.12em}
+.how{display:grid;gap:1.5rem;margin-top:1.25rem}.how>div:first-child p{color:var(--text2)}.plain-list{padding-left:1.1rem;color:var(--text2)}.plain-list li{margin:.35rem 0}
+@media (min-width:900px){.how{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+/* page heads and lists */
+.pagehead{--h:var(--t-start);padding:1.6rem 0 1.4rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--h) 14%,transparent),transparent)}
+.pagehead h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:700}.crumbs{margin:0 0 .6rem;color:var(--muted);font-size:.9375rem}.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0}.pill{display:inline-block;padding:.2rem .65rem;border-radius:99px;background:var(--h);color:var(--bg);font-size:.9375rem;font-weight:600}.pill.soft{background:var(--panel);color:var(--text2);border:1px solid var(--line);font-weight:500}
+.lesson-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}.lesson-list li a{display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-left:6px solid var(--h,var(--t-start));border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);min-height:44px}
+.lesson-list .ln{font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.4rem;color:var(--h,var(--t-start));min-width:1.6rem}.lesson-list b{display:block;font-size:1.1rem}.lesson-list .sum{display:block;color:var(--text2);margin:.2rem 0}
+@media (hover:hover){.lesson-list li a:hover{background:var(--panel2)}}
+.trackbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 0}.trackbar a{--h:var(--t-start);display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .8rem 0 .5rem;border:1px solid var(--line);border-radius:12px;color:var(--text2);text-decoration:none;background:var(--panel)}.trackbar a[aria-current]{border-color:var(--h);color:var(--text)}
+/* lesson */
+.lesson{display:grid;gap:1.5rem;padding-top:1.5rem;padding-bottom:3rem}
+.side{display:none}
+@media (min-width:1000px){.lesson{grid-template-columns:15.5rem minmax(0,1fr);gap:2.5rem}.side{display:block;position:sticky;top:5rem;align-self:start;max-height:calc(100svh - 6rem);overflow:auto}}
+.side-h{font-size:.9375rem;font-weight:700;color:var(--muted);margin:0 0 .3rem;text-transform:uppercase;letter-spacing:.04em}.side nav{margin-bottom:1.4rem}.side ol{list-style:none;padding:0;margin:0}.side a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;border-left:3px solid var(--line);color:var(--text2);text-decoration:none;font-size:.9375rem}.side a[aria-current]{border-left-color:var(--h);color:var(--text);font-weight:600}
+@media (hover:hover){.side a:hover{color:var(--text);border-left-color:var(--h)}}
+.prose{min-width:0;max-width:46rem;font-size:1.0625rem;line-height:1.7}.prose p,.prose li{overflow-wrap:break-word}.prose h2{font-size:1.65rem;margin:2.4rem 0 .8rem}.prose h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+.anchor{margin-left:.4rem;color:var(--muted);text-decoration:none;opacity:0}.prose h2:focus-within .anchor,.prose h2 .anchor:focus{opacity:1}@media (hover:hover){.prose h2:hover .anchor{opacity:1}}
+.prose :not(pre)>code{background:var(--code);padding:.08em .35em;border-radius:5px;font-size:.92em;border:1px solid var(--line)}
+.prose ul,.prose ol{padding-left:1.4rem}.prose li{margin:.3rem 0}.prose blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:4px solid var(--h,var(--accent));background:var(--panel);border-radius:0 10px 10px 0;color:var(--text2)}
+.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;min-width:100%;font-size:.9375rem}.tbl th,.tbl td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}.tbl th{background:var(--panel2)}
+.ex{margin:1.2rem 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.ex figcaption{display:flex;align-items:center;gap:.7rem;padding:0 .4rem 0 .9rem;min-height:44px;background:var(--panel2);border-bottom:1px solid var(--line);color:var(--text2)}.ex figcaption .muted{font-size:.9375rem}
+.copy{margin-left:auto;min-height:44px;min-width:44px;padding:0 .8rem;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;border-radius:8px}@media (hover:hover){.copy:hover{background:var(--panel)}}
+pre{margin:0}.code{margin:0;padding:.9rem 1rem;overflow-x:auto;color:var(--code-text);font-size:.9375rem;line-height:1.6;tab-size:2}.code code{background:none;border:0;padding:0;font-size:inherit}
+pre.plain{background:var(--code);padding:.9rem 1rem;border-radius:12px;overflow-x:auto;border:1px solid var(--line)}
+.t-c{color:var(--tc);font-style:italic}.t-s{color:var(--ts)}.t-n{color:var(--tn)}.t-k{color:var(--tk);font-weight:600}.t-t{color:var(--tt)}.t-f{color:var(--tf)}.t-a{color:var(--ta)}
+.run{border-top:1px dashed var(--line);background:var(--panel)}.run-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .9rem;color:var(--muted);font-size:.9375rem;border-bottom:1px solid var(--line)}
+.exit{padding:.05rem .5rem;border-radius:99px;font-weight:700;font-size:.9375rem;border:1.5px solid currentColor}.exit.ok{color:var(--ts)}.exit.bad{color:var(--tk)}
+.out,.err,.stdin pre{padding:.7rem .9rem;overflow-x:auto;font-size:.9375rem;line-height:1.55;white-space:pre}.out{color:var(--text)}.err{color:var(--tk);border-top:1px dashed var(--line)}.run .none{margin:.5rem .9rem}.stdin{display:flex;gap:.5rem;padding:.3rem .9rem 0;color:var(--muted);font-size:.9375rem}.stdin .lab{padding-top:.7rem}
+.more{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}.more h2{font-size:1.2rem;margin:0 0 .5rem}.more ul{padding-left:1.1rem}.more li{margin:.3rem 0}.more li a{display:inline-flex;align-items:center;min-height:44px}
+.pn{display:grid;gap:.75rem;margin-top:2rem}.pn a{display:grid;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);background:var(--panel);min-height:44px}.pn a.r{text-align:right}.pn b{font-size:1.05rem}
+@media (min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.warn{color:var(--tk)}
+/* terms, search, forms */
+.terms{display:grid;gap:.5rem;margin:0}.terms>div{display:grid;gap:.15rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.terms dt{font-weight:700}.terms dd{margin:0;color:var(--text2)}.terms dd a{display:inline-flex;align-items:center;min-height:44px;margin-right:.5rem}
+@media (min-width:760px){.terms{grid-template-columns:1fr 1fr}}
+.sform input{width:100%;min-height:52px;padding:0 1rem;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:1.125rem}.sform input:focus{border-color:var(--accent)}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--text2);font-size:.9375rem;margin-top:1rem}.foot p{margin:.4rem 0;max-width:52rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.badge,.pill,.tile::before{forced-color-adjust:none}.btn,.tile,.tcard{border:1px solid CanvasText}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Isolates and concurrency","description":"Run heavy work in another isolate with Isolate.run, talk to a long-lived worker over ports, and explain why isolates never share memory.","educationalLevel":"advanced","timeRequired":"PT15M","isPartOf":{"@type":"Course","name":"LearnDart"},"url":"https://learndart.shadw.app/async/isolates-and-concurrency"}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="LearnDart, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 16 16 4l12 12-12 12z" fill="var(--t-start)"/><path d="M16 4l12 12H16z" fill="var(--t-apps)" opacity=".85"/></svg><span>Learn<b>Dart</b></span></a>
+<nav class="nav" aria-label="Main"><details class="menu"><summary aria-label="Menu"><span>Menu</span></summary><div class="menu-list"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></details><div class="nav-wide"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></nav>
+<div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="day" aria-pressed="false"><i class="sw sw-day" aria-hidden="true"></i><span>Daylight</span></button><button type="button" data-theme-set="night" aria-pressed="false"><i class="sw sw-night" aria-hidden="true"></i><span>Night</span></button><button type="button" data-theme-set="blueprint" aria-pressed="false"><i class="sw sw-blueprint" aria-hidden="true"></i><span>Blueprint</span></button></div></div></header>
+<main id="main"><section class="pagehead" style="--h:var(--t-async)"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/async/">Async Dart</a> / Lesson 4</p><h1>Isolates and concurrency</h1><p class="lede">Run heavy work in another isolate with Isolate.run, talk to a long-lived worker over ports, and explain why isolates never share memory.</p><p class="meta"><span class="pill">advanced</span><span class="pill">15 min</span><span class="pill soft">isolate</span><span class="pill soft">Isolate.run</span><span class="pill soft">ReceivePort</span><span class="pill soft">SendPort</span><span class="pill soft">message passing</span></p></div></section><div class="wrap lesson" style="--h:var(--t-async)"><aside class="side"><nav aria-label="In this track"><p class="side-h">Track 06: Async Dart</p><ol><li><a href="/async/the-event-loop" >The event loop</a></li><li><a href="/async/futures-and-async-await" >Futures and async/await</a></li><li><a href="/async/streams" >Streams</a></li><li><a href="/async/isolates-and-concurrency" aria-current="page">Isolates and concurrency</a></li></ol></nav><nav aria-label="On this page"><p class="side-h">On this page</p><ol><li><a href="#what-an-isolate-is">What an isolate is</a></li><li><a href="#the-short-way-isolate-run">The short way: Isolate.run</a></li><li><a href="#isolates-do-not-share-memory">Isolates do not share memory</a></li><li><a href="#long-lived-workers-and-ports">Long-lived workers and ports</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#try-it">Try it</a></li></ol></nav></aside><article class="prose"><p><code>async</code> and <code>await</code> let one isolate wait for I/O without blocking, but they do not make Dart code run in parallel. Computing something heavy on the main isolate still blocks its event loop, as the <a href="the-event-loop">event loop lesson</a> showed. When the work itself is large, you move it to another <strong>isolate</strong>.</p>
+<h2 id="what-an-isolate-is">What an isolate is<a class="anchor" href="#what-an-isolate-is" aria-label="Link to this section">#</a></h2><p>The Dart documentation says that all Dart code runs inside isolates, starting in the main isolate, and that you can create more. Each isolate has its own memory and a single thread running an event loop. Each has its own global fields, so no state in one isolate can be reached from another. Isolates can communicate only by passing messages.</p>
+<p>The documentation draws a conclusion from this: with no shared state, concurrency problems such as mutexes, locks and data races do not occur in Dart. It then adds that isolates do not prevent race conditions altogether, so you still have to design the exchange of messages with care.</p>
+<p>There is also a platform note: only the Dart Native platform implements isolates. The documentation points to a separate section for how concurrency works on the Dart web platform, so check that before you rely on isolates in a web app.</p>
+<p>The documentation lists situations where isolates help, and says there are no rules about when you must use them. Examples include parsing very large JSON, processing images or audio, and complex searching or filtering over large lists.</p>
+<h2 id="the-short-way-isolate-run">The short way: Isolate.run<a class="anchor" href="#the-short-way-isolate-run" aria-label="Link to this section">#</a></h2><p><code>Isolate.run(computation)</code> is the simplest tool. According to the documentation it spawns an isolate, runs your function there, captures the result, returns it to the caller as a <code>Future</code>, and shuts the isolate down. If the function throws, the error is rethrown in the caller. Because the result is always a future, you <code>await</code> it like any other.</p>
+<figure class="ex" id="ex-async-isolate_run"><figcaption><span class="mono">isolate_run.dart</span><span class="muted">24 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">import</span> <span class="t-s">'dart:isolate'</span>;
+
+<span class="t-t">int</span> <span class="t-f">slowFib</span>(<span class="t-t">int</span> n) =&gt; n &lt; <span class="t-n">2</span> ? n : <span class="t-f">slowFib</span>(n - <span class="t-n">1</span>) + <span class="t-f">slowFib</span>(n - <span class="t-n">2</span>);
+
+<span class="t-c">// Isolate.run starts a new isolate, runs the function there and returns</span>
+<span class="t-c">// its result as a Future. Errors thrown there are rethrown here.</span>
+<span class="t-k">void</span> <span class="t-f">main</span>() <span class="t-k">async</span> {
+  <span class="t-k">final</span> fib = <span class="t-k">await</span> <span class="t-t">Isolate</span>.<span class="t-f">run</span>(() =&gt; <span class="t-f">slowFib</span>(<span class="t-n">27</span>));
+  <span class="t-f">print</span>(<span class="t-s">'fib(27) computed in another isolate: $fib'</span>);
+
+  <span class="t-k">final</span> inputs = [<span class="t-n">20</span>, <span class="t-n">21</span>, <span class="t-n">22</span>];
+  <span class="t-k">final</span> results = <span class="t-k">await</span> <span class="t-t">Future</span>.<span class="t-f">wait</span>(
+    inputs.<span class="t-f">map</span>((n) =&gt; <span class="t-t">Isolate</span>.<span class="t-f">run</span>(() =&gt; <span class="t-f">slowFib</span>(n))),
+  );
+  <span class="t-f">print</span>(<span class="t-s">'three isolates at once: $results'</span>);
+
+  <span class="t-k">try</span> {
+    <span class="t-k">await</span> <span class="t-t">Isolate</span>.<span class="t-f">run</span>(() {
+      <span class="t-k">throw</span> <span class="t-t">StateError</span>(<span class="t-s">'failed inside the worker'</span>);
+    });
+  } <span class="t-k">on</span> <span class="t-t">StateError</span> <span class="t-k">catch</span> (e) {
+    <span class="t-f">print</span>(<span class="t-s">'caught here: ${e.message}'</span>);
+  }
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run isolate_run.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">fib(27) computed in another isolate: 196418
+three isolates at once: [6765, 10946, 17711]
+caught here: failed inside the worker</pre></div></figure>
+<p>The first call computes a Fibonacci number in a worker; the main isolate could keep handling events while it waits. The second call starts three isolates at once and <code>Future.wait</code> collects their results in the order of the list. The third call throws inside the worker and the <code>StateError</code> arrives here, where <code>on StateError</code> catches it. The API documentation shows this pattern and notes that errors in asynchronous code that nobody handles in the worker end the computation too, but are reported as a <code>RemoteError</code>.</p>
+<p>Two limits to know. The function you pass and its result must be sendable between isolates; the API documentation says open files and sockets, for example, cannot be sent. And starting an isolate has a cost: the guide says that if you repeatedly run the same computation with <code>Isolate.run</code>, you might improve performance with a long-lived isolate instead.</p>
+<h2 id="isolates-do-not-share-memory">Isolates do not share memory<a class="anchor" href="#isolates-do-not-share-memory" aria-label="Link to this section">#</a></h2><p>What happens to variables you use inside the closure? The documentation says each isolate has its own global fields and that messages are passed between isolates. The example below changes a list and a global counter inside a worker, then looks at both in the main isolate:</p>
+<figure class="ex" id="ex-async-isolate_no_shared_memory"><figcaption><span class="mono">isolate_no_shared_memory.dart</span><span class="muted">20 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">import</span> <span class="t-s">'dart:isolate'</span>;
+
+<span class="t-c">// Each isolate has its own memory. A message is copied (or transferred),</span>
+<span class="t-c">// so changing it in the worker never changes the original.</span>
+<span class="t-t">int</span> counter = <span class="t-n">0</span>;
+
+<span class="t-k">void</span> <span class="t-f">main</span>() <span class="t-k">async</span> {
+  <span class="t-k">final</span> names = [<span class="t-s">'ada'</span>, <span class="t-s">'grace'</span>];
+
+  <span class="t-k">final</span> copy = <span class="t-k">await</span> <span class="t-t">Isolate</span>.<span class="t-f">run</span>(() {
+    names.<span class="t-f">add</span>(<span class="t-s">'linus'</span>); <span class="t-c">// changes the worker's copy</span>
+    counter++; <span class="t-c">// changes the worker's own global</span>
+    <span class="t-k">return</span> names;
+  });
+
+  <span class="t-f">print</span>(<span class="t-s">'worker returned: $copy'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'main names: $names'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'main counter: $counter'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'same object? ${identical(copy, names)}'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run isolate_no_shared_memory.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">worker returned: [ada, grace, linus]
+main names: [ada, grace]
+main counter: 0
+same object? false</pre></div></figure>
+<p>The worker&#39;s version of the list has three names; the main isolate&#39;s list still has two. The worker incremented its own copy of <code>counter</code>, and the main isolate&#39;s <code>counter</code> is still 0. The result that came back is a different object from the original (<code>identical</code> prints <code>false</code>). That is the whole model: when you pass data to another isolate, the other side gets its own version, and changes do not travel back unless you send them back as a message.</p>
+<p>The <code>Isolate.run</code> documentation adds that the result is sent using <code>exit</code>, which sends it to the calling isolate without copying. That is an optimisation for the return trip and it does not change the rule above.</p>
+<h2 id="long-lived-workers-and-ports">Long-lived workers and ports<a class="anchor" href="#long-lived-workers-and-ports" aria-label="Link to this section">#</a></h2><p>When you need several exchanges with one worker, use the lower-level API. The documentation names the pieces:</p>
+<div class="tbl"><table><thead><tr><th>Piece</th><th>Role</th></tr></thead><tbody><tr><td><code>Isolate.spawn(entry, message)</code></td><td>Starts an isolate that calls <code>entry</code> with the first message</td></tr><tr><td><code>ReceivePort</code></td><td>Receives messages sent to it; it is also a <code>Stream</code></td></tr><tr><td><code>SendPort</code></td><td>Sends messages to exactly one <code>ReceivePort</code></td></tr></tbody></table></div><p>A <code>ReceivePort</code> creates its own <code>SendPort</code>. The documented setup is: the main isolate makes a <code>ReceivePort</code> and passes its <code>SendPort</code> to the new isolate as the first argument. The worker makes its own <code>ReceivePort</code> and sends that port&#39;s <code>SendPort</code> back, and from then on each side can reach the other.</p>
+<figure class="ex" id="ex-async-isolate_ports"><figcaption><span class="mono">isolate_ports.dart</span><span class="muted">41 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">import</span> <span class="t-s">'dart:async'</span>;
+<span class="t-k">import</span> <span class="t-s">'dart:isolate'</span>;
+
+<span class="t-c">// A long-lived worker talking over ports. Main sends requests and the</span>
+<span class="t-c">// worker answers each one before main sends the next, so the output order</span>
+<span class="t-c">// is fixed by the program, not by timing.</span>
+<span class="t-k">void</span> <span class="t-f">worker</span>(<span class="t-t">SendPort</span> toMain) {
+  <span class="t-k">final</span> inbox = <span class="t-t">ReceivePort</span>();
+  toMain.<span class="t-f">send</span>(inbox.sendPort); <span class="t-c">// hand main a way to reach us</span>
+
+  inbox.<span class="t-f">listen</span>((message) {
+    <span class="t-k">if</span> (message == <span class="t-k">null</span>) {
+      toMain.<span class="t-f">send</span>(<span class="t-s">'worker: bye'</span>);
+      inbox.<span class="t-f">close</span>(); <span class="t-c">// no open port left, so the worker isolate can exit</span>
+      <span class="t-k">return</span>;
+    }
+    <span class="t-k">final</span> word = message <span class="t-k">as</span> <span class="t-t">String</span>;
+    toMain.<span class="t-f">send</span>(<span class="t-s">'worker: $word -&gt; ${word.toUpperCase()}'</span>);
+  });
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() <span class="t-k">async</span> {
+  <span class="t-k">final</span> fromWorker = <span class="t-t">ReceivePort</span>();
+  <span class="t-k">await</span> <span class="t-t">Isolate</span>.<span class="t-f">spawn</span>(worker, fromWorker.sendPort);
+
+  <span class="t-c">// StreamIterator reads one message at a time from the port.</span>
+  <span class="t-k">final</span> replies = <span class="t-t">StreamIterator</span>&lt;<span class="t-t">Object</span>?&gt;(fromWorker);
+  <span class="t-k">await</span> replies.<span class="t-f">moveNext</span>();
+  <span class="t-k">final</span> toWorker = replies.current <span class="t-k">as</span> <span class="t-t">SendPort</span>;
+
+  <span class="t-k">for</span> (<span class="t-k">final</span> word <span class="t-k">in</span> [<span class="t-s">'dart'</span>, <span class="t-s">'isolate'</span>, <span class="t-s">'port'</span>]) {
+    toWorker.<span class="t-f">send</span>(word);
+    <span class="t-k">await</span> replies.<span class="t-f">moveNext</span>();
+    <span class="t-f">print</span>(replies.current);
+  }
+
+  toWorker.<span class="t-f">send</span>(<span class="t-k">null</span>);
+  <span class="t-k">await</span> replies.<span class="t-f">moveNext</span>();
+  <span class="t-f">print</span>(replies.current);
+  <span class="t-k">await</span> replies.<span class="t-f">cancel</span>(); <span class="t-c">// stop listening so main can exit</span>
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run isolate_ports.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">worker: dart -&gt; DART
+worker: isolate -&gt; ISOLATE
+worker: port -&gt; PORT
+worker: bye</pre></div></figure>
+<p>The worker sends its own <code>SendPort</code> first. The main isolate then sends one word, waits for the reply and prints it, and only then sends the next. Because every request waits for its reply, the printed order is fixed by the program. A <code>null</code> message is the agreed signal for &quot;stop&quot;; the worker closes its port in response, and the main isolate cancels its stream iterator and so stops listening. Both sides release their ports, and the recorded run ends normally.</p>
+<p>Production code needs more than this example does: error handling, messages that carry an id so replies can be matched to requests, and a clear shutdown. The documentation&#39;s own &quot;robust ports&quot; example adds those and warns that the basic example leaves out important features, including error handling and closing ports.</p>
+<h2 id="common-mistakes">Common mistakes<a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h2><ul>
+<li><strong>Expecting shared variables.</strong> A global you change in a worker is a different variable from the one in the main isolate. Send results back as messages or return values.</li>
+<li><strong>Sending something that cannot be sent.</strong> The function you pass to <code>Isolate.run</code>, and its result, must be sendable. Open files and sockets are not.</li>
+<li><strong>Using an isolate for tiny work.</strong> Spawning one has a cost. Short tasks are better on the main isolate.</li>
+<li><strong>Forgetting to close ports.</strong> The documentation&#39;s robust example lists closing ports among the things a production design needs. Close a <code>ReceivePort</code>, or cancel its subscription, when you are done with it.</li>
+<li><strong>Assuming message order across senders.</strong> In this lesson one sender talks to one port and waits for each reply, so order is clear. With several senders you must design the protocol yourself.</li>
+<li><strong>Using isolates for waiting.</strong> Waiting for I/O needs only <code>await</code>. Isolates are for computing.</li>
+</ul>
+<h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section">#</a></h2><ol>
+<li>Replace <code>slowFib(27)</code> with a slower input such as 35 and time it with <code>Stopwatch</code> in a throwaway program, with and without <code>Isolate.run</code>. Notice that the elapsed time changes while the printed results stay the same, which is why timings do not belong in recorded output.</li>
+<li>Extend <code>isolate_ports.dart</code> so the worker also understands the message <code>&#39;count&#39;</code> and replies with how many words it has seen so far.</li>
+<li>Write a worker that throws on a negative number. Observe the difference between letting the error escape inside <code>Isolate.run</code> and sending an error message back over a port.</li>
+</ol>
+<section class="more"><h2>See also</h2><ul><li><a href="/async/the-event-loop">The event loop</a><span class="muted"> Async Dart</span></li><li><a href="/async/futures-and-async-await">Futures and async/await</a><span class="muted"> Async Dart</span></li><li><a href="/async/streams">Streams</a><span class="muted"> Async Dart</span></li></ul></section><section class="more"><h2>Sources</h2><p class="muted">Pages read while writing this lesson. A claim not backed by one of them is not in the lesson.</p><ul><li><a rel="noopener" href="https://dart.dev/language/concurrency">Concurrency in Dart</a></li><li><a rel="noopener" href="https://dart.dev/language/isolates">Isolates</a></li><li><a rel="noopener" href="https://api.dart.dev/stable/dart-isolate/Isolate/run.html">Isolate.run method (dart:isolate)</a></li><li><a rel="noopener" href="https://dart.dev/language/async">Asynchronous programming</a></li></ul></section><nav class="pn" aria-label="Lesson navigation"><a href="/async/streams"><span class="muted">Previous</span><b>Streams</b></a><a class="r" href="/#tracks"><span class="muted">Finished the track</span><b>Pick another track</b></a></nav></article></div></main>
+<footer class="foot"><div class="wrap"><p><b>LearnDart</b>: 37 lessons in 9 tracks, 125 examples, each run with Dart SDK version: 3.14.2. <a href="/about">How it is made and what it leaves out</a>.</p><p class="muted">Dart is a trademark of Google LLC; this is an independent learning site, not affiliated with or endorsed by Google. Code in the lessons is MIT licensed. Facts come from dart.dev and api.dart.dev, cited on every lesson.</p></div></footer>
+<script>(function(){
+var root=document.documentElement;
+function paint(){var t=root.dataset.theme;document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===t?'true':'false')})}
+paint();
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.themeSet;try{localStorage.setItem('learndart-theme',b.dataset.themeSet)}catch(e){}paint();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var fig=b.closest('figure');var code=fig&&fig.querySelector('pre.code');if(!code)return;var txt=code.textContent;var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}})});
+var q=document.getElementById('q');if(q){var data=null,res=document.getElementById('sres'),nn=document.getElementById('sres-n');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();if(!data||!v){res.innerHTML='';nn.textContent='';return}var words=v.split(/\s+/);var hits=[];data.forEach(function(l){var s=0;words.forEach(function(w){if(l.t.toLowerCase().indexOf(w)>=0)s+=6;if(l.w.toLowerCase().indexOf(w)>=0)s+=4;if(l.h.toLowerCase().indexOf(w)>=0)s+=3;if(l.s.toLowerCase().indexOf(w)>=0)s+=2;if(l.k.toLowerCase().indexOf(w)>=0)s+=1});if(s)hits.push([s,l])});hits.sort(function(a,b){return b[0]-a[0]});nn.textContent=hits.length+' lesson'+(hits.length===1?'':'s')+' found';res.innerHTML=hits.slice(0,20).map(function(h){var l=h[1];return '<li><a href="'+l.u+'"><span><b>'+esc(l.t)+'</b><span class="sum">'+esc(l.s)+'</span><span class="muted">'+esc(l.k)+'</span></span></a></li>'}).join('')}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p}run()});q.addEventListener('input',run)}
+})();</script></body></html>

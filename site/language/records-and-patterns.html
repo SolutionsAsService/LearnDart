@@ -1,0 +1,305 @@
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Records and patterns · LearnDart</title><meta name="description" content="Bundle values in a record, then use patterns to test a value's shape and pull it apart in declarations, loops and switches."><link rel="canonical" href="https://learndart.shadw.app/language/records-and-patterns"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0E1117">
+<meta property="og:title" content="Records and patterns · LearnDart"><meta property="og:description" content="Bundle values in a record, then use patterns to test a value's shape and pull it apart in declarations, loops and switches."><meta property="og:type" content="website"><meta property="og:url" content="https://learndart.shadw.app/language/records-and-patterns"><meta property="og:image" content="https://learndart.shadw.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('learndart-theme');if(!t||!/^(day|night|blueprint)$/.test(t))t=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.dataset.theme=t}catch(e){}</script><style>
+:root,:root[data-theme=night]{--bg:#0E1117;--panel:#161B22;--panel2:#1D242D;--text:#E6EDF3;--text2:#B7C2CE;--muted:#93A0AE;--line:#2B3440;--code:#0B0F14;--code-text:#E6EDF3;--accent:#4FB4F2;--accent-ink:#06121C;--tk:#FF7B9C;--ts:#8FE388;--tn:#FFB86B;--tt:#6CC5FF;--tf:#C3A6FF;--tc:#8794A3;--ta:#F2CC60;color-scheme:dark;--t-start:#008BCC;--t-language:#00F0C1;--t-null-safety:#AF8BF6;--t-classes:#FB9D51;--t-collections:#67F164;--t-async:#C086A0;--t-reliable:#EE4E61;--t-tooling:#94A12B;--t-apps:#9FE2EE}
+:root[data-theme=day]{--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}
+:root[data-theme=blueprint]{--bg:#062B4F;--panel:#0A3B6B;--panel2:#0E4A83;--text:#EAF4FF;--text2:#C2DAF3;--muted:#A5C4E3;--line:#2A5C93;--code:#041E38;--code-text:#EAF4FF;--accent:#7DD3FF;--accent-ink:#04223D;--tk:#FFA3C0;--ts:#A7F0A0;--tn:#FFCF8A;--tt:#8FD8FF;--tf:#D7C2FF;--tc:#9DBBDB;--ta:#FFE08A;color-scheme:dark;--t-start:#00AFFE;--t-language:#15FCC9;--t-null-safety:#BA92F8;--t-classes:#F78A2C;--t-collections:#79CF4F;--t-async:#FF75B3;--t-reliable:#EDB6AF;--t-tooling:#F4D742;--t-apps:#AFF3FE}
+@media (prefers-color-scheme: light){:root:not([data-theme]){--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.62 "Google Sans Text","Google Sans",Roboto,"Segoe UI",system-ui,-apple-system,sans-serif;min-height:100svh}
+body[data-theme]{}
+:root[data-theme=blueprint] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;background-attachment:local}
+:root[data-theme=blueprint] body{background-image:linear-gradient(rgba(125,211,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,255,.07) 1px,transparent 1px)}
+.mono,code,pre,kbd{font-family:"Google Sans Code","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 1rem}
+h1,h2,h3{font-family:"Google Sans Display","Google Sans",Roboto,"Segoe UI",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.75rem 1rem;z-index:50}.skip:focus{left:.5rem;top:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}.mono{font-size:.9375rem}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:.4rem .75rem;min-height:3.5rem;flex-wrap:nowrap;padding-top:.25rem;padding-bottom:.25rem}
+.brand{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--text);text-decoration:none;font-size:1.1rem;font-weight:500;white-space:nowrap}@media (min-width:640px){.brand{font-size:1.25rem;gap:.5rem}}.brand b{color:var(--accent);font-weight:700}
+.nav{margin-left:auto;display:flex;align-items:center}.nav-wide{display:none;gap:.25rem}.nav-wide a,.menu-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;color:var(--text2);text-decoration:none;border-radius:8px}
+.menu{position:relative}.menu summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .7rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text);background:var(--panel)}.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;right:0;top:calc(100% + .35rem);min-width:13rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.35rem;display:grid;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.themes{display:flex;gap:.1rem;padding:.15rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.themes button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;min-width:44px;justify-content:center;padding:0 .6rem;border:0;border-radius:9px;background:transparent;color:var(--text2);font:inherit;font-size:.9375rem;cursor:pointer}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}.themes button span{display:none}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:inline-block}.sw-day{background:#F5F5F5}.sw-night{background:#0E1117}.sw-blueprint{background:#0A3B6B}
+@media (hover:hover){.nav-wide a:hover,.menu-list a:hover{background:var(--panel2);color:var(--text)}.themes button:hover{background:var(--panel2)}.themes button[aria-pressed=true]:hover{background:var(--accent)}}
+@media (min-width:640px){.themes button span{display:inline}}
+@media (min-width:900px){.menu{display:none}.nav-wide{display:flex}}
+/* hero */
+.hero{border-bottom:1px solid var(--line);padding:.9rem 0 1.1rem}
+.hero-grid{display:grid;gap:.8rem;align-items:center}
+.eyebrow{margin:0 0 .3rem;font-size:.9375rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(2rem,9vw,4.4rem);font-weight:700;line-height:1.02}
+.run-word{color:var(--t-start);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--t-start) 30%,transparent) 68%)}
+.lede{font-size:clamp(1.0625rem,2.4vw,1.25rem);color:var(--text2);margin:.85rem 0 0;max-width:38rem;line-height:1.5}
+.hero .lede{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.btn .long{display:none}@media (min-width:640px){.btn .long{display:inline}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (hover:hover){.btn:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.08)}}
+.facts{display:flex;gap:.9rem 1.1rem;flex-wrap:wrap;list-style:none;padding:0;margin:.7rem 0 0;color:var(--text2);font-size:.9375rem}.facts b{font-size:1.25rem;color:var(--text);margin-right:.25rem;font-family:"Google Sans Display",system-ui,sans-serif}
+.poster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.tile{--h:var(--t-start);position:relative;display:flex;flex-direction:column;gap:.15rem;min-height:5.2rem;padding:.45rem .55rem;border-radius:14px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--h) 55%,var(--line));text-decoration:none;color:var(--text);overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--h)}
+.tile-n{margin-top:.2rem;font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.05rem;color:var(--h)}
+.tile-name{font-weight:600;line-height:1.15;font-size:.9375rem}.tile-meta{font-size:.9375rem;color:var(--muted)}.tile-out{display:none}
+@media (hover:hover){.tile:hover{background:var(--panel2);border-color:var(--h)}}
+@media (min-width:900px){
+ .hero{padding:2rem 0 2.25rem}.facts{font-size:1rem;margin-top:1rem}.facts b{font-size:1.5rem}.cta{margin-top:1rem}.hero .lede{display:block}.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.2rem}
+ .poster{gap:.7rem}.tile{min-height:9.6rem;padding:.8rem .9rem}.tile-n{font-size:1.4rem}.tile-name{font-size:1.1rem}
+ .tile-out{display:block;margin-top:auto;padding:.4rem .5rem;border-radius:8px;background:var(--code);color:var(--code-text);font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile-out i{color:var(--h);font-style:normal}
+}
+@media (min-width:640px) and (max-width:899px){.hero .lede{display:block}.tile{min-height:7.2rem}}
+/* sections */
+.block{padding:2.5rem 1rem}.block h2{font-size:clamp(1.6rem,4vw,2.3rem)}.lede2{color:var(--text2);max-width:40rem;margin:.6rem 0 1.5rem}
+.track-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.tcard{--h:var(--t-start);padding:1rem 1.1rem 1.1rem;border-radius:16px;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--h)}
+.tcard header{display:flex;align-items:center;gap:.6rem}.tcard h3{font-size:1.25rem}.tcard h3 a{color:var(--text);text-decoration:none}.tcard p{color:var(--text2);margin:.5rem 0}
+.tcard ol{margin:.25rem 0 0;padding:0;list-style:none}.tcard li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;border-top:1px solid var(--line)}.tcard li a{display:flex;align-items:center;min-height:44px;flex:1;color:var(--text);text-decoration:none}.tcard li .muted{font-size:.9375rem;white-space:nowrap}
+@media (hover:hover){.tcard li a:hover{color:var(--h);text-decoration:underline}}
+.badge{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .35rem;border-radius:9px;background:var(--h);color:var(--bg);font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:.9375rem}
+.badge.big{min-width:3rem;height:3rem;font-size:1.2rem;margin-right:.7rem;vertical-align:.12em}
+.how{display:grid;gap:1.5rem;margin-top:1.25rem}.how>div:first-child p{color:var(--text2)}.plain-list{padding-left:1.1rem;color:var(--text2)}.plain-list li{margin:.35rem 0}
+@media (min-width:900px){.how{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+/* page heads and lists */
+.pagehead{--h:var(--t-start);padding:1.6rem 0 1.4rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--h) 14%,transparent),transparent)}
+.pagehead h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:700}.crumbs{margin:0 0 .6rem;color:var(--muted);font-size:.9375rem}.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0}.pill{display:inline-block;padding:.2rem .65rem;border-radius:99px;background:var(--h);color:var(--bg);font-size:.9375rem;font-weight:600}.pill.soft{background:var(--panel);color:var(--text2);border:1px solid var(--line);font-weight:500}
+.lesson-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}.lesson-list li a{display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-left:6px solid var(--h,var(--t-start));border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);min-height:44px}
+.lesson-list .ln{font-family:"Google Sans Code",ui-monospace,monospace;font-weight:700;font-size:1.4rem;color:var(--h,var(--t-start));min-width:1.6rem}.lesson-list b{display:block;font-size:1.1rem}.lesson-list .sum{display:block;color:var(--text2);margin:.2rem 0}
+@media (hover:hover){.lesson-list li a:hover{background:var(--panel2)}}
+.trackbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 0}.trackbar a{--h:var(--t-start);display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .8rem 0 .5rem;border:1px solid var(--line);border-radius:12px;color:var(--text2);text-decoration:none;background:var(--panel)}.trackbar a[aria-current]{border-color:var(--h);color:var(--text)}
+/* lesson */
+.lesson{display:grid;gap:1.5rem;padding-top:1.5rem;padding-bottom:3rem}
+.side{display:none}
+@media (min-width:1000px){.lesson{grid-template-columns:15.5rem minmax(0,1fr);gap:2.5rem}.side{display:block;position:sticky;top:5rem;align-self:start;max-height:calc(100svh - 6rem);overflow:auto}}
+.side-h{font-size:.9375rem;font-weight:700;color:var(--muted);margin:0 0 .3rem;text-transform:uppercase;letter-spacing:.04em}.side nav{margin-bottom:1.4rem}.side ol{list-style:none;padding:0;margin:0}.side a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;border-left:3px solid var(--line);color:var(--text2);text-decoration:none;font-size:.9375rem}.side a[aria-current]{border-left-color:var(--h);color:var(--text);font-weight:600}
+@media (hover:hover){.side a:hover{color:var(--text);border-left-color:var(--h)}}
+.prose{min-width:0;max-width:46rem;font-size:1.0625rem;line-height:1.7}.prose p,.prose li{overflow-wrap:break-word}.prose h2{font-size:1.65rem;margin:2.4rem 0 .8rem}.prose h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+.anchor{margin-left:.4rem;color:var(--muted);text-decoration:none;opacity:0}.prose h2:focus-within .anchor,.prose h2 .anchor:focus{opacity:1}@media (hover:hover){.prose h2:hover .anchor{opacity:1}}
+.prose :not(pre)>code{background:var(--code);padding:.08em .35em;border-radius:5px;font-size:.92em;border:1px solid var(--line)}
+.prose ul,.prose ol{padding-left:1.4rem}.prose li{margin:.3rem 0}.prose blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:4px solid var(--h,var(--accent));background:var(--panel);border-radius:0 10px 10px 0;color:var(--text2)}
+.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;min-width:100%;font-size:.9375rem}.tbl th,.tbl td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}.tbl th{background:var(--panel2)}
+.ex{margin:1.2rem 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.ex figcaption{display:flex;align-items:center;gap:.7rem;padding:0 .4rem 0 .9rem;min-height:44px;background:var(--panel2);border-bottom:1px solid var(--line);color:var(--text2)}.ex figcaption .muted{font-size:.9375rem}
+.copy{margin-left:auto;min-height:44px;min-width:44px;padding:0 .8rem;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;border-radius:8px}@media (hover:hover){.copy:hover{background:var(--panel)}}
+pre{margin:0}.code{margin:0;padding:.9rem 1rem;overflow-x:auto;color:var(--code-text);font-size:.9375rem;line-height:1.6;tab-size:2}.code code{background:none;border:0;padding:0;font-size:inherit}
+pre.plain{background:var(--code);padding:.9rem 1rem;border-radius:12px;overflow-x:auto;border:1px solid var(--line)}
+.t-c{color:var(--tc);font-style:italic}.t-s{color:var(--ts)}.t-n{color:var(--tn)}.t-k{color:var(--tk);font-weight:600}.t-t{color:var(--tt)}.t-f{color:var(--tf)}.t-a{color:var(--ta)}
+.run{border-top:1px dashed var(--line);background:var(--panel)}.run-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .9rem;color:var(--muted);font-size:.9375rem;border-bottom:1px solid var(--line)}
+.exit{padding:.05rem .5rem;border-radius:99px;font-weight:700;font-size:.9375rem;border:1.5px solid currentColor}.exit.ok{color:var(--ts)}.exit.bad{color:var(--tk)}
+.out,.err,.stdin pre{padding:.7rem .9rem;overflow-x:auto;font-size:.9375rem;line-height:1.55;white-space:pre}.out{color:var(--text)}.err{color:var(--tk);border-top:1px dashed var(--line)}.run .none{margin:.5rem .9rem}.stdin{display:flex;gap:.5rem;padding:.3rem .9rem 0;color:var(--muted);font-size:.9375rem}.stdin .lab{padding-top:.7rem}
+.more{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}.more h2{font-size:1.2rem;margin:0 0 .5rem}.more ul{padding-left:1.1rem}.more li{margin:.3rem 0}.more li a{display:inline-flex;align-items:center;min-height:44px}
+.pn{display:grid;gap:.75rem;margin-top:2rem}.pn a{display:grid;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);background:var(--panel);min-height:44px}.pn a.r{text-align:right}.pn b{font-size:1.05rem}
+@media (min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.warn{color:var(--tk)}
+/* terms, search, forms */
+.terms{display:grid;gap:.5rem;margin:0}.terms>div{display:grid;gap:.15rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.terms dt{font-weight:700}.terms dd{margin:0;color:var(--text2)}.terms dd a{display:inline-flex;align-items:center;min-height:44px;margin-right:.5rem}
+@media (min-width:760px){.terms{grid-template-columns:1fr 1fr}}
+.sform input{width:100%;min-height:52px;padding:0 1rem;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:1.125rem}.sform input:focus{border-color:var(--accent)}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--text2);font-size:.9375rem;margin-top:1rem}.foot p{margin:.4rem 0;max-width:52rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.badge,.pill,.tile::before{forced-color-adjust:none}.btn,.tile,.tcard{border:1px solid CanvasText}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Records and patterns","description":"Bundle values in a record, then use patterns to test a value's shape and pull it apart in declarations, loops and switches.","educationalLevel":"intermediate","timeRequired":"PT15M","isPartOf":{"@type":"Course","name":"LearnDart"},"url":"https://learndart.shadw.app/language/records-and-patterns"}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="LearnDart, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 16 16 4l12 12-12 12z" fill="var(--t-start)"/><path d="M16 4l12 12H16z" fill="var(--t-apps)" opacity=".85"/></svg><span>Learn<b>Dart</b></span></a>
+<nav class="nav" aria-label="Main"><details class="menu"><summary aria-label="Menu"><span>Menu</span></summary><div class="menu-list"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></details><div class="nav-wide"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">How it is made</a></div></nav>
+<div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="day" aria-pressed="false"><i class="sw sw-day" aria-hidden="true"></i><span>Daylight</span></button><button type="button" data-theme-set="night" aria-pressed="false"><i class="sw sw-night" aria-hidden="true"></i><span>Night</span></button><button type="button" data-theme-set="blueprint" aria-pressed="false"><i class="sw sw-blueprint" aria-hidden="true"></i><span>Blueprint</span></button></div></div></header>
+<main id="main"><section class="pagehead" style="--h:var(--t-language)"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/language/">The language tour</a> / Lesson 4</p><h1>Records and patterns</h1><p class="lede">Bundle values in a record, then use patterns to test a value's shape and pull it apart in declarations, loops and switches.</p><p class="meta"><span class="pill">intermediate</span><span class="pill">15 min</span><span class="pill soft">record</span><span class="pill soft">positional field</span><span class="pill soft">named field</span><span class="pill soft">pattern</span><span class="pill soft">destructuring</span></p></div></section><div class="wrap lesson" style="--h:var(--t-language)"><aside class="side"><nav aria-label="In this track"><p class="side-h">Track 02: The language tour</p><ol><li><a href="/language/strings-and-numbers" >Strings and numbers</a></li><li><a href="/language/control-flow" >Control flow</a></li><li><a href="/language/functions" >Functions</a></li><li><a href="/language/records-and-patterns" aria-current="page">Records and patterns</a></li></ol></nav><nav aria-label="On this page"><p class="side-h">On this page</p><ol><li><a href="#records">Records</a></li><li><a href="#types-and-equality">Types and equality</a></li><li><a href="#patterns-matching-and-destructuring">Patterns: matching and destructuring</a></li><li><a href="#where-patterns-can-appear">Where patterns can appear</a></li><li><a href="#matching-in-switch-and-if-case">Matching in switch and if-case</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#try-it">Try it</a></li></ol></nav></aside><article class="prose"><p>Records and patterns arrived together. The records page says records require a language version of at least 3.0, and the patterns page says the same for patterns. A record bundles several values into one. A pattern describes the shape of a value so you can check it and take it apart.</p>
+<h2 id="records">Records<a class="anchor" href="#records" aria-label="Link to this section">#</a></h2><p>The records page describes a record as an anonymous, immutable, aggregate type. Unlike a list or map, it is fixed-size, heterogeneous and typed. You can store records in variables, nest them, pass them to and from functions, and keep them in lists, maps and sets.</p>
+<p>A record expression is a comma-separated list of fields in parentheses. Fields can be positional or named:</p>
+<figure class="ex snip"><figcaption><span class="mono">dart</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">var</span> record = (<span class="t-s">'first'</span>, a: <span class="t-n">2</span>, b: <span class="t-k">true</span>, <span class="t-s">'last'</span>);</code></pre></figure><p>A record type is written the same way with types: <code>(int, int)</code>, or <code>({int a, bool b})</code> where named fields go in a brace section after the positional ones.</p>
+<p>Fields are read through built-in getters. Named fields have a getter with their name. Positional fields have getters <code>$1</code>, <code>$2</code> and so on, and the numbering skips named fields. Records are immutable, so there are no setters.</p>
+<figure class="ex" id="ex-language-records_basics"><figcaption><span class="mono">records_basics.dart</span><span class="muted">34 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code>(<span class="t-t">int</span>, <span class="t-t">int</span>) <span class="t-f">swap</span>((<span class="t-t">int</span>, <span class="t-t">int</span>) r) {
+  <span class="t-k">var</span> (a, b) = r;
+  <span class="t-k">return</span> (b, a);
+}
+
+({<span class="t-t">String</span> name, <span class="t-t">int</span> age}) <span class="t-f">userInfo</span>(<span class="t-t">Map</span>&lt;<span class="t-t">String</span>, <span class="t-k">dynamic</span>&gt; json) {
+  <span class="t-k">return</span> (name: json[<span class="t-s">'name'</span>] <span class="t-k">as</span> <span class="t-t">String</span>, age: json[<span class="t-s">'age'</span>] <span class="t-k">as</span> <span class="t-t">int</span>);
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-k">var</span> record = (<span class="t-s">'first'</span>, a: <span class="t-n">2</span>, b: <span class="t-k">true</span>, <span class="t-s">'last'</span>);
+  <span class="t-f">print</span>(record);
+  <span class="t-f">print</span>(record.$1);
+  <span class="t-f">print</span>(record.a);
+  <span class="t-f">print</span>(record.b);
+  <span class="t-f">print</span>(record.$2);
+
+  <span class="t-f">print</span>(<span class="t-f">swap</span>((<span class="t-n">1</span>, <span class="t-n">2</span>)));
+
+  <span class="t-k">var</span> (name: n, age: a) = <span class="t-f">userInfo</span>({<span class="t-s">'name'</span>: <span class="t-s">'Dash'</span>, <span class="t-s">'age'</span>: <span class="t-n">10</span>});
+  <span class="t-f">print</span>(<span class="t-s">'$n is $a'</span>);
+
+  (<span class="t-t">int</span> a, <span class="t-t">int</span> b) ab = (<span class="t-n">1</span>, <span class="t-n">2</span>);
+  (<span class="t-t">int</span> x, <span class="t-t">int</span> y) xy = (<span class="t-n">1</span>, <span class="t-n">2</span>);
+  <span class="t-f">print</span>(ab == xy);
+  ({<span class="t-t">int</span> a, <span class="t-t">int</span> b}) named1 = (a: <span class="t-n">1</span>, b: <span class="t-n">2</span>);
+  ({<span class="t-t">int</span> b, <span class="t-t">int</span> a}) named2 = (b: <span class="t-n">2</span>, a: <span class="t-n">1</span>);
+  <span class="t-f">print</span>(named1 == named2);
+
+  <span class="t-k">var</span> list = [(<span class="t-n">1</span>, <span class="t-s">'one'</span>), (<span class="t-n">2</span>, <span class="t-s">'two'</span>)];
+  <span class="t-k">for</span> (<span class="t-k">final</span> (id, word) <span class="t-k">in</span> list) {
+    <span class="t-f">print</span>(<span class="t-s">'$id -&gt; $word'</span>);
+  }
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run records_basics.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">(first, last, a: 2, b: true)
+first
+2
+true
+last
+(2, 1)
+Dash is 10
+true
+true
+1 -&gt; one
+2 -&gt; two</pre></div></figure>
+<p>Notice the first line of output: <code>(first, last, a: 2, b: true)</code>. Even though the named fields were written in the middle, the printed form lists positional fields first. The access <code>record.$2</code> gives <code>last</code>, because <code>$2</code> means the second positional field and <code>a</code> and <code>b</code> do not count.</p>
+<h2 id="types-and-equality">Types and equality<a class="anchor" href="#types-and-equality" aria-label="Link to this section">#</a></h2><p>There is no declaration for an individual record type. A record&#39;s shape, meaning its fields, their types and their names, determines its type. Two details from the page:</p>
+<ul>
+<li>The names of named fields are part of the type. <code>({int a, int b})</code> and <code>({int x, int y})</code> are different types.</li>
+<li>Names given to positional fields in a type annotation are only documentation and do not affect the type.</li>
+</ul>
+<p>Two records are equal when they have the same shape and equal corresponding fields. The page&#39;s example shows that <code>(1, 2, 3)</code> stored as <code>(int x, int y, int z)</code> equals <code>(1, 2, 3)</code> stored as <code>(int r, int g, int b)</code>. The order of named fields does not matter for equality, which the example output confirms: <code>named1 == named2</code> printed <code>true</code> even though they list <code>a</code> and <code>b</code> in different orders.</p>
+<p>Records fit when you only need data. The page suggests a list of records for simple tuples of the same shape, a <code>typedef</code> to name a record type, and a class when you later need methods.</p>
+<h2 id="patterns-matching-and-destructuring">Patterns: matching and destructuring<a class="anchor" href="#patterns-matching-and-destructuring" aria-label="Link to this section">#</a></h2><p>The patterns page says a pattern can <strong>match</strong> a value, <strong>destructure</strong> it, or both. Matching checks that a value has a certain shape, is a certain constant, equals something, or has a certain type. Destructuring breaks the value into parts and can bind variables to them.</p>
+<p>Some kinds of pattern you will see here:</p>
+<div class="tbl"><table><thead><tr><th>Pattern</th><th>Example</th><th>Matches</th></tr></thead><tbody><tr><td>constant</td><td><code>1</code></td><td>a value equal to that constant</td></tr><tr><td>variable</td><td><code>var x</code>, <code>int n</code></td><td>anything (or that type), binding the name</td></tr><tr><td>wildcard</td><td><code>_</code></td><td>anything, binds nothing</td></tr><tr><td>list</td><td><code>[a, b]</code>, <code>[first, ...rest]</code></td><td>a list of that length, or with a rest element</td></tr><tr><td>map</td><td><code>{&#39;user&#39;: [name, age]}</code></td><td>a map with that key</td></tr><tr><td>record</td><td><code>(a, b)</code>, <code>(:name, :age)</code></td><td>a record with those fields</td></tr><tr><td>object</td><td><code>Point(:x, :y)</code></td><td>an object of that type, reading getters</td></tr><tr><td>relational</td><td><code>&gt;= 90</code></td><td>a number that satisfies the comparison</td></tr><tr><td>logical-or</td><td><code>a || b</code></td><td>either pattern</td></tr></tbody></table></div><p>The patterns page describes more kinds on a separate page that we do not cover here.</p>
+<h2 id="where-patterns-can-appear">Where patterns can appear<a class="anchor" href="#where-patterns-can-appear" aria-label="Link to this section">#</a></h2><p>The page lists the places: local variable declarations and assignments, <code>for</code> and <code>for-in</code> loops, <code>if-case</code> and <code>switch</code>, and control flow in collection literals.</p>
+<p>In a declaration the pattern follows <code>var</code> or <code>final</code>, and destructures the value on the right. In an assignment, a pattern on the left assigns to existing variables, which gives a swap without a temporary: <code>(b, a) = (a, b);</code>.</p>
+<figure class="ex" id="ex-language-patterns_destructure"><figcaption><span class="mono">patterns_destructure.dart</span><span class="muted">32 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">class</span> <span class="t-t">Point</span> {
+  <span class="t-k">final</span> <span class="t-t">int</span> x, y;
+  <span class="t-k">const</span> <span class="t-t">Point</span>(<span class="t-k">this</span>.x, <span class="t-k">this</span>.y);
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-k">var</span> [a, b, c] = [<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>];
+  <span class="t-f">print</span>(a + b + c);
+
+  <span class="t-k">var</span> (s, [p, q]) = (<span class="t-s">'str'</span>, [<span class="t-n">1</span>, <span class="t-n">2</span>]);
+  <span class="t-f">print</span>(<span class="t-s">'$s $p $q'</span>);
+
+  <span class="t-k">var</span> (left, right) = (<span class="t-s">'left'</span>, <span class="t-s">'right'</span>);
+  (left, right) = (right, left);
+  <span class="t-f">print</span>(<span class="t-s">'$left $right'</span>);
+
+  <span class="t-k">var</span> <span class="t-t">Point</span>(:x, :y) = <span class="t-k">const</span> <span class="t-t">Point</span>(<span class="t-n">3</span>, <span class="t-n">4</span>);
+  <span class="t-f">print</span>(<span class="t-s">'x=$x y=$y'</span>);
+
+  <span class="t-k">var</span> {<span class="t-s">'user'</span>: [name, age]} = {
+    <span class="t-s">'user'</span>: [<span class="t-s">'Lily'</span>, <span class="t-n">13</span>],
+  };
+  <span class="t-f">print</span>(<span class="t-s">'$name is $age'</span>);
+
+  <span class="t-t">Map</span>&lt;<span class="t-t">String</span>, <span class="t-t">int</span>&gt; hist = {<span class="t-s">'a'</span>: <span class="t-n">23</span>, <span class="t-s">'b'</span>: <span class="t-n">100</span>};
+  <span class="t-k">for</span> (<span class="t-k">var</span> <span class="t-t">MapEntry</span>(:key, value: count) <span class="t-k">in</span> hist.entries) {
+    <span class="t-f">print</span>(<span class="t-s">'$key occurred $count times'</span>);
+  }
+
+  <span class="t-k">var</span> [first, ...rest] = [<span class="t-n">10</span>, <span class="t-n">20</span>, <span class="t-n">30</span>];
+  <span class="t-f">print</span>(<span class="t-s">'$first $rest'</span>);
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run patterns_destructure.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">6
+str 1 2
+right left
+x=3 y=4
+Lily is 13
+a occurred 23 times
+b occurred 100 times
+10 [20, 30]</pre></div></figure>
+<p>The record pattern <code>(:name, :age)</code> is a shorthand for <code>(name: name, age: age)</code>. The same colon-prefixed form works in object patterns, and the page&#39;s loop example <code>for (var MapEntry(:key, value: count) in hist.entries)</code> uses it. The line <code>var [first, ...rest] = [10, 20, 30];</code> shows a rest element collecting what is left, printing <code>10 [20, 30]</code>.</p>
+<h2 id="matching-in-switch-and-if-case">Matching in switch and if-case<a class="anchor" href="#matching-in-switch-and-if-case" aria-label="Link to this section">#</a></h2><p>Case patterns in a <code>switch</code> or <code>if-case</code> are <strong>refutable</strong>, which the patterns page glosses as a pattern that can be tested against a value: it may fail to match, and then control flow continues. Declaration patterns are different: the pattern is expected to fit the value, and we did not read the exact rule, so check the pattern types page when you meet an error. The page says values destructured in a case become local variables, scoped to the body of that case.</p>
+<p>Together with sealed classes (a later lesson) switches can be exhaustive over a family of types. The <code>Shape</code> example here has a sealed base class, so the compiler knows <code>Square</code> and <code>Circle</code> are the only cases.</p>
+<figure class="ex" id="ex-language-patterns_switch"><figcaption><span class="mono">patterns_switch.dart</span><span class="muted">47 lines</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre class="code"><code><span class="t-k">sealed</span> <span class="t-k">class</span> <span class="t-t">Shape</span> {}
+
+<span class="t-k">class</span> <span class="t-t">Square</span> <span class="t-k">implements</span> <span class="t-t">Shape</span> {
+  <span class="t-k">final</span> <span class="t-t">double</span> length;
+  <span class="t-t">Square</span>(<span class="t-k">this</span>.length);
+}
+
+<span class="t-k">class</span> <span class="t-t">Circle</span> <span class="t-k">implements</span> <span class="t-t">Shape</span> {
+  <span class="t-k">final</span> <span class="t-t">double</span> radius;
+  <span class="t-t">Circle</span>(<span class="t-k">this</span>.radius);
+}
+
+<span class="t-t">double</span> <span class="t-f">area</span>(<span class="t-t">Shape</span> shape) =&gt; <span class="t-k">switch</span> (shape) {
+      <span class="t-t">Square</span>(length: <span class="t-k">var</span> l) =&gt; l * l,
+      <span class="t-t">Circle</span>(radius: <span class="t-k">var</span> r) =&gt; <span class="t-n">3</span> * r * r,
+    };
+
+<span class="t-t">String</span> <span class="t-f">classify</span>(<span class="t-t">Object</span>? o) =&gt; <span class="t-k">switch</span> (o) {
+      <span class="t-k">null</span> =&gt; <span class="t-s">'null'</span>,
+      <span class="t-t">int</span> n <span class="t-k">when</span> n &lt; <span class="t-n">0</span> =&gt; <span class="t-s">'negative int'</span>,
+      <span class="t-t">int</span>() =&gt; <span class="t-s">'int'</span>,
+      <span class="t-t">String</span> s =&gt; <span class="t-s">'string of ${s.length}'</span>,
+      [] =&gt; <span class="t-s">'empty list'</span>,
+      [<span class="t-k">var</span> only] =&gt; <span class="t-s">'list with one: $only'</span>,
+      [_, _] =&gt; <span class="t-s">'list of two'</span>,
+      (<span class="t-t">int</span> a, <span class="t-t">int</span> b) =&gt; <span class="t-s">'record sum ${a + b}'</span>,
+      _ =&gt; <span class="t-s">'other'</span>,
+    };
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">print</span>(<span class="t-f">area</span>(<span class="t-t">Square</span>(<span class="t-n">2</span>)));
+  <span class="t-f">print</span>(<span class="t-f">area</span>(<span class="t-t">Circle</span>(<span class="t-n">2</span>)));
+  <span class="t-k">for</span> (<span class="t-k">final</span> o <span class="t-k">in</span> [<span class="t-k">null</span>, -<span class="t-n">3</span>, <span class="t-n">4</span>, <span class="t-s">'hey'</span>, [], [<span class="t-n">1</span>], [<span class="t-n">1</span>, <span class="t-n">2</span>], (<span class="t-n">1</span>, <span class="t-n">2</span>), <span class="t-n">2.5</span>]) {
+    <span class="t-f">print</span>(<span class="t-f">classify</span>(o));
+  }
+
+  <span class="t-t">Object</span> data = {<span class="t-s">'user'</span>: [<span class="t-s">'Lily'</span>, <span class="t-n">13</span>]};
+  <span class="t-k">if</span> (data <span class="t-k">case</span> {<span class="t-s">'user'</span>: [<span class="t-t">String</span> name, <span class="t-t">int</span> age]}) {
+    <span class="t-f">print</span>(<span class="t-s">'User $name is $age years old.'</span>);
+  }
+  <span class="t-t">Object</span> bad = {<span class="t-s">'user'</span>: [<span class="t-s">'Lily'</span>]};
+  <span class="t-k">if</span> (bad <span class="t-k">case</span> {<span class="t-s">'user'</span>: [<span class="t-t">String</span> name, <span class="t-t">int</span> age]}) {
+    <span class="t-f">print</span>(<span class="t-s">'unexpected $name $age'</span>);
+  } <span class="t-k">else</span> {
+    <span class="t-f">print</span>(<span class="t-s">'did not match'</span>);
+  }
+}</code></pre><div class="run"><div class="run-h"><span class="mono">$ dart run patterns_switch.dart</span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">4.0
+12.0
+null
+negative int
+int
+string of 3
+empty list
+list with one: 1
+list of two
+record sum 3
+other
+User Lily is 13 years old.
+did not match</pre></div></figure>
+<p><code>classify</code> tries the cases in order. <code>int n when n &lt; 0</code> is guarded, so only negative integers get that label and the other integers fall to <code>int()</code>. <code>[var only]</code> matches a list with exactly one element. <code>(int a, int b)</code> matches a record with two integer fields. The last <code>if-case</code> checks both the structure and the types of <code>data</code> in a single line. The page contrasts this with the longer manual validation using <code>is</code> checks and casts. The second <code>if-case</code>, with a shorter list, does not match and takes the <code>else</code> branch.</p>
+<h2 id="common-mistakes">Common mistakes<a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h2><ul>
+<li><strong>Expecting <code>$1</code> to count named fields.</strong> Positional getters skip named fields.</li>
+<li><strong>Expecting two records with different named fields to be the same type.</strong> Names are part of the type.</li>
+<li><strong>Destructuring a value of the wrong shape.</strong> Use <code>if-case</code> or <code>switch</code> when the shape is not certain, so a mismatch takes another branch.</li>
+<li><strong>Forgetting that a guard falling through goes to the next case.</strong> It does not leave the switch.</li>
+<li><strong>Treating a record as a mutable object.</strong> You cannot assign to a field. Create a new record.</li>
+<li><strong>Using records where a class is clearer.</strong> Once a tuple has many fields or behaviour, a class is easier to read and to extend.</li>
+</ul>
+<h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section">#</a></h2><ol>
+<li>Write <code>(int min, int max) bounds(List&lt;int&gt; xs)</code> and destructure its result with <code>var (lo, hi) = bounds([3, 9, 1]);</code>.</li>
+<li>Add a <code>Triangle</code> to the sealed <code>Shape</code> in <code>patterns_switch</code> without updating <code>area</code>. Read what the analyzer says.</li>
+<li>Write a function that takes <code>Object?</code> and uses an if-case with <code>{&#39;name&#39;: String name}</code> to print a greeting, otherwise prints <code>unknown</code>.</li>
+</ol>
+<section class="more"><h2>See also</h2><ul><li><a href="/language/control-flow">Control flow</a><span class="muted"> The language tour</span></li><li><a href="/classes/enums-and-sealed-classes">Enums and sealed classes</a><span class="muted"> Classes and types</span></li></ul></section><section class="more"><h2>Sources</h2><p class="muted">Pages read while writing this lesson. A claim not backed by one of them is not in the lesson.</p><ul><li><a rel="noopener" href="https://dart.dev/language/records">Records</a></li><li><a rel="noopener" href="https://dart.dev/language/patterns">Patterns</a></li><li><a rel="noopener" href="https://dart.dev/language/branches">Branches</a></li></ul></section><nav class="pn" aria-label="Lesson navigation"><a href="/language/functions"><span class="muted">Previous</span><b>Functions</b></a><a class="r" href="/#tracks"><span class="muted">Finished the track</span><b>Pick another track</b></a></nav></article></div></main>
+<footer class="foot"><div class="wrap"><p><b>LearnDart</b>: 37 lessons in 9 tracks, 125 examples, each run with Dart SDK version: 3.14.2. <a href="/about">How it is made and what it leaves out</a>.</p><p class="muted">Dart is a trademark of Google LLC; this is an independent learning site, not affiliated with or endorsed by Google. Code in the lessons is MIT licensed. Facts come from dart.dev and api.dart.dev, cited on every lesson.</p></div></footer>
+<script>(function(){
+var root=document.documentElement;
+function paint(){var t=root.dataset.theme;document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===t?'true':'false')})}
+paint();
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.themeSet;try{localStorage.setItem('learndart-theme',b.dataset.themeSet)}catch(e){}paint();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var fig=b.closest('figure');var code=fig&&fig.querySelector('pre.code');if(!code)return;var txt=code.textContent;var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}})});
+var q=document.getElementById('q');if(q){var data=null,res=document.getElementById('sres'),nn=document.getElementById('sres-n');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();if(!data||!v){res.innerHTML='';nn.textContent='';return}var words=v.split(/\s+/);var hits=[];data.forEach(function(l){var s=0;words.forEach(function(w){if(l.t.toLowerCase().indexOf(w)>=0)s+=6;if(l.w.toLowerCase().indexOf(w)>=0)s+=4;if(l.h.toLowerCase().indexOf(w)>=0)s+=3;if(l.s.toLowerCase().indexOf(w)>=0)s+=2;if(l.k.toLowerCase().indexOf(w)>=0)s+=1});if(s)hits.push([s,l])});hits.sort(function(a,b){return b[0]-a[0]});nn.textContent=hits.length+' lesson'+(hits.length===1?'':'s')+' found';res.innerHTML=hits.slice(0,20).map(function(h){var l=h[1];return '<li><a href="'+l.u+'"><span><b>'+esc(l.t)+'</b><span class="sum">'+esc(l.s)+'</span><span class="muted">'+esc(l.k)+'</span></span></a></li>'}).join('')}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p}run()});q.addEventListener('input',run)}
+})();</script></body></html>

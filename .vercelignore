@@ -1,0 +1,13 @@
+/_src/
+/scripts/
+/content/
+/examples/
+/data/
+/design/
+/tests/
+/node_modules/
+/BRIEF.md
+/DESIGN-LOG.md
+/README.md
+/package.json
+/package-lock.json

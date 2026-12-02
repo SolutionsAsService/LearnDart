@@ -71,7 +71,7 @@ In the recorded log, every `open` is followed by a `close`, including the input 
 
 ## Exceptions and futures
 
-The same ideas apply to asynchronous code. An `await` rethrows the error of a failed future at the point of the `await`, so `try`, `on`, `catch` and `finally` work as usual. The [futures lesson](futures-and-async-await) shows this with `FormatException` and `RangeError`.
+The same ideas apply to asynchronous code. An `await` rethrows the error of a failed future at the point of the `await`, so `try`, `on`, `catch` and `finally` work as usual. The [futures lesson](/async/futures-and-async-await) shows this with `FormatException` and `RangeError`.
 
 ## Common mistakes
 

@@ -24,8 +24,8 @@ for (const p of pages) { const h = rd(p).replace(/<script[\s\S]*?<\/script>|<sty
     if (hash && known.has(u)) { const tp = u === '/' ? 'site/index.html' : ex('site' + u + '.html') ? 'site' + u + '.html' : 'site' + u + 'index.html'; if (ex(tp) && !new RegExp(` id="${hash}"`).test(rd(tp))) { linkFails++; console.log('  dead target anchor', p, href); } } } }
 ok(linkFails === 0, `internal links and anchors (${pages.length} pages)`);
 // each page: one h1, canonical, og:image absolute on the shadw.app address, lang
-for (const p of pages) { const h = rd(p); const n = (h.match(/<h1[ >]/g) || []).length; ok(n === 1, `${p}: one h1 (${n})`); ok(/<html lang="en"/.test(h) && /rel="canonical" href="https:\/\/learndart\.shadw\.app\//.test(h) && /property="og:image" content="https:\/\/learndart\.shadw\.app\/og\.png"/.test(h), `${p}: lang, canonical, absolute og:image`); }
-ok(ex('site/og.png'), 'og.png present');
+for (const p of pages) { const h = rd(p); const n = (h.match(/<h1[ >]/g) || []).length; ok(n === 1, `${p}: one h1 (${n})`); ok(/<html lang="en"/.test(h) && /rel="canonical" href="https:\/\/learndart\.shadw\.app\//.test(h) && /property="og:image" content="https:\/\/learndart\.shadw\.app\/og\.jpg"/.test(h), `${p}: lang, canonical, absolute og:image`); }
+ok(ex('site/og.jpg'), 'og.jpg present');
 // examples: every example is used by a lesson, ran, and exit 0 unless the lesson says otherwise
 const used = new Set(); for (const t of tracks) for (const s of t.lessons) if (ex(`content/${t.id}/${s}.md`)) for (const m of rd(`content/${t.id}/${s}.md`).matchAll(/^::example ([\w\/-]+)$/gm)) used.add(m[1]);
 for (const id of used) { ok(ex(`examples/${id}.dart`), `example file ${id}`); ok(!!outputs.examples[id], `recorded output ${id}`); }
@@ -38,7 +38,9 @@ const lin = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; const 
 const lab = c => { const [r, g, b] = c.map(lin); const X = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047, Y = 0.2126 * r + 0.7152 * g + 0.0722 * b, Z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883; const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))]; };
 for (const [name, t] of Object.entries(pal.themes)) { const hs = Object.values(t.tracks).map(hx); let min = 999; for (let i = 0; i < hs.length; i++) for (let k = i + 1; k < hs.length; k++) { const a = lab(hs[i]), b = lab(hs[k]); min = Math.min(min, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); }
   ok(min >= 30, `${name}: min pairwise dE ${min.toFixed(1)} >= 30`); const c = Math.min(...hs.map(h => Math.min(cr(h, hx(t.ground)), cr(h, hx(t.panel))))); ok(c >= 4.5, `${name}: track hues >= 4.5:1 on ground and panel (${c.toFixed(2)})`); }
-// figures on the landing are the recorded values
+// figures on the landing are the recorded values (the hero demo is order_demo and its recorded output)
+const demoOut = outputs.examples['async/order_demo'].stdout.replace(/\n$/, ''); ok(rd('site/index.html').includes(demoOut.split('\n').map(l => l.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('\n')), 'landing hero output equals data/outputs.json (async/order_demo)');
+ok(rd('site/index.html').includes('scheduleMicrotask') && rd('examples/async/order_demo.dart').includes('scheduleMicrotask'), 'landing hero shows the real source file');
 const idx = rd('site/index.html'); for (const m of idx.matchAll(/data-ex="([^"]+)"><i[^>]*>›<\/i> ([^<]*)</g)) { const o = outputs.examples[m[1]]; const line = m[2].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"'); ok(o && o.stdout.split('\n').map(s => s.trim()).includes(line), `landing output line is recorded: ${m[1]}`); }
-const nLess = tracks.reduce((a, t) => a + t.lessons.length, 0); ok(new RegExp(`<b>${nLess}</b> lessons`).test(idx) && new RegExp(`<b>${Object.keys(outputs.examples).length}</b> examples`).test(idx), 'landing counts equal the data');
+const nLess = tracks.reduce((a, t) => a + t.lessons.length, 0); ok(new RegExp(`${Object.keys(outputs.examples).length} examples`).test(idx) && new RegExp(`${nLess} lessons`).test(idx), 'landing counts equal the data');
 console.log(fails ? `${fails} failed` : 'all checks passed'); process.exit(fails ? 1 : 0);

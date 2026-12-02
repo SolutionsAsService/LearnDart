@@ -17,6 +17,8 @@ Dart checks types before your program runs. The overview calls the language type
 
 The type system also has a way out. The `dynamic` type lets you use runtime checks instead of static ones. The documentation says this can be useful for experimentation or for code that needs to be especially dynamic. In the built-in types page, the guidance is that you should usually use `Object` or `Object?` rather than `dynamic`.
 
+Every example on this site shows the command that ran it, `$ dart run name.dart`, and its exit code. `exit 0` means the program finished without an error. You run these in a terminal, which is a text window where you type commands; the next lesson shows how to get one ready.
+
 ::example start/what_is_dart_typed
 
 Read the output against the code. `count` and `label` print as you would expect. `anything` is declared as `Object`, but the value it holds is a `String`, and `runtimeType` reports the value's type. `maybeName` is declared `String?`, so it may hold `null`. `loose` starts as an `int` and then holds a string, which is only allowed because its type is `dynamic`.

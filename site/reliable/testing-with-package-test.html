@@ -1,0 +1,300 @@
+<!doctype html><html lang="en" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testing with package:test · LearnDart</title><meta name="description" content="Write unit tests with test, group, setUp and expect, read a failure report, run tests with dart test, and know how they differ from running a file with dart run."><link rel="canonical" href="https://learndart.shadw.app/reliable/testing-with-package-test"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0E1117">
+<meta property="og:title" content="Testing with package:test · LearnDart"><meta property="og:description" content="Write unit tests with test, group, setUp and expect, read a failure report, run tests with dart test, and know how they differ from running a file with dart run."><meta property="og:type" content="website"><meta property="og:url" content="https://learndart.shadw.app/reliable/testing-with-package-test"><meta property="og:image" content="https://learndart.shadw.app/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('learndart-theme');if(!t||!/^(day|night|blueprint)$/.test(t))t=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.dataset.theme=t}catch(e){}</script><style>
+:root,:root[data-theme=night]{--bg:#0E1117;--panel:#161B22;--panel2:#1D242D;--text:#E6EDF3;--text2:#B7C2CE;--muted:#93A0AE;--line:#2B3440;--code:#0B0F14;--code-text:#E6EDF3;--accent:#4FB4F2;--accent-ink:#06121C;--tk:#FF7B9C;--ts:#8FE388;--tn:#FFB86B;--tt:#6CC5FF;--tf:#C3A6FF;--tc:#8794A3;--ta:#F2CC60;color-scheme:dark;--t-start:#008BCC;--t-language:#00F0C1;--t-null-safety:#AF8BF6;--t-classes:#FB9D51;--t-collections:#67F164;--t-async:#C086A0;--t-reliable:#EE4E61;--t-tooling:#94A12B;--t-apps:#9FE2EE}
+:root[data-theme=day]{--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}
+:root[data-theme=blueprint]{--bg:#062B4F;--panel:#0A3B6B;--panel2:#0E4A83;--text:#EAF4FF;--text2:#C2DAF3;--muted:#A5C4E3;--line:#2A5C93;--code:#041E38;--code-text:#EAF4FF;--accent:#7DD3FF;--accent-ink:#04223D;--tk:#FFA3C0;--ts:#A7F0A0;--tn:#FFCF8A;--tt:#8FD8FF;--tf:#D7C2FF;--tc:#9DBBDB;--ta:#FFE08A;color-scheme:dark;--t-start:#00AFFE;--t-language:#15FCC9;--t-null-safety:#BA92F8;--t-classes:#F78A2C;--t-collections:#79CF4F;--t-async:#FF75B3;--t-reliable:#EDB6AF;--t-tooling:#F4D742;--t-apps:#AFF3FE}
+@media (prefers-color-scheme: light){:root:not([data-theme]){--bg:#F5F5F5;--panel:#FFFFFF;--panel2:#EDF1F5;--text:#0E1117;--text2:#33404D;--muted:#56626F;--line:#D3DAE2;--code:#EEF2F6;--code-text:#0E1117;--accent:#0066B4;--accent-ink:#FFFFFF;--tk:#8A1F6B;--ts:#13602B;--tn:#9A4A00;--tt:#0B5CA8;--tf:#5A2FA0;--tc:#5B6773;--ta:#9A3A00;color-scheme:light;--t-start:#003D5D;--t-language:#004232;--t-null-safety:#6C3DA6;--t-classes:#B4511F;--t-collections:#156B05;--t-async:#8A256E;--t-reliable:#763C3D;--t-tooling:#6C6B2E;--t-apps:#007B8A}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.62 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100svh}
+body[data-theme]{}
+:root[data-theme=blueprint] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;background-attachment:local}
+:root[data-theme=blueprint] body{background-image:linear-gradient(rgba(125,211,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,255,.07) 1px,transparent 1px)}
+.mono,code,pre,kbd{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace}
+.wrap{width:100%;max-width:76rem;margin:0 auto;padding:0 1rem}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--accent);text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.75rem 1rem;z-index:50}.skip:focus{left:.5rem;top:.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.muted{color:var(--muted)}.mono{font-size:.9375rem}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:.4rem .75rem;min-height:3.5rem;flex-wrap:nowrap;padding-top:.25rem;padding-bottom:.25rem}
+.brand{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--text);text-decoration:none;font-size:1.1rem;font-weight:500;white-space:nowrap}@media (min-width:640px){.brand{font-size:1.25rem;gap:.5rem}}.brand b{color:var(--accent);font-weight:700}
+.nav{margin-left:auto;display:flex;align-items:center}.nav-wide{display:none;gap:.25rem}.nav-wide a,.menu-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;color:var(--text2);text-decoration:none;border-radius:8px}
+.menu{position:relative}.menu summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .7rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text);background:var(--panel)}.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;right:0;top:calc(100% + .35rem);min-width:13rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.35rem;display:grid;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.themes{display:flex;gap:.1rem;padding:.15rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.themes button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;min-width:44px;justify-content:center;padding:0 .6rem;border:0;border-radius:9px;background:transparent;color:var(--text2);font:inherit;font-size:.9375rem;cursor:pointer}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}.themes button .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.themes button{position:relative}.ck{display:none;font-size:.9375rem}.themes button[aria-pressed=true] .ck{display:inline}.themes.in-menu{margin:.35rem;border:0;background:var(--panel2);display:grid}.themes.in-menu button{justify-content:flex-start;gap:.6rem}.themes.in-menu button .tl{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.sw{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:inline-block}.sw-day{background:#F5F5F5}.sw-night{background:#0E1117}.sw-blueprint{background:#0A3B6B}
+@media (hover:hover){.nav-wide a:hover,.menu-list a:hover{background:var(--panel2);color:var(--text)}.themes button:hover{background:var(--panel2)}.themes button[aria-pressed=true]:hover{background:var(--accent)}}
+@media (min-width:640px){.themes button .tl{position:static;width:auto;height:auto;overflow:visible;clip:auto}}
+.themes:not(.in-menu){display:none}.searchlink{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;color:var(--text2);text-decoration:none;border-radius:8px}
+@media (min-width:640px){.themes:not(.in-menu){display:flex}.themes.in-menu{display:none}}
+@media (min-width:900px){.searchlink{display:none}}
+@media (min-width:900px){.menu{display:none}.nav-wide{display:flex}}
+/* hero */
+.hero{border-bottom:1px solid var(--line);padding:.9rem 0 1.1rem}
+.hero-grid{display:grid;gap:.8rem;align-items:center}
+.eyebrow{margin:0 0 .3rem;font-size:.9375rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(2rem,9vw,3.3rem);font-weight:700;line-height:1.04}
+.run-word{color:var(--t-start);background:linear-gradient(transparent 68%,color-mix(in srgb,var(--t-start) 30%,transparent) 68%)}
+.lede{font-size:clamp(1.0625rem,2.4vw,1.25rem);color:var(--text2);margin:.85rem 0 0;max-width:38rem;line-height:1.5}
+.hero .lede{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.btn .long{display:none}@media (min-width:640px){.btn .long{display:inline}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.1rem;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (hover:hover){.btn:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.08)}}
+.facts{display:flex;gap:.9rem 1.1rem;flex-wrap:wrap;list-style:none;padding:0;margin:.7rem 0 0;color:var(--text2);font-size:.9375rem}.facts b{font-size:1.25rem;color:var(--text);margin-right:.25rem;font-family:system-ui,sans-serif}
+.poster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.tile{--h:var(--t-start);position:relative;display:flex;flex-direction:column;gap:.15rem;min-height:5.2rem;padding:.45rem .55rem;border-radius:14px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--h) 55%,var(--line));text-decoration:none;color:var(--text);overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--h)}
+.tile-n{margin-top:.2rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:1.05rem;color:var(--h)}
+.tile-name{font-weight:600;line-height:1.15;font-size:.9375rem}.tile-meta{font-size:.9375rem;color:var(--muted)}
+@media (hover:hover){.tile:hover{background:var(--panel2);border-color:var(--h)}}
+.demo,.prov{display:none}
+@media (min-width:900px){
+ .hero{padding:1.6rem 0 1.8rem}.hero-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:1.8rem;align-items:start}.hero .lede{display:block}
+ .facts{display:none}.cta{margin-top:1rem}.prov{display:block;margin:.9rem 0 0;color:var(--muted);font-size:.9375rem;max-width:34rem}
+ .demo{display:block;margin:0;border:1.5px solid var(--t-start);border-radius:16px;overflow:hidden;background:var(--code)}
+ .demo figcaption{display:flex;flex-direction:column;gap:.1rem;padding:.55rem 1rem;background:var(--panel2);border-bottom:1px solid var(--line)}.demo-h{font-weight:700;font-size:1.1rem}.demo figcaption .muted{font-size:.9375rem}
+ .demo-panes{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.demo .code{border-right:1px solid var(--line);font-size:.875rem;padding:.9rem .8rem;white-space:pre;overflow-x:auto}.demo-run{background:var(--panel);display:flex;flex-direction:column}.demo-run .out{flex:1}
+ .poster{grid-template-columns:repeat(9,minmax(0,1fr));gap:.5rem;margin-top:1.2rem}.tile{min-height:6.4rem;padding:.55rem .6rem}.tile-n{font-size:1.15rem}.tile-name{font-size:.9375rem}
+}
+@media (max-width:1100px) and (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.poster{grid-template-columns:repeat(5,minmax(0,1fr))}.demo-panes{grid-template-columns:1fr}.demo .code{border-right:0;border-bottom:1px solid var(--line)}}
+@media (min-width:640px) and (max-width:899px){.hero .lede{display:block}.tile{min-height:7.2rem}}
+/* sections */
+.block{padding:2.5rem 1rem}.block h2{font-size:clamp(1.6rem,4vw,2.3rem)}.lede2{color:var(--text2);max-width:40rem;margin:.6rem 0 1.5rem}
+.track-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.tcard{--h:var(--t-start);padding:1rem 1.1rem 1.1rem;border-radius:16px;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--h)}
+.tcard header{display:flex;align-items:center;gap:.6rem}.tcard h3{font-size:1.25rem}.tcard h3 a{color:var(--text);text-decoration:none}.tcard p{color:var(--text2);margin:.5rem 0}
+.tcard ol{margin:.25rem 0 0;padding:0;list-style:none}.tcard li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;border-top:1px solid var(--line)}.tcard li a{display:flex;align-items:center;min-height:44px;flex:1;color:var(--text);text-decoration:none}.tcard li .muted{font-size:.9375rem;white-space:nowrap}
+@media (hover:hover){.tcard li a:hover{color:var(--h);text-decoration:underline}}
+.badge{display:inline-grid;place-items:center;min-width:2.1rem;height:2.1rem;padding:0 .35rem;border-radius:9px;background:var(--h);color:var(--bg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:.9375rem}
+.badge.big{min-width:3rem;height:3rem;font-size:1.2rem;margin-right:.7rem;vertical-align:.12em}
+.how{display:grid;gap:1.5rem;margin-top:1.25rem}.how>div:first-child p{color:var(--text2)}.plain-list{padding-left:1.1rem;color:var(--text2)}.plain-list li{margin:.35rem 0}
+@media (min-width:900px){.how{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+/* page heads and lists */
+.pagehead{--h:var(--t-start);padding:1.6rem 0 1.4rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--h) 14%,transparent),transparent)}
+.pagehead h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:700}.crumbs{margin:0 0 .6rem;color:var(--muted);font-size:.9375rem}.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0;padding:0}.pill{display:inline-block;padding:.2rem .65rem;border-radius:99px;background:var(--h);color:var(--bg);font-size:.9375rem;font-weight:600}.termsline{margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:0 .3rem;align-items:center}.termsline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem;color:var(--text2)}.pill.soft{background:var(--panel);color:var(--text2);border:1px solid var(--line);font-weight:500}
+.lesson-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}.lesson-list li a{display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-left:6px solid var(--h,var(--t-start));border-radius:14px;background:var(--panel);text-decoration:none;color:var(--text);min-height:44px}
+.lesson-list .ln{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:1.4rem;color:var(--h,var(--t-start));min-width:1.6rem}.lesson-list b{display:block;font-size:1.1rem}.lesson-list .sum{display:block;color:var(--text2);margin:.2rem 0}
+@media (hover:hover){.lesson-list li a:hover{background:var(--panel2)}}
+.trackbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 0}.trackbar a{--h:var(--t-start);display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .8rem 0 .5rem;border:1px solid var(--line);border-radius:12px;color:var(--text2);text-decoration:none;background:var(--panel)}.trackbar a[aria-current]{border-color:var(--h);color:var(--text)}
+/* lesson */
+.lesson{display:grid;gap:1.5rem;padding-top:1.5rem;padding-bottom:3rem}
+.side{display:none}
+@media (min-width:1000px){.lesson{grid-template-columns:15.5rem minmax(0,1fr);gap:2.5rem}.side{display:block;position:sticky;top:5rem;align-self:start;max-height:calc(100svh - 6rem);overflow:auto}}
+.side-h{font-size:.9375rem;font-weight:700;color:var(--muted);margin:0 0 .3rem;text-transform:uppercase;letter-spacing:.04em}.side nav{margin-bottom:1.4rem}.side ol{list-style:none;padding:0;margin:0}.side a{display:flex;align-items:center;min-height:44px;padding:0 .6rem;border-left:3px solid var(--line);color:var(--text2);text-decoration:none;font-size:.9375rem}.side a[aria-current]{border-left-color:var(--h);color:var(--text);font-weight:600}
+@media (hover:hover){.side a:hover{color:var(--text);border-left-color:var(--h)}}
+.prose{min-width:0;max-width:38rem;font-size:1.0625rem;line-height:1.7}.prose p,.prose li{text-wrap:pretty}.tile-name,.tcard h3,.lede{text-wrap:balance}.facts,.out,.run-h,.tile-meta,.tcard li .muted{font-variant-numeric:tabular-nums}.prose p,.prose li{overflow-wrap:break-word}.prose h2{font-size:1.65rem;margin:2.4rem 0 .8rem}.prose h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+.anchor{margin-left:.4rem;color:var(--muted);text-decoration:none;opacity:0}.prose h2:focus-within .anchor,.prose h2 .anchor:focus{opacity:1}@media (hover:hover){.prose h2:hover .anchor{opacity:1}}
+.prose :not(pre)>code{background:var(--code);padding:.08em .35em;border-radius:5px;font-size:.92em;border:1px solid var(--line)}
+.prose ul,.prose ol{padding-left:1.4rem}.prose li{margin:.3rem 0}.prose blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:4px solid var(--h,var(--accent));background:var(--panel);border-radius:0 10px 10px 0;color:var(--text2)}
+.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;min-width:100%;font-size:.9375rem}.tbl th,.tbl td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}.tbl th{background:var(--panel2)}
+.ex{margin:1.2rem 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.ex figcaption{display:flex;align-items:center;gap:.7rem;padding:0 .4rem 0 .9rem;min-height:44px;background:var(--panel2);border-bottom:1px solid var(--line);color:var(--text2)}.ex figcaption .muted{font-size:.9375rem}
+.copy{margin-left:auto;min-height:44px;min-width:44px;padding:0 .8rem;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;border-radius:8px}@media (hover:hover){.copy:hover{background:var(--panel)}}
+pre{margin:0}.code{margin:0;padding:.9rem 1rem;overflow-x:auto;color:var(--code-text);font-size:.9375rem;line-height:1.6;tab-size:2}.code code{background:none;border:0;padding:0;font-size:inherit}
+pre.plain{background:var(--code);padding:.9rem 1rem;border-radius:12px;overflow-x:auto;border:1px solid var(--line)}
+.t-c{color:var(--tc);font-style:italic}.t-s{color:var(--ts)}.t-n{color:var(--tn)}.t-k{color:var(--tk);font-weight:600}.t-t{color:var(--tt)}.t-f{color:var(--tf)}.t-a{color:var(--ta)}
+.run{border-top:1px dashed var(--line);background:var(--panel)}.run-h{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem .9rem;color:var(--muted);font-size:.9375rem;border-bottom:1px solid var(--line)}
+.exit{white-space:nowrap;padding:.05rem .5rem;border-radius:99px;font-weight:700;font-size:.9375rem;border:1.5px solid currentColor}.exit.ok{color:var(--ts)}.exit.bad{color:var(--tk)}
+.out{border-left:4px solid var(--ts)}.run-h .out-lab{font-weight:700;color:var(--text);margin-right:.6rem;letter-spacing:.04em;text-transform:uppercase;font-size:.9375rem}.out,.err,.stdin pre{padding:.7rem .9rem;overflow-x:auto;font-size:.9375rem;line-height:1.55;white-space:pre}.out{color:var(--text)}.err{color:var(--tk);border-top:1px dashed var(--line)}.run .none{margin:.5rem .9rem}.stdin{display:flex;gap:.5rem;padding:.3rem .9rem 0;color:var(--muted);font-size:.9375rem}.stdin .lab{padding-top:.7rem}
+.more{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line)}.more h2{font-size:1.2rem;margin:0 0 .5rem}.more ul{padding-left:1.1rem}.more li{margin:.3rem 0}.more li a{display:inline-flex;align-items:center;min-height:44px}
+.pn{display:grid;gap:.75rem;margin-top:2rem}.pn a{display:grid;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);background:var(--panel);min-height:44px}.pn a.r{text-align:right}.pn b{font-size:1.05rem}
+@media (min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.warn{color:var(--tk)}
+/* terms, search, forms */
+.terms{display:grid;gap:.5rem;margin:0}.terms>div{display:grid;gap:.15rem;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.terms dt{font-weight:700}.terms dd{margin:0;color:var(--text2)}.terms dd a{display:inline-flex;align-items:center;min-height:44px;margin-right:.5rem}
+@media (min-width:760px){.terms{grid-template-columns:1fr 1fr}}
+.sform input{width:100%;min-height:52px;padding:0 1rem;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:1.125rem}.sform input:focus{border-color:var(--accent)}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--text2);font-size:.9375rem;margin-top:1rem}.foot p{margin:.4rem 0;max-width:52rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.badge,.pill,.tile::before{forced-color-adjust:none}.btn,.tile,.tcard{border:1px solid CanvasText}}
+.prov-note{margin-top:1.4rem;font-size:.9375rem}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Testing with package:test","description":"Write unit tests with test, group, setUp and expect, read a failure report, run tests with dart test, and know how they differ from running a file with dart run.","educationalLevel":"intermediate","timeRequired":"PT15M","isPartOf":{"@type":"Course","name":"LearnDart"},"url":"https://learndart.shadw.app/reliable/testing-with-package-test"}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="LearnDart, home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 16 16 4l12 12-12 12z" fill="var(--t-start)"/><path d="M16 4l12 12H16z" fill="var(--t-apps)" opacity=".85"/></svg><span>Learn<b>Dart</b></span></a>
+<nav class="nav" aria-label="Main"><details class="menu"><summary aria-label="Menu"><span>Menu</span></summary><div class="menu-list"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/about">About</a><div class="themes in-menu" role="group" aria-label="Theme"><button type="button" data-theme-set="day" aria-pressed="false"><i class="sw sw-day" aria-hidden="true"></i><span class="tl">Daylight</span><b class="ck" aria-hidden="true">✓</b></button><button type="button" data-theme-set="night" aria-pressed="false"><i class="sw sw-night" aria-hidden="true"></i><span class="tl">Night</span><b class="ck" aria-hidden="true">✓</b></button><button type="button" data-theme-set="blueprint" aria-pressed="false"><i class="sw sw-blueprint" aria-hidden="true"></i><span class="tl">Blueprint</span><b class="ck" aria-hidden="true">✓</b></button></div></div></details><a class="searchlink" href="/search">Search</a><div class="nav-wide"><a href="/#tracks">Tracks</a><a href="/terms">Terms</a><a href="/search">Search</a><a href="/about">About</a></div></nav>
+<div class="themes" role="group" aria-label="Theme"><button type="button" data-theme-set="day" aria-pressed="false"><i class="sw sw-day" aria-hidden="true"></i><span class="tl">Daylight</span><b class="ck" aria-hidden="true">✓</b></button><button type="button" data-theme-set="night" aria-pressed="false"><i class="sw sw-night" aria-hidden="true"></i><span class="tl">Night</span><b class="ck" aria-hidden="true">✓</b></button><button type="button" data-theme-set="blueprint" aria-pressed="false"><i class="sw sw-blueprint" aria-hidden="true"></i><span class="tl">Blueprint</span><b class="ck" aria-hidden="true">✓</b></button></div></div></header>
+<main id="main"><section class="pagehead" style="--h:var(--t-reliable)"><div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/reliable/">Errors and tests</a> / Lesson 4</p><h1>Testing with package:test</h1><p class="lede">Write unit tests with test, group, setUp and expect, read a failure report, run tests with dart test, and know how they differ from running a file with dart run.</p><p class="meta"><span class="pill">intermediate</span><span class="pill" title="An estimate of reading time">about 15 min</span></p><p class="termsline"><span class="muted">Terms:</span> <a href="/terms#unit-test">unit test</a><a href="/terms#test">test()</a><a href="/terms#group">group()</a><a href="/terms#expect">expect</a><a href="/terms#matcher">matcher</a></p></div></section><div class="wrap lesson" style="--h:var(--t-reliable)"><aside class="side"><nav aria-label="In this track"><p class="side-h">Track 07: Errors and tests</p><ol><li><a href="/reliable/exceptions" >Exceptions</a></li><li><a href="/reliable/assertions-and-debugging" >Assertions and debugging</a></li><li><a href="/reliable/analyzer-and-lints" >The analyzer and lints</a></li><li><a href="/reliable/testing-with-package-test" aria-current="page">Testing with package:test</a></li></ol></nav><nav aria-label="On this page"><p class="side-h">On this page</p><ol><li><a href="#why-a-library-at-all">Why a library at all?</a></li><li><a href="#setting-up">Setting up</a></li><li><a href="#writing-tests">Writing tests</a></li><li><a href="#running-with-dart-test">Running with dart test</a></li><li><a href="#reading-a-failure">Reading a failure</a></li><li><a href="#what-to-test-and-what-not-to">What to test, and what not to</a></li><li><a href="#other-things-the-package-offers">Other things the package offers</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#try-it">Try it</a></li></ol></nav></aside><article class="prose"><p>A test is a small program that calls your code and checks the result, so that a broken change fails loudly instead of quietly shipping. The Dart testing guide describes <strong>unit tests</strong> as tests that verify the smallest testable piece of software, such as a function, a method or a class, and says a test suite should contain more of them than of other kinds. The standard Dart library for writing them is <code>package:test</code>.</p>
+<h2 id="why-a-library-at-all">Why a library at all?<a class="anchor" href="#why-a-library-at-all" aria-label="Link to this section">#</a></h2><p>You can test without any library: call the function, compare, print. Here is that approach on two small functions in <code>lib/slug.dart</code>, a <code>slugify</code> that turns a title into a URL-friendly word string and an <code>average</code> that rejects an empty list:</p>
+<figure class="ex" id="ex-reliable-manual_checks"><figcaption><span class="mono">manual_checks.dart</span><span class="muted">20 lines</span><button type="button" class="copy" data-copy aria-label="Copy manual_checks.dart">Copy</button></figcaption><pre class="code"><code><span class="t-k">import</span> <span class="t-s">'package:learndart_reliable/slug.dart'</span>;
+
+<span class="t-c">// Before a test framework: call the code, compare, print. It works, but</span>
+<span class="t-c">// you write the reporting yourself and the first failure is easy to miss.</span>
+<span class="t-t">int</span> failures = <span class="t-n">0</span>;
+
+<span class="t-k">void</span> <span class="t-f">check</span>(<span class="t-t">String</span> name, <span class="t-t">Object</span>? actual, <span class="t-t">Object</span>? expected) {
+  <span class="t-k">final</span> ok = actual == expected;
+  <span class="t-k">if</span> (!ok) failures++;
+  <span class="t-f">print</span>(<span class="t-s">'${ok ? '</span><span class="t-t">PASS</span><span class="t-s">' : '</span><span class="t-t">FAIL</span><span class="t-s">'} $name'</span>);
+  <span class="t-k">if</span> (!ok) <span class="t-f">print</span>(<span class="t-s">'     expected $expected, got $actual'</span>);
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">check</span>(<span class="t-s">'slugify joins words'</span>, <span class="t-f">slugify</span>(<span class="t-s">'Hello, Dart World!'</span>), <span class="t-s">'hello-dart-world'</span>);
+  <span class="t-f">check</span>(<span class="t-s">'slugify trims'</span>, <span class="t-f">slugify</span>(<span class="t-s">'  --Dart--  '</span>), <span class="t-s">'dart'</span>);
+  <span class="t-f">check</span>(<span class="t-s">'average of three'</span>, <span class="t-f">average</span>([<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">6</span>]), <span class="t-n">3.0</span>);
+  <span class="t-f">check</span>(<span class="t-s">'deliberate failure'</span>, <span class="t-f">slugify</span>(<span class="t-s">'A B'</span>), <span class="t-s">'a_b'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'failures: $failures'</span>);
+}</code></pre><div class="run"><div class="run-h"><span><span class="out-lab">Output</span><span class="mono">$ dart run manual_checks.dart</span></span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">PASS slugify joins words
+PASS slugify trims
+PASS average of three
+FAIL deliberate failure
+     expected a_b, got a-b
+failures: 1</pre></div></figure>
+<p>It works, but you wrote the reporting yourself, a failure is just a line you have to notice, and the program&#39;s exit code is <code>0</code> even though one check failed (the last check fails on purpose). <code>package:test</code> fixes those problems: it names each test, runs them all even after a failure, shows the expected and the actual value, and exits with a failing code.</p>
+<h2 id="setting-up">Setting up<a class="anchor" href="#setting-up" aria-label="Link to this section">#</a></h2><p>Tests need the package as a <strong>dev dependency</strong>, which means it is used while developing but not by the programs you publish. In a package, add it with <code>dart pub add --dev test</code>. The examples of this track live in a package whose <code>pubspec.yaml</code> lists:</p>
+<pre class="plain"><code>dev_dependencies:
+  test: ^1.25.0</code></pre><p>When this lesson was written, pub resolved that constraint to test 1.33.0. Test files conventionally live in a <code>test/</code> directory and end in <code>_test.dart</code>. According to the package documentation, when you give <code>dart test</code> no path it searches <code>test/</code> recursively for files matching <code>*_test.dart</code>, and it runs a file you name explicitly regardless of its name.</p>
+<h2 id="writing-tests">Writing tests<a class="anchor" href="#writing-tests" aria-label="Link to this section">#</a></h2><p>A test is a call to the top-level <code>test()</code> function with a description and a function. Inside, you use <strong><code>expect(actual, matcher)</code></strong>. A <strong>matcher</strong> is an object that describes what a good value looks like: <code>equals(5)</code>, <code>isEmpty</code>, <code>closeTo(5.0, 0.001)</code>, <code>throwsA(isA&lt;ArgumentError&gt;())</code>. Passing a plain value instead of a matcher means &quot;equal to this value&quot;, as in <code>expect(value * 2, 42)</code>.</p>
+<p><code>group()</code> collects related tests under a shared name, which is prefixed to each test&#39;s description in the report. <code>setUp()</code> runs before every test in its group or suite, and <code>tearDown()</code> runs after, even when a test fails, so it can clean up. The package documentation recommends <code>setUp</code> for sharing code between tests.</p>
+<figure class="ex" id="ex-reliable-run_tests"><figcaption><span class="mono">run_tests.dart</span><span class="muted">42 lines</span><button type="button" class="copy" data-copy aria-label="Copy run_tests.dart">Copy</button></figcaption><pre class="code"><code><span class="t-k">import</span> <span class="t-s">'package:learndart_reliable/slug.dart'</span>;
+<span class="t-k">import</span> <span class="t-s">'package:test/test.dart'</span>;
+
+<span class="t-c">// A real package:test file. The runner executes it with `dart run` and,</span>
+<span class="t-c">// when every test passes, prints one summary line. `dart test run_tests.dart`</span>
+<span class="t-c">// runs the same file with the full runner and a richer report.</span>
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">group</span>(<span class="t-s">'slugify'</span>, () {
+    <span class="t-f">test</span>(<span class="t-s">'lowercases and joins words with dashes'</span>, () {
+      <span class="t-f">expect</span>(<span class="t-f">slugify</span>(<span class="t-s">'Hello, Dart World!'</span>), <span class="t-f">equals</span>(<span class="t-s">'hello-dart-world'</span>));
+    });
+
+    <span class="t-f">test</span>(<span class="t-s">'trims separators at both ends'</span>, () {
+      <span class="t-f">expect</span>(<span class="t-f">slugify</span>(<span class="t-s">'  --Dart--  '</span>), <span class="t-s">'dart'</span>);
+    });
+
+    <span class="t-f">test</span>(<span class="t-s">'returns an empty string when nothing is left'</span>, () {
+      <span class="t-f">expect</span>(<span class="t-f">slugify</span>(<span class="t-s">'!!!'</span>), isEmpty);
+    });
+  });
+
+  <span class="t-f">group</span>(<span class="t-s">'average'</span>, () {
+    <span class="t-k">late</span> <span class="t-t">List</span>&lt;<span class="t-t">num</span>&gt; values;
+
+    <span class="t-f">setUp</span>(() {
+      values = [<span class="t-n">2</span>, <span class="t-n">4</span>, <span class="t-n">9</span>];
+    });
+
+    <span class="t-f">test</span>(<span class="t-s">'adds up and divides'</span>, () {
+      <span class="t-f">expect</span>(<span class="t-f">average</span>(values), <span class="t-f">closeTo</span>(<span class="t-n">5.0</span>, <span class="t-n">1e-9</span>));
+    });
+
+    <span class="t-f">test</span>(<span class="t-s">'rejects an empty list'</span>, () {
+      <span class="t-f">expect</span>(() =&gt; <span class="t-f">average</span>([]), <span class="t-f">throwsA</span>(isA&lt;<span class="t-t">ArgumentError</span>&gt;()));
+    });
+  });
+
+  <span class="t-f">test</span>(<span class="t-s">'async tests simply return a Future'</span>, () <span class="t-k">async</span> {
+    <span class="t-k">final</span> value = <span class="t-k">await</span> <span class="t-t">Future</span>.<span class="t-f">delayed</span>(<span class="t-k">const</span> <span class="t-t">Duration</span>(milliseconds: <span class="t-n">5</span>), () =&gt; <span class="t-n">21</span>);
+    <span class="t-f">expect</span>(value * <span class="t-n">2</span>, <span class="t-n">42</span>);
+  });
+}</code></pre><div class="run"><div class="run-h"><span><span class="out-lab">Output</span><span class="mono">$ dart run run_tests.dart</span></span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">+6: All tests passed!
+</pre></div></figure>
+<p>Read the file from the top:</p>
+<ol>
+<li><strong><code>slugify</code> group:</strong> three tests, each with one clear claim. Each test checks one behaviour so a failure names it.</li>
+<li><strong><code>average</code> group:</strong> <code>setUp</code> creates fresh data for each test. The <code>throwsA(isA&lt;ArgumentError&gt;())</code> test passes a function, not a call, to <code>expect</code>, so the matcher can catch the exception.</li>
+<li><strong>The async test:</strong> the package documentation says tests written with <code>async</code>/<code>await</code> work automatically, and the runner does not consider the test finished until the returned <code>Future</code> completes. You write the same code you would write in <code>main</code>.</li>
+</ol>
+<p>This file does not follow the <code>_test.dart</code> naming, because it is also a program the site can run. Run it with <code>dart run</code> and, because every test passes, it prints a single summary line, as the recorded output shows. The package documentation says that running a test file this way uses the Dart VM without the full test runner and lacks some features.</p>
+<h2 id="running-with-dart-test">Running with dart test<a class="anchor" href="#running-with-dart-test" aria-label="Link to this section">#</a></h2><p>The normal way to run tests is the test runner:</p>
+<pre class="plain"><code>dart test run_tests.dart</code></pre><p>I ran it on this file. The runner printed one progress line per test, including <code>+6: All tests passed!</code> at the end, and exited with code <code>0</code>. Each line starts with the elapsed time and a count of passed tests (<code>+n</code>), and failed ones appear as <code>-n</code>. Without a path the runner would look under <code>test/</code>. You can also pass a directory.</p>
+<h2 id="reading-a-failure">Reading a failure<a class="anchor" href="#reading-a-failure" aria-label="Link to this section">#</a></h2><p>A failing test shows what you expected and what you got. I made a throwaway copy of <code>run_tests.dart</code>, changed the first expected value to <code>&#39;a_b&#39;</code> and added <code>expect(1, 2)</code> to the second test. Running <code>dart test</code> on the copy reported:</p>
+<pre class="plain"><code>  Expected: 'a_b'
+    Actual: 'hello-dart-world'
+     Which: is different.
+            Expected: a_b
+              Actual: hello-dart ...
+                      ^
+             Differ at offset 0
+
+  Expected: &lt;2&gt;
+    Actual: &lt;1&gt;</code></pre><p>Each failure was followed by a short stack trace that names the line of the <code>expect</code> call. The runner kept going: the other four tests still passed, and the final line was <code>+4 -2: Some tests failed.</code>, with a list of the failing tests and the process exit code <code>1</code>. The second block shows that a plain value such as <code>2</code> is treated as <code>equals(2)</code>. The caret marks where two strings first differ. Where the report is not enough, the matcher&#39;s own explanation is what you read; the next example asks matchers directly for the text they would show:</p>
+<figure class="ex" id="ex-reliable-matcher_messages"><figcaption><span class="mono">matcher_messages.dart</span><span class="muted">27 lines</span><button type="button" class="copy" data-copy aria-label="Copy matcher_messages.dart">Copy</button></figcaption><pre class="code"><code><span class="t-k">import</span> <span class="t-s">'package:test/test.dart'</span>;
+
+<span class="t-c">// A matcher can describe itself and explain why a value did not match.</span>
+<span class="t-c">// That text is what a failing expect() shows you. Here we ask matchers</span>
+<span class="t-c">// for it directly, so no test has to fail.</span>
+<span class="t-k">void</span> <span class="t-f">explain</span>(<span class="t-t">String</span> label, <span class="t-t">Matcher</span> matcher, <span class="t-t">Object</span>? actual) {
+  <span class="t-k">final</span> expected = <span class="t-t">StringDescription</span>();
+  matcher.<span class="t-f">describe</span>(expected);
+  <span class="t-k">final</span> state = &lt;<span class="t-t">Object</span>?, <span class="t-t">Object</span>?&gt;{};
+  <span class="t-k">final</span> matched = matcher.<span class="t-f">matches</span>(actual, state);
+  <span class="t-f">print</span>(label);
+  <span class="t-f">print</span>(<span class="t-s">'  expects: $expected'</span>);
+  <span class="t-f">print</span>(<span class="t-s">'  matches: $matched'</span>);
+  <span class="t-k">if</span> (!matched) {
+    <span class="t-k">final</span> why = <span class="t-t">StringDescription</span>();
+    matcher.<span class="t-f">describeMismatch</span>(actual, why, state, <span class="t-k">false</span>);
+    <span class="t-f">print</span>(<span class="t-s">'  why not: ${why.toString().replaceAll('</span>\n<span class="t-s">', '</span> | <span class="t-s">')}'</span>);
+  }
+}
+
+<span class="t-k">void</span> <span class="t-f">main</span>() {
+  <span class="t-f">explain</span>(<span class="t-s">'equals'</span>, <span class="t-f">equals</span>(<span class="t-s">'a-b'</span>), <span class="t-s">'a-b'</span>);
+  <span class="t-f">explain</span>(<span class="t-s">'equals (different)'</span>, <span class="t-f">equals</span>(<span class="t-s">'a_b'</span>), <span class="t-s">'a-b'</span>);
+  <span class="t-f">explain</span>(<span class="t-s">'range'</span>, <span class="t-f">allOf</span>(<span class="t-f">greaterThan</span>(<span class="t-n">1</span>), <span class="t-f">lessThan</span>(<span class="t-n">5</span>)), <span class="t-n">7</span>);
+  <span class="t-f">explain</span>(<span class="t-s">'contains'</span>, <span class="t-f">contains</span>(<span class="t-n">5</span>), [<span class="t-n">1</span>, <span class="t-n">2</span>, <span class="t-n">3</span>]);
+  <span class="t-f">explain</span>(<span class="t-s">'isA'</span>, isA&lt;<span class="t-t">String</span>&gt;(), <span class="t-n">12</span>);
+}</code></pre><div class="run"><div class="run-h"><span><span class="out-lab">Output</span><span class="mono">$ dart run matcher_messages.dart</span></span><span class="exit ok">exit 0</span></div><pre class="out" aria-label="Output">equals
+  expects: 'a-b'
+  matches: true
+equals (different)
+  expects: 'a_b'
+  matches: false
+  why not: is different. | Expected: a_b |   Actual: a-b |            ^ |  Differ at offset 1
+range
+  expects: (a value greater than &lt;1&gt; and a value less than &lt;5&gt;)
+  matches: false
+  why not: is not a value less than &lt;5&gt;
+contains
+  expects: contains &lt;5&gt;
+  matches: false
+  why not: does not contain &lt;5&gt;
+isA
+  expects: &lt;Instance of 'String'&gt;
+  matches: false
+  why not: is not an instance of 'String'</pre></div></figure>
+<p>Each matcher can describe what it expects and why a value did not match. A good matcher choice gives a better message than <code>expect(a == b, isTrue)</code>, which can only say &quot;expected true, actual false&quot;.</p>
+<h2 id="what-to-test-and-what-not-to">What to test, and what not to<a class="anchor" href="#what-to-test-and-what-not-to" aria-label="Link to this section">#</a></h2><ul>
+<li><strong>Behaviour at the edges:</strong> empty input, one item, the largest allowed value, the first invalid value.</li>
+<li><strong>Each documented exception:</strong> <code>average([])</code> must throw an <code>ArgumentError</code>. Test that.</li>
+<li><strong>One bug, one test:</strong> when you fix a bug, first write a test that fails because of it.</li>
+<li><strong>Not private details:</strong> test what a caller can observe. Then you can restructure the inside without breaking tests.</li>
+</ul>
+<p>Tests complement the other tools in this track. The <a href="analyzer-and-lints">analyzer</a> proves what types can prove; <a href="assertions-and-debugging">assertions</a> check your own assumptions while developing; tests check that observable behaviour stays the same over time.</p>
+<h2 id="other-things-the-package-offers">Other things the package offers<a class="anchor" href="#other-things-the-package-offers" aria-label="Link to this section">#</a></h2><p>The package documentation covers more than this lesson shows. You can <strong>skip</strong> a test with <code>skip: &#39;reason&#39;</code>; the reason is printed, and skipping signals that the test should run but is temporarily broken. Tests time out after 30 seconds of inactivity by default, and you can change that per test, group or suite. Tags (<code>tags:</code>) let you select and configure groups of tests, <code>@TestOn</code> restricts a suite to certain platforms, and a <code>dart_test.yaml</code> file holds package-wide configuration. The Dart testing guide also describes component and integration tests, and <code>package:mockito</code> for mock objects. Those belong to larger projects than this lesson.</p>
+<h2 id="common-mistakes">Common mistakes<a class="anchor" href="#common-mistakes" aria-label="Link to this section">#</a></h2><ul>
+<li><strong>Calling the function inside <code>expect</code> when you want to test a throw.</strong> Use <code>expect(() =&gt; average([]), throwsA(...))</code> so the matcher does the catching. <code>expect(average([]), ...)</code> throws before <code>expect</code> runs.</li>
+<li><strong>Forgetting to return or await a Future.</strong> An <code>async</code> test function returns a future, which the runner waits for. A callback that is neither awaited nor returned can finish after the test is over.</li>
+<li><strong>Shared mutable state between tests.</strong> Create the data in <code>setUp</code>, not at the top of <code>main</code>, so one test cannot affect another.</li>
+<li><strong>Many claims in one test.</strong> A test containing <code>expect(1, 2); expect(3, 4);</code> reported only the first mismatch in a run made for this lesson. Keep one behaviour per test so each failure is reported separately.</li>
+<li><strong>Tests that depend on timing or order.</strong> Use explicit completion, as in the <a href="/async/futures-and-async-await">futures lesson</a>, instead of sleeping.</li>
+<li><strong>Using <code>dart run</code> as your test command.</strong> It does not load the full runner. Use <code>dart test</code>.</li>
+</ul>
+<h2 id="try-it">Try it<a class="anchor" href="#try-it" aria-label="Link to this section">#</a></h2><ol>
+<li>Add a test that <code>slugify(&#39;Dart  &amp;  Flutter&#39;)</code> equals <code>&#39;dart-flutter&#39;</code>, and run it with <code>dart test</code>. If it fails, decide whether the test or <code>slugify</code> is wrong.</li>
+<li>Write a <code>group</code> for a function you wrote earlier, with a <code>setUp</code> that creates its input, and make one test fail on purpose to read the report.</li>
+<li>Write an async test that awaits a <code>Future</code> returning a list and checks it with <code>containsAll</code> or <code>orderedEquals</code>.</li>
+</ol>
+<section class="more"><h2>See also</h2><ul><li><a href="/reliable/assertions-and-debugging">Assertions and debugging</a><span class="muted"> Errors and tests</span></li><li><a href="/reliable/exceptions">Exceptions</a><span class="muted"> Errors and tests</span></li><li><a href="/reliable/analyzer-and-lints">The analyzer and lints</a><span class="muted"> Errors and tests</span></li></ul></section><section class="more"><h2>Sources</h2><p class="muted">Pages read while writing this lesson. A claim not backed by one of them is not in the lesson.</p><ul><li><a rel="noopener" href="https://pub.dev/packages/test">package:test on pub.dev</a></li><li><a rel="noopener" href="https://dart.dev/tools/testing">Testing (dart.dev)</a></li><li><a rel="noopener" href="https://dart.dev/tools/analysis">Customizing static analysis</a></li><li><a rel="noopener" href="https://dart.dev/language/async">Asynchronous programming</a></li></ul></section><p class="prov-note muted">Drafted by AI agents from the pages listed above; every example was run and analyzed, but the prose was not checked line by line by a person. <a href="/about">How it is made</a>.</p><nav class="pn" aria-label="Lesson navigation"><a href="/reliable/analyzer-and-lints"><span class="muted">Previous</span><b>The analyzer and lints</b></a><a class="r" href="/#tracks"><span class="muted">Finished the track</span><b>Pick another track</b></a></nav></article></div></main>
+<footer class="foot"><div class="wrap"><p><b>LearnDart</b>: 38 lessons in 9 tracks, 126 examples, each run with Dart SDK version: 3.14.2. <a href="/about">How it is made and what it leaves out</a>.</p><p class="muted">Dart is a trademark of Google LLC; this is an independent learning site, not affiliated with or endorsed by Google. Code in the lessons is MIT licensed. Facts come from dart.dev and api.dart.dev, cited on every lesson.</p></div></footer>
+<script>(function(){
+var root=document.documentElement;
+function paint(){var t=root.dataset.theme;document.querySelectorAll('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===t?'true':'false')})}
+paint();
+document.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.themeSet;try{localStorage.setItem('learndart-theme',b.dataset.themeSet)}catch(e){}paint();var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var fig=b.closest('figure');var code=fig&&fig.querySelector('pre.code');if(!code)return;var txt=code.textContent;var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){})}else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}})});
+var q=document.getElementById('q');if(q){var data=null,res=document.getElementById('sres'),nn=document.getElementById('sres-n');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();if(!data||!v){res.innerHTML='';nn.textContent='';return}var words=v.split(/\s+/);var hits=[];data.forEach(function(l){var s=0;words.forEach(function(w){if(l.t.toLowerCase().indexOf(w)>=0)s+=6;if(l.w.toLowerCase().indexOf(w)>=0)s+=4;if(l.h.toLowerCase().indexOf(w)>=0)s+=3;if(l.s.toLowerCase().indexOf(w)>=0)s+=2;if(l.k.toLowerCase().indexOf(w)>=0)s+=1});if(s)hits.push([s,l])});hits.sort(function(a,b){return b[0]-a[0]});nn.textContent=hits.length+' lesson'+(hits.length===1?'':'s')+' found';res.innerHTML=hits.slice(0,20).map(function(h){var l=h[1];return '<li><a href="'+l.u+'"><span><b>'+esc(l.t)+'</b><span class="sum">'+esc(l.s)+'</span><span class="muted">'+esc(l.k)+'</span></span></a></li>'}).join('')}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q');if(p){q.value=p}run()});q.addEventListener('input',run)}
+})();</script></body></html>

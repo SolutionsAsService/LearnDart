@@ -97,8 +97,8 @@ The package documentation covers more than this lesson shows. You can **skip** a
 - **Calling the function inside `expect` when you want to test a throw.** Use `expect(() => average([]), throwsA(...))` so the matcher does the catching. `expect(average([]), ...)` throws before `expect` runs.
 - **Forgetting to return or await a Future.** An `async` test function returns a future, which the runner waits for. A callback that is neither awaited nor returned can finish after the test is over.
 - **Shared mutable state between tests.** Create the data in `setUp`, not at the top of `main`, so one test cannot affect another.
-- **Many claims in one test.** In the run above, the second `expect` of the test was never reached for a test whose first claim failed; keep one behaviour per test so each failure is separate.
-- **Tests that depend on timing or order.** Use explicit completion, as in the [futures lesson](futures-and-async-await), instead of sleeping.
+- **Many claims in one test.** A test containing `expect(1, 2); expect(3, 4);` reported only the first mismatch in a run made for this lesson. Keep one behaviour per test so each failure is reported separately.
+- **Tests that depend on timing or order.** Use explicit completion, as in the [futures lesson](/async/futures-and-async-await), instead of sleeping.
 - **Using `dart run` as your test command.** It does not load the full runner. Use `dart test`.
 
 ## Try it

@@ -11,6 +11,12 @@ terms: ["event loop", "event queue", "microtask", "synchronous code", "timer", "
 
 Every asynchronous feature in Dart, from `Future` to `Stream` to `async` and `await`, sits on one mechanism: the **event loop**. If you know how it picks the next piece of work, you can predict the order in which a program prints, and you can see why some bugs only show up "later". This lesson builds that picture from small programs you can run.
 
+
+Here is the whole idea in nine lines. The program is written in one order and prints in another: the numbers in the strings show the order in which the lines were written to run, and the output shows what Dart actually did.
+
+::example async/order_demo
+
+The rest of this lesson explains why.
 ## One thread, one queue
 
 The Dart documentation describes the runtime model like this: the event loop runs your code, collects events and processes them. As your app runs, events are added to a queue called the **event queue**. Events can be anything from repaint requests to taps, keystrokes or disk I/O. Because the app cannot predict their order, the loop takes them in the order they were queued, one at a time. The documentation sketches the loop as a `while` loop that waits for an event and then processes the next one.
